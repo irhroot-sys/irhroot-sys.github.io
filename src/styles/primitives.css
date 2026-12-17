@@ -62,21 +62,29 @@ html[lang="ar"] :is(.label, .section-heading > span, .page-kicker, .panel-kicker
 .section-heading p {
   grid-column: 2;
   max-width: 46ch;
-  color: var(--text-muted);
+  color: var(--text-copy);
   font-size: var(--fs-18);
   line-height: var(--lh-text);
 }
+/* Stacked: the copy sits under the title on the left, and an action, when
+   there is one, is set against the right edge on the title's baseline. */
+.section-heading.is-stacked { grid-template-columns: minmax(0, 1fr) auto; }
+.section-heading.is-stacked h2 { max-width: 18ch; }
+.section-heading.is-stacked p { grid-column: 1; max-width: 58ch; margin-top: var(--s-5); }
+.section-heading-action { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+.section-heading.is-split .section-heading-action { grid-row: auto; margin-top: var(--s-5); }
 .section-heading.is-center { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .section-heading.is-center > span { justify-content: center; }
 .section-heading.is-center h2 { max-width: 20ch; }
 .section-heading.is-center p { grid-column: 1; margin-top: var(--s-5); }
 .section-heading.is-compact h2 { font-size: var(--fs-44); }
 .surface-ink .section-heading h2 { color: var(--white); }
-.surface-ink .section-heading p { color: var(--on-ink-muted); }
+.surface-ink .section-heading p { color: var(--on-ink-body); }
 html[lang="ar"] .section-heading h2 { letter-spacing: 0; line-height: var(--lh-arabic-heading); }
 @media (max-width: 900px) {
   .section-heading { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-7); }
   .section-heading p { grid-column: 1; margin-top: var(--s-5); }
+  .section-heading-action { grid-column: 1; grid-row: auto; margin-top: var(--s-5); }
 }
 
 /* ── Scale rule ───────────────────────────────────────────────────────────

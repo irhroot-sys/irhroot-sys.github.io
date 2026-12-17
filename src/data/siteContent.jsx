@@ -215,7 +215,8 @@ export const materials = [
   {
     id: "copper",
     // Chemical symbol, or the principal elements of an alloy, and the
-    // atomic number for single-element metals.
+    // atomic number for single-element metals. `code` replaces the symbol
+    // on the homepage register where several families share one element.
     symbol: "Cu",
     atomicNumber: 29,
     name: "Copper",
@@ -229,6 +230,7 @@ export const materials = [
   {
     id: "heavy-melt-steel",
     symbol: "Fe",
+    code: "HMS 1&2",
     atomicNumber: 26,
     name: "Heavy Melt Steel",
     category: "Ferrous",
@@ -253,6 +255,7 @@ export const materials = [
   {
     id: "rebar",
     symbol: "Fe",
+    code: "Gr 60/75",
     atomicNumber: 26,
     name: "Rebar",
     category: "Ferrous",
@@ -289,6 +292,7 @@ export const materials = [
   {
     id: "stainless-steel",
     symbol: "Fe–Cr–Ni",
+    code: "304·316",
     atomicNumber: null,
     name: "Stainless Steel",
     category: "Ferrous",
@@ -301,6 +305,7 @@ export const materials = [
   {
     id: "plate-structural",
     symbol: "Fe",
+    code: "A36",
     atomicNumber: 26,
     name: "Plate & Structural",
     category: "Ferrous",

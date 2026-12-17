@@ -166,3 +166,20 @@ html[dir="rtl"] .concierge-option:hover .concierge-option-arrow { translate: -2p
   .mobile-action:focus-visible { outline: 2px solid var(--signal-on-ink); outline-offset: -4px; }
   html[lang="ar"] .mobile-action { font-size: var(--fs-15); }
 }
+
+/* ── One contact prompt at a time ─────────────────────────────────────────
+   While the homepage statement or the closing band fills the screen (each
+   has its own contact actions), the launcher and the action bar step aside
+   (useContactPromptQuiet). */
+.contact-concierge, .mobile-action-bar { transition: opacity var(--t-mid) var(--ease-std), translate var(--t-mid) var(--ease-out), visibility 0s linear 0s; }
+.contact-concierge.is-quiet, .mobile-action-bar.is-quiet {
+  opacity: 0;
+  translate: 0 16px;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--t-mid) var(--ease-std), translate var(--t-mid) var(--ease-out), visibility 0s linear var(--t-mid);
+}
+.mobile-action-bar.is-quiet { translate: 0 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-concierge, .mobile-action-bar, .contact-concierge.is-quiet, .mobile-action-bar.is-quiet { transition: none; translate: none; }
+}

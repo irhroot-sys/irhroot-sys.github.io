@@ -28,13 +28,14 @@ function LogoMark({ item }) {
 // procurement AALKC has taken part in, set as a plate grid of their own
 // logos, and the public platforms it bids through. Engagement, never a claim
 // of partnership or of a contract won: the note under the heading says so.
-export function TrackRecord({ id = "track-record", surface = "surface-white", showRecordLink = true }) {
+export function TrackRecord({ id = "track-record", surface = "surface-white", showRecordLink = true, headingAlign = "left" }) {
   const { t } = useLanguage();
   return (
     <section id={id} className={`track-record content-section ${surface}`} aria-labelledby={`${id}-title`}>
       <div className="container">
         <SectionHeading
           id={`${id}-title`}
+          align={headingAlign}
           eyebrow={{ en: "Track record", ar: "سجل الخبرة" }}
           title={{ en: "Our experience and track record", ar: "خبرتنا وسجل أعمالنا" }}
           copy={{

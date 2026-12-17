@@ -120,7 +120,8 @@ test('supports keyboard navigation and the quote dialog focus trap', async ({ pa
 });
 
 test('keeps the company register inside its responsive bounds', async ({ page }) => {
-  await page.goto('/');
+  // The register lives on the About page; the homepage hero carries its key facts.
+  await page.goto('/about');
   const register = page.getByRole('region', { name: 'Company register' });
   await expect(register.getByText('Eastern Province', { exact: true })).toBeVisible();
   await expect(register.getByText('7050308233')).toBeVisible();
@@ -167,7 +168,8 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   await page.goto('/');
 
   // The office face AALKC sets the statement and wordmark; the Adobe Fonts
-  // project supplies Sweet Square Pro for titles and Futura PT for text.
+  // project supplies Futura PT for sentence-case titles, figures and text.
+  // Sweet Square Pro is kept for uppercase display lines only.
   await expect(page.locator('link[rel="stylesheet"][href="https://use.typekit.net/jrz4pqn.css"]')).toHaveCount(1);
   const englishFonts = await page.evaluate(() => ({
     body: getComputedStyle(document.body).fontFamily,
@@ -180,8 +182,8 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   expect(englishFonts.body).toMatch(/^"?futura-pt"?, "?General Sans/);
   expect(englishFonts.heading).toMatch(/^"?AALKC"?,/);
   expect(englishFonts.wordmark).toMatch(/^"?AALKC"?,/);
-  expect(englishFonts.section).toMatch(/^"?sweet-square-pro/);
-  expect(englishFonts.figure).toMatch(/^"?sweet-square-pro/);
+  expect(englishFonts.section).toMatch(/^"?futura-pt/);
+  expect(englishFonts.figure).toMatch(/^"?futura-pt/);
   // The project ships two weights of Sweet Square Pro and one of Mawzoon;
   // the browser must never fake the others.
   expect(englishFonts.synthesis).toBe('none');
@@ -196,8 +198,8 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   const activeNav = page.locator('.primary-nav a.active');
   const compactMenu = await page.evaluate(() => matchMedia('(max-width: 1279px)').matches);
   await expect(activeNav).toHaveCSS('color', compactMenu ? 'rgb(255, 255, 255)' : 'rgb(14, 51, 92)');
-  // Page titles use Sweet Square Pro; the AALKC capitals stay with the statement and wordmark.
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero h1')!).fontFamily)).toMatch(/^"?sweet-square-pro/);
+  // Page titles use Futura PT; the AALKC capitals stay with the statement and wordmark.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero h1')!).fontFamily)).toMatch(/^"?futura-pt/);
   await page.goto('/');
 
   const footerLink = page.locator('.footer-links a').first();
@@ -219,7 +221,7 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   // letters fall through to the Arabic face and digits stay Latin. Mawzoon
   // sets only the statement; AALKC Kufi every other title and the reading.
   expect(arabicFonts.statement).toMatch(/^"?sweet-square-pro"?, "?mawzoon/);
-  expect(arabicFonts.heading).toMatch(/^"?sweet-square-pro"?, "?AALKC Kufi/);
+  expect(arabicFonts.heading).toMatch(/^"?futura-pt"?, "?AALKC Kufi/);
   expect(arabicFonts.title).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);
   expect(arabicFonts.body).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);
   await page.evaluate(() => document.fonts.ready);
@@ -258,6 +260,13 @@ test('keeps the premium bilingual layout contained at every supported breakpoint
   const widths = [320, 375, 390, 620, 768, 1024, 1440];
 
   await page.goto('/');
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  }
+
+  // The register is on the About page.
+  await page.goto('/about');
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.locator('.brand .brand-mark')).toBeVisible();
@@ -706,6 +715,9 @@ test('opens the contact concierge with WhatsApp, call and email on every page', 
   test.skip(testInfo.project.name !== 'desktop-chromium', 'Phones use the action bar instead');
   await page.goto('/ar');
   const toggle = page.getByRole('button', { name: 'تواصل مع أمانة الكلمة' });
+  // Over the hero, whose own actions are on screen, the launcher steps aside.
+  await expect(toggle).toBeHidden();
+  await page.locator('#track-record').evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY));
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
@@ -942,6 +954,9 @@ test('keeps call, WhatsApp and the quote form within reach on phones', async ({ 
   for (const [path, quote] of [['/', 'Request a quote'], ['/ar', 'اطلب عرض سعر']] as const) {
     await page.goto(path);
     const bar = page.locator('.mobile-action-bar');
+    // Over the hero, whose own actions are on screen, the bar steps aside.
+    await expect(bar).toBeHidden();
+    await page.locator('#track-record').evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY));
     await expect(bar).toBeVisible();
     await expect(page.locator('.concierge-toggle')).toBeHidden();
     const box = (await bar.boundingBox())!;
