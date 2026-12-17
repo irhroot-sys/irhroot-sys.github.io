@@ -7,6 +7,7 @@ import { IndustriesPreview } from "../components/IndustriesPreview.jsx";
 import { CtaBand } from "../components/CtaBand.jsx";
 import { TrackRecord } from "../components/TrackRecord.jsx";
 import { services } from "../data/siteContent.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 // The homepage is kept to eight sections, each with its own shape, so it
 // reads as a sequence rather than one layout repeated: the ink hero, the
@@ -18,9 +19,12 @@ import { services } from "../data/siteContent.jsx";
 // the hero ledger and on the About page; the yard gallery and the insights
 // shelf live on their own pages.
 export function HomePage() {
+  const { language } = useLanguage();
   return (
     <>
-      <Hero />
+      {/* Remounted per language: the reveal splits the statement's text into
+          letters, so a language switch gets a fresh, untouched statement. */}
+      <Hero key={language} />
       <IntentPaths />
       <TrackRecord surface="surface-mist" headingAlign="center" />
       <Capabilities services={services} />

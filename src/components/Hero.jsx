@@ -108,13 +108,32 @@ function useSequenceWhenSeen(plateRef) {
   }, [plateRef]);
 }
 
+// The cinematic reveal (GSAP + WebGL) is loaded on demand, so it never
+// weighs on the first paint, and skipped entirely with reduced motion.
+function useHeroMotion(heroRef, plateRef, rtl) {
+  useEffect(() => {
+    const hero = heroRef.current;
+    const plate = plateRef.current;
+    if (!hero || !plate || typeof window === "undefined") return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let cancelled = false;
+    let stop = null;
+    import("../lib/heroMotion.js")
+      .then(({ startHeroMotion }) => startHeroMotion({ hero, plate, rtl }))
+      .then((cleanup) => { if (cancelled) cleanup?.(); else stop = cleanup; })
+      .catch(() => {});
+    return () => { cancelled = true; stop?.(); };
+  }, [heroRef, plateRef, rtl]);
+}
+
 export function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { openQuote } = useQuote();
   const heroRef = useRef(null);
   const plateRef = useRef(null);
   useHeroDepthMotion(heroRef);
   useSequenceWhenSeen(plateRef);
+  useHeroMotion(heroRef, plateRef, language === "ar");
 
   return (
     <section ref={heroRef} className="hero on-ink" aria-labelledby="hero-title">
@@ -147,14 +166,10 @@ export function Hero() {
         </div>
         <figure className="hero-plate" ref={plateRef}>
           <div className="hero-media">
-            {/* The opening, in the brand's own terms — the yard is opened,
-                scanned and measured:
-                1. ribbed steel gate leaves part, light first through the seam;
-                2. the camera travels in through the gate, dusk to daylight;
-                3. a scan line turns a navy survey grid into the photograph;
-                4. hairline callouts draw onto the weighbridge and the gate.
-                Everything here is decorative: the alt text describes the
-                photo, and reduced motion shows the finished, measured frame. */}
+            {/* The photograph. On capable devices a WebGL lens (lib/heroLens)
+                is laid over it for the reveal: a rack focus out of deep bokeh,
+                pre-dawn to daylight, a raking key light. The <img> stays the
+                content, the LCP and the fallback. */}
             <div className="hero-stage">
               <ResponsiveImage
                 className="hero-media-image"
@@ -165,24 +180,7 @@ export function Hero() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <span className="hero-blueprint" aria-hidden="true" />
-              <span className="hero-scanline" aria-hidden="true" />
-              {/* Drawn in the photo's own pixel space (1568 × 714), so the
-                  lines stay on the weighbridge and the gate at any width. */}
-              <svg className="hero-survey" viewBox="0 0 1568 714" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path className="survey-leader" pathLength="1" d="M818 500V318" />
-                <circle className="survey-ring" cx="818" cy="507" r="7" />
-                <circle className="survey-node" cx="818" cy="507" r="5" />
-                <path className="survey-dim survey-dim-start" pathLength="1" d="M693 668H314" />
-                <path className="survey-dim survey-dim-end" pathLength="1" d="M693 668H1073" />
-                <path className="survey-tick" d="M314 654V682M1073 654V682" />
-              </svg>
-              <span className="hero-callout is-weighbridge" aria-hidden="true"><b dir="ltr">01</b>{t({ en: "Weighbridge", ar: "الميزان الأرضي" })}</span>
-              <span className="hero-callout is-gate" aria-hidden="true"><b dir="ltr">02</b>{t({ en: "Main gate", ar: "البوابة الرئيسية" })}</span>
-              <span className="hero-sheen" aria-hidden="true" />
             </div>
-            <span className="hero-gate" aria-hidden="true"><span /><span /></span>
-            <span className="hero-ruler" aria-hidden="true" />
           </div>
         </figure>
         <SkylineGraphic className="hero-skyline" />
