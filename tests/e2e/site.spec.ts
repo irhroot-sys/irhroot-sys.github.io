@@ -226,8 +226,9 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   }));
   // Arabic stacks lead with the Latin face (no Arabic glyphs), so Arabic
   // letters fall through to the Arabic face and digits stay Latin. Mawzoon
-  // sets only the statement; AALKC Kufi every other title and the reading.
-  expect(arabicFonts.statement).toMatch(/^"?sweet-square-pro"?, "?mawzoon/);
+  // sets only the footer signature; AALKC Kufi the statement, every other
+  // title and the reading.
+  expect(arabicFonts.statement).toMatch(/^"?futura-pt"?, "?AALKC Kufi/);
   expect(arabicFonts.heading).toMatch(/^"?futura-pt"?, "?AALKC Kufi/);
   expect(arabicFonts.title).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);
   expect(arabicFonts.body).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);

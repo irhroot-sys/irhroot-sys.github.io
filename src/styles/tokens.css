@@ -152,9 +152,10 @@
        · Measured — Futura PT Book / Medium / Demi (Adobe Fonts) for reading,
          interface and labels.
        · Arabic — Mawzoon (Adobe Fonts), a heavy square Kufic, for the
-         homepage statement and the footer signature only; AALKC Kufi
-         (office typeface, Noto Kufi Arabic) for every other title and for
-         reading, where legibility matters more than display character.
+         footer signature and the About page name only; AALKC Kufi
+         (office typeface, Noto Kufi Arabic) for the homepage statement,
+         every other title and reading, where legibility matters more than
+         display character.
      The AALKC capitals are reserved for brand moments (the homepage
      statement, the wordmark and the footer signature); page titles use
      Futura PT like every other sentence-case heading.
@@ -175,6 +176,10 @@
      Arabic letters fall through to the Arabic face, while digits, codes and
      Latin names inside Arabic text stay in the Latin face. */
   --family-arabic-display: "sweet-square-pro", "mawzoon", "AALKC Kufi", Tahoma, sans-serif;
+  /* The Arabic homepage statement: AALKC Kufi Bold, the face of every other
+     Arabic title, so the headline and the page speak with one voice. Futura
+     leads only for the Latin full stop and spaces. */
+  --family-arabic-statement: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
   --family-arabic-heading: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
   --family-arabic: "futura-pt", "General Sans", "AALKC Kufi", Tahoma, sans-serif;
 
@@ -296,12 +301,12 @@
 
 /* ── Arabic ────────────────────────────────────────────────────────────────
    The same roles, calibrated for Arabic rather than copied from the Latin:
-   Mawzoon for the statement and titles, AALKC Kufi for card titles and
-   reading, taller leading for ascenders and dots, and no tracking, because
+   AALKC Kufi for the statement, titles and reading (Mawzoon only for the
+   footer signature), taller leading for ascenders and dots, and no tracking, because
    Arabic letters join. Set on any element with lang="ar", so a whole Arabic
    page and an Arabic phrase on an English page follow the same rules. */
 [lang="ar"] {
-  --font-statement: var(--family-arabic-display);
+  --font-statement: var(--family-arabic-statement);
   --font-brand: var(--family-arabic-display);
   --track-brand: 0;
   --font-display: var(--family-arabic-heading);

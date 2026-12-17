@@ -152,7 +152,8 @@ html[dir="rtl"] .hero-plate { animation-name: plate-open-rtl; }
 /* Values take their direction from their own content (plaintext bidi), so a
    bare number would otherwise align to the left in Arabic. */
 html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-align: right; }
-html[lang="ar"] .hero h1 { font-size: calc(var(--fs-display) * 1.08); font-weight: var(--w-statement); line-height: 1.32; }
+/* AALKC Kufi Bold: taller dots and ascenders than Mawzoon, so more leading. */
+html[lang="ar"] .hero h1 { font-size: var(--fs-display); font-weight: 700; line-height: 1.45; }
 
 /* ── Assay register ───────────────────────────────────────────────────────
    Eight materials on a hairline grid, each under its chemical symbol. The
