@@ -139,6 +139,11 @@ export function Hero() {
     <section ref={heroRef} className="hero on-ink" aria-labelledby="hero-title">
       <div className="hero-grid container">
         <div className="hero-copy">
+          <p className="hero-eyebrow">
+            {t({ en: "Amanat Al-Kalima Company", ar: "شركة أمانة الكلمة" })}
+            <span aria-hidden="true"> · </span>{t({ en: "Dammam", ar: "الدمام" })}
+            <span aria-hidden="true"> · </span>{t({ en: "Since 2017", ar: "منذ 2017" })}
+          </p>
           <h1 id="hero-title">
             <span className="hero-line hero-line-1">{t("Integrity,")}</span>{" "}
             <span className="hero-line hero-line-2">{t("weighed in every tonne.")}</span>

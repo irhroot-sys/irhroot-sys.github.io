@@ -546,8 +546,14 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
   column-gap: calc(var(--gutter) * 2);
   align-items: end;
 }
-.hero-copy > h1 { grid-column: 1; grid-row: 1 / span 3; align-self: end; }
-.hero-copy > :not(h1) { grid-column: 2; }
+/* A spaced-capitals line spans the masthead above the statement; the intro,
+   routes and quote link stand beside the statement on its rows. */
+.hero-copy > .hero-eyebrow { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(20px, 2.2vw, 36px); }
+.hero-copy > h1 { grid-column: 1; grid-row: 2 / span 3; align-self: end; }
+.hero-copy > :not(h1):not(.hero-eyebrow) { grid-column: 2; }
+.hero-copy > .hero-lede { grid-row: 2; }
+.hero-copy > .hero-paths { grid-row: 3; }
+.hero-copy > .hero-actions { grid-row: 4; }
 .hero-copy > .hero-lede { margin-top: 0; }
 .hero-plate {
   position: relative;
@@ -604,6 +610,7 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
    the motion module never arrives, everything shows at 3s regardless. The
    CSS entrances above stand down here; GSAP plays them. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-eyebrow,
   .hero-line,
   .hero-lede,
   .hero-paths,
@@ -619,3 +626,35 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
    and the page would jump when the split is removed. */
 .hero-split-line, .hero-split-line * { vertical-align: top; }
 .hero-split-line { white-space: nowrap; }
+
+/* ── Masthead refinements ─────────────────────────────────────────────── */
+.hero-eyebrow {
+  color: var(--on-ink-muted);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.hero-eyebrow span { color: var(--steel-400); }
+[lang="ar"] .hero-eyebrow { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+@media (max-width: 1100px) { .hero-copy > .hero-eyebrow { margin-bottom: var(--s-5); } }
+
+/* Route tiles: on hover a fill rises from the foot of the tile. */
+.hero-path { position: relative; isolation: isolate; overflow: hidden; }
+.hero-path::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.hero-path.is-sell::before { background: var(--navy-700); }
+.hero-path:hover::before, .hero-path:focus-visible::before { transform: scaleY(1); }
+.hero-path:not(.is-sell):hover, .hero-path:not(.is-sell):focus-visible { color: var(--navy-800); background: transparent; border-color: var(--white); }
+.hero-path:not(.is-sell):hover .hero-path-note, .hero-path:not(.is-sell):focus-visible .hero-path-note { color: var(--steel-700); }
+.hero-path.is-sell:hover, .hero-path.is-sell:focus-visible { color: var(--white); background: var(--white); border-color: var(--navy-700); }
+.hero-path.is-sell:hover .hero-path-note, .hero-path.is-sell:focus-visible .hero-path-note { color: var(--on-ink-body); }
+@media (prefers-reduced-motion: reduce) { .hero-path::before { transition: none; } }

@@ -69,8 +69,9 @@ export async function startHeroMotion({ hero, plate, rtl }) {
   ctx.add(() => {
     const lines = hero.querySelectorAll(".hero-line");
     const { inner } = splitRows(lines, rtl ? "words" : "words,chars");
-    gsap.set(lines, { visibility: "visible" });
+    gsap.set([lines, ".hero-eyebrow"], { visibility: "visible" });
     typeTimeline = gsap.timeline({ defaults: { ease: "aalkc.settle" } });
+    typeTimeline.from(".hero-eyebrow", { y: 12, autoAlpha: 0, duration: 1.1 }, 0);
     if (rtl) typeTimeline.from(inner.words, { yPercent: 105, duration: 1.25, stagger: 0.07 }, 0.1);
     else typeTimeline.from(inner.chars, { yPercent: 118, rotate: 6, transformOrigin: "0% 100%", duration: 1.2, stagger: 0.022 }, 0.1);
 
@@ -123,7 +124,7 @@ export async function startHeroMotion({ hero, plate, rtl }) {
   if (!lens) return () => ctx.revert();
 
   const s = lens.state;
-  Object.assign(s, { zoom: 1.14, blur: 1, focus: 0.96, dawn: 1, light: 0, lightX: -0.3, vignette: 0.78, grain: 0.05, posX: phone ? 0 : 0.5 });
+  Object.assign(s, { zoom: 1.14, blur: 1, focus: 0.96, dawn: 1, light: 0, lightX: -0.3, vignette: 0.78, grain: 0.05, film: 0, posX: phone ? 0 : 0.5 });
   lens.render();
   plate.dataset.gl = "";
   gsap.ticker.add(draw);
@@ -132,7 +133,7 @@ export async function startHeroMotion({ hero, plate, rtl }) {
   resizeObserver.observe(stage);
 
   ctx.add(() => {
-    const reveal = gsap.timeline({ paused: true, onUpdate: touch, onComplete: () => { s.grain = 0.014; touch(); } });
+    const reveal = gsap.timeline({ paused: true, onUpdate: touch, onComplete: () => { s.grain = 0.014; touch(); followPointer(); } });
     reveal
       .to(s, { dawn: 0, duration: 2.6, ease: "power2.inOut" }, 0.05)
       .to(s, { blur: 0, duration: 2.5, ease: "aalkc.pull" }, 0.2)
@@ -143,7 +144,8 @@ export async function startHeroMotion({ hero, plate, rtl }) {
       .to(s, { light: 0.7, duration: 1.1, ease: "power2.out" }, 0.65)
       .to(s, { light: 0, duration: 1.2, ease: "power2.in" }, 2.3)
       .to(s, { grain: 0.014, duration: 3, ease: "power1.out" }, 0)
-      .to(s, { seed: 60, duration: 3.6, ease: "none" }, 0);
+      .to(s, { seed: 60, duration: 3.6, ease: "none" }, 0)
+      .fromTo(s, { film: 0 }, { film: 0.85, duration: 2.4, ease: "power2.inOut" }, 1.4);
 
     // Played when the photograph is actually on screen.
     ScrollTrigger.create({ trigger: plate, start: "top 75%", once: true, onEnter: () => reveal.play() });
@@ -158,7 +160,8 @@ export async function startHeroMotion({ hero, plate, rtl }) {
         scrollTrigger: { trigger: plate, start: "top 85%", end: "bottom 35%", scrub: 0.8 },
       });
     }
-    // Wider screens: the camera eases in as the hero scrolls away.
+    // Wider screens: as the hero scrolls away the camera eases in and the
+    // lens loses focus and dims, like a camera pulling back from the scene.
     else {
       gsap.to(stage, {
         scale: 1.07,
@@ -166,10 +169,37 @@ export async function startHeroMotion({ hero, plate, rtl }) {
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
       });
+      gsap.to(s, {
+        scrollBlur: 0.5,
+        scrollDim: 0.3,
+        ease: "power1.in",
+        onUpdate: touch,
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
     }
   });
 
+  // After the reveal, on screens with a mouse: a soft key light follows the
+  // pointer across the yard, and fades when the pointer leaves.
+  const pointerOff = [];
+  function followPointer() {
+    if (phone || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const lightX = gsap.quickTo(s, "lightX", { duration: 1.4, ease: "power3.out", onUpdate: touch });
+    const light = gsap.quickTo(s, "light", { duration: 1.1, ease: "power2.out", onUpdate: touch });
+    const move = (event) => {
+      const rect = stage.getBoundingClientRect();
+      if (event.clientY < rect.top || event.clientY > rect.bottom) { light(0); return; }
+      lightX((event.clientX - rect.left) / rect.width);
+      light(0.5);
+    };
+    const leave = () => light(0);
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerleave", leave);
+    pointerOff.push(() => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); });
+  }
+
   return () => {
+    pointerOff.forEach((off) => off());
     gsap.ticker.remove(draw);
     resizeObserver.disconnect();
     ctx.revert();

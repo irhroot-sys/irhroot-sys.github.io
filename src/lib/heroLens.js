@@ -5,7 +5,9 @@
 //     bloom into soft bokeh discs, as a real lens defocuses;
 //   · a low key light raking across the yard, strongest on bright surfaces;
 //   · exposure rising from a pre-dawn navy to daylight, vignette and grain;
-//   · the site's photo grade, so the settled frame matches the <img> exactly.
+//   · the site's photo grade, finished with a filmic curve: soft highlight
+//     roll-off, cool shadows, warm highlights;
+//   · scroll depth: the lens loses focus and dims as the hero leaves.
 // It draws only when asked (render()), never in a loop of its own.
 
 const VERTEX = `
@@ -31,6 +33,9 @@ uniform float uLightX;
 uniform float uVignette;
 uniform float uGrain;
 uniform float uSeed;
+uniform float uFilm;
+uniform float uScrollBlur;
+uniform float uScrollDim;
 varying vec2 vUv;
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
@@ -46,7 +51,8 @@ vec3 tap(vec2 uv) {
 
 void main() {
   float depth = clamp(abs(vUv.y - uFocus) * 1.7, 0.0, 1.0);
-  float radius = uBlur * (4.0 + 24.0 * depth) + uBlur * uBlur * 16.0;
+  float b = clamp(uBlur + uScrollBlur, 0.0, 1.0);
+  float radius = b * (4.0 + 24.0 * depth) + b * b * 16.0;
   vec3 col;
   if (radius < 0.35) {
     col = tap(vUv);
@@ -80,6 +86,18 @@ void main() {
   col = mix(vec3(g), col, 0.8);
   col = (col - 0.5) * 1.05 + 0.5;
   col *= 0.96;
+
+  // Filmic finish, in linear light: an ACES-style curve deepens the shadows,
+  // keeps the midtones and rolls the highlights off softly; then a touch of
+  // saturation, cool shadows and warm highlights.
+  vec3 lin = pow(max(col, 0.0), vec3(2.2)) * 1.0;
+  vec3 aces = clamp((lin * (2.51 * lin + 0.03)) / (lin * (2.43 * lin + 0.59) + 0.14), 0.0, 1.0);
+  vec3 curve = pow(aces, vec3(1.0 / 2.2));
+  float tone = dot(curve, LUMA);
+  curve = mix(vec3(tone), curve, 1.3);
+  curve *= mix(vec3(0.98, 0.995, 1.03), vec3(1.025, 1.0, 0.97), smoothstep(0.2, 0.85, tone));
+  col = mix(col, curve, uFilm);
+  col *= 1.0 - uScrollDim;
 
   vec2 q = vUv - 0.5;
   q.x *= uRes.x / uRes.y * 0.5;
@@ -151,11 +169,11 @@ export function createHeroLens(stage, source, aspect, { allowSoftware = false } 
     return null;
   }
 
-  const names = ["uRes", "uCover", "uPosX", "uZoom", "uBlur", "uFocus", "uDawn", "uLight", "uLightX", "uVignette", "uGrain", "uSeed"];
+  const names = ["uRes", "uCover", "uPosX", "uZoom", "uBlur", "uFocus", "uDawn", "uLight", "uLightX", "uVignette", "uGrain", "uSeed", "uFilm", "uScrollBlur", "uScrollDim"];
   const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
 
   // Animated by GSAP; read on every render.
-  const state = { posX: 0.5, zoom: 1, blur: 0, focus: 0.55, dawn: 0, light: 0, lightX: -0.3, vignette: 0.18, grain: 0.014, seed: 0 };
+  const state = { posX: 0.5, zoom: 1, blur: 0, focus: 0.55, dawn: 0, light: 0, lightX: -0.3, vignette: 0.18, grain: 0.014, seed: 0, film: 1, scrollBlur: 0, scrollDim: 0 };
   const imageAspect = aspect;
   let width = 0;
   let height = 0;
@@ -188,6 +206,9 @@ export function createHeroLens(stage, source, aspect, { allowSoftware = false } 
     gl.uniform1f(loc.uVignette, state.vignette);
     gl.uniform1f(loc.uGrain, state.grain);
     gl.uniform1f(loc.uSeed, state.seed);
+    gl.uniform1f(loc.uFilm, state.film);
+    gl.uniform1f(loc.uScrollBlur, state.scrollBlur);
+    gl.uniform1f(loc.uScrollDim, state.scrollDim);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 
