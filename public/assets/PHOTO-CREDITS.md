@@ -4,6 +4,7 @@
 
 Supplied by AALKC (October 2026) from the company's own photograph library ("WEBSITE IMAGES"): its yard, fleet, equipment and handled material. Used throughout the site — the homepage hero, page heroes, services, material families, sector guides and "The yard" gallery — with captions and alt text that describe only what is visible. Resized to at most 1920 px and re-encoded as WebP; no other alterations. The table of where each is used is `src/data/photos.js`.
 
+- `aalkc-yard-entrance-day.webp` — the AALKC yard entrance by day: gate, weighbridge and company sign (homepage hero). Supplied by AALKC, December 2026.
 - `aalkc-yard-entrance-night.webp` — the AALKC yard entrance at night, company sign on the gate wall (homepage hero, Contact).
 - `cable-reel-loading`, `cable-reel-trucks`, `crane-cable-reels`, `flatbed-cable-loops`, `cable-drums-grapple` — cable reels and cable handling and transport.
 - `cast-metal-components`, `structural-scrap-yard`, `ferrous-scrap-yard`, `grapple-steel-piles`, `steel-channels-pipes`, `steel-plates`, `steel-beams-containers`, `galvanized-cable-trays` — ferrous and structural material.

@@ -13,6 +13,7 @@ export const responsiveImages = {
   "/assets/service-construction-materials.webp": { width: 1690, height: 931 },
   // AALKC's own photographs of its yard, fleet and material (see
   // public/assets/PHOTO-CREDITS.md), plus one licensed foundry photograph.
+  "/assets/yard/aalkc-yard-entrance-day.webp": { width: 1568, height: 714 },
   "/assets/yard/aalkc-yard-entrance-night.webp": { width: 1448, height: 1086 },
   "/assets/yard/cable-reel-loading.webp": { width: 1920, height: 1440 },
   "/assets/yard/cast-metal-components.webp": { width: 1440, height: 1920 },

@@ -9,7 +9,7 @@ import { ResponsiveImage } from "./ResponsiveImage.jsx";
 import { SkylineGraphic } from "./SkylineGraphic.jsx";
 import { photos } from "../data/photos.js";
 
-export const HERO_IMAGE = photos.yardEntrance.src;
+export const HERO_IMAGE = photos.yardEntranceDay.src;
 
 // The ledger under the statement: facts the company states elsewhere on the
 // site and in its registration, set the way a register would set them.
@@ -123,12 +123,16 @@ export function Hero() {
               className="hero-media-image"
               src={HERO_IMAGE}
               sizes={HOME_HERO_SIZES}
-              alt={t(photos.yardEntrance.alt)}
-              style={{ objectPosition: photos.yardEntrance.focus }}
+              alt={t(photos.yardEntranceDay.alt)}
+              style={{ objectPosition: photos.yardEntranceDay.focus }}
               loading="eager"
               fetchPriority="high"
               decoding="async"
             />
+            {/* The opening: two navy leaves part like the yard gate, then a
+                single band of light crosses the sign. Decorative only. */}
+            <span className="hero-gate" aria-hidden="true"><span /><span /></span>
+            <span className="hero-sheen" aria-hidden="true" />
           </div>
         </figure>
         <SkylineGraphic className="hero-skyline" />

@@ -292,6 +292,7 @@
   --photo-grade: saturate(.66) contrast(1.07) brightness(.97);
   --photo-grade-hover: saturate(.84) contrast(1.06) brightness(1);
   --photo-grade-dark: saturate(.6) contrast(1.1) brightness(.84);
+  --photo-grade-day: saturate(.8) contrast(1.05) brightness(.96);   /* daylight, kept in the steel register */
 
   /* Aspect tokens shared by components and their tests. */
   --media-ratio: 4 / 3;
