@@ -99,13 +99,22 @@ export function Hero() {
           <p className="hero-lede">
             {t("A licensed scrap metal buyer in Dammam since 2017. We collect ferrous and non-ferrous scrap, grade it at source, and weigh and document every load from enquiry to payment.")}
           </p>
-          <div className="hero-actions">
-            <button type="button" className="primary-button" onClick={() => openQuote()}>
-              {t("Request a quote")} <LuArrowRight className="directional-icon" />
-            </button>
-            <Link className="inline-action" to="/services">
-              {t("Explore our capabilities")} <LuArrowRight className="directional-icon" />
+          {/* The two commercial routes come first, as equal choices; a
+              general quote stays one tap away for anything else. */}
+          <nav className="hero-paths" aria-label={t({ en: "Choose your route", ar: "اختر مسارك" })}>
+            <Link className="hero-path is-sell" to="/sell">
+              <span className="hero-path-title">{t("Sell scrap")} <LuArrowRight className="directional-icon" aria-hidden="true" /></span>
+              <span className="hero-path-note">{t({ en: "Collected or delivered, graded and weighed", ar: "بالجمع أو التسليم، مع التصنيف والوزن" })}</span>
             </Link>
+            <Link className="hero-path is-buy" to="/buy">
+              <span className="hero-path-title">{t("Buy materials")} <LuArrowRight className="directional-icon" aria-hidden="true" /></span>
+              <span className="hero-path-note">{t({ en: "Graded scrap for mills, foundries and international buyers", ar: "خردة مصنّفة للمصانع والمسابك والمشترين الدوليين" })}</span>
+            </Link>
+          </nav>
+          <div className="hero-actions">
+            <button type="button" className="inline-action" onClick={() => openQuote()}>
+              {t({ en: "Or request a general quote", ar: "أو اطلب عرض سعر عام" })} <LuArrowRight className="directional-icon" />
+            </button>
           </div>
         </div>
         <figure className="hero-plate">

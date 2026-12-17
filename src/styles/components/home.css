@@ -54,7 +54,36 @@
   .hero-line-2 { animation: line-unveil 1s var(--ease-out) .26s both; }
 }
 .hero-lede { max-width: 46ch; margin-top: var(--s-6); color: var(--on-ink-body); font-size: var(--fs-18); animation: rise .7s var(--ease-out) .5s both; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-7); animation: rise .7s var(--ease-out) .62s both; }
+/* The two routes: equal in size, distinct in finish (solid for selling, the
+   larger share of enquiries; outlined for buying), each with one line that
+   says what it covers. */
+/* Movement only: a fade would pass the white tile's text through low
+   contrast while it settles. */
+.hero-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); max-width: 600px; margin-top: var(--s-7); animation: rise-move .7s var(--ease-out) .62s both; }
+@keyframes rise-move { from { translate: 0 14px; } }
+.hero-path {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  min-height: 88px;
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--platinum);
+  color: var(--on-ink);
+  text-decoration: none;
+  transition: background var(--t-fast) var(--ease-std), border-color var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
+}
+.hero-path.is-sell { color: var(--navy-800); background: var(--white); border-color: var(--white); }
+.hero-path-title { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--fs-18); font-weight: 600; line-height: 1.25; }
+.hero-path-title svg { flex: none; font-size: 18px; transition: translate var(--t-fast) var(--ease-out); }
+.hero-path-note { font-size: var(--fs-15); line-height: 1.45; color: var(--on-ink-body); }
+.hero-path.is-sell .hero-path-note { color: var(--steel-700); }
+.hero-path:hover, .hero-path:focus-visible { background: var(--navy-700); border-color: var(--white); }
+.hero-path.is-sell:hover, .hero-path.is-sell:focus-visible { background: var(--mist); color: var(--navy-900); }
+.hero-path:hover .hero-path-title svg { translate: 4px 0; }
+[dir="rtl"] .hero-path:hover .hero-path-title svg { translate: -4px 0; }
+.hero-path:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-5); animation: rise .7s var(--ease-out) .7s both; }
+.hero-actions button.inline-action { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 @keyframes rise { from { opacity: .82; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 
 /* The photograph: from the header to the credentials band, from column 8 to
@@ -419,8 +448,15 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
 }
 @media (max-width: 620px) {
   .hero-grid { padding-block: var(--s-8) 0; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .hero-actions .inline-action { justify-content: center; }
+  /* Side by side on phones too, so both routes sit on the first screen. */
+  .hero-paths { gap: var(--s-2); margin-top: var(--s-5); }
+  .hero-path { min-height: 0; padding: var(--s-3) var(--s-4); }
+  .hero-path-title { font-size: var(--fs-17); }
+  .hero-path-note { font-size: var(--fs-14); line-height: 1.35; }
+  .hero-lede { margin-top: var(--s-4); }
+  .hero-actions { margin-top: var(--s-2); }
+  .hero-actions { justify-content: center; }
+  .hero-actions .inline-action { justify-content: center; min-height: 44px; }
   /* Phones: the photograph takes the whole statement area, clear across its
      upper half, and the statement sits on a navy fall-off at its foot. The
      skyline silhouette is left out here, where it would muddy the photo. */
@@ -436,9 +472,9 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
     aspect-ratio: auto;
     animation: none;
   }
-  .hero-copy { grid-row: 1; align-self: end; padding-block: 46svh var(--s-7); }
+  .hero-copy { grid-row: 1; align-self: end; padding-block: 28svh var(--s-5); }
   .hero-media::after {
-    background: linear-gradient(180deg, rgba(10, 40, 72, .1) 0%, rgba(10, 40, 72, 0) 24%, rgba(10, 40, 72, .6) 46%, rgba(14, 51, 92, .92) 64%, var(--surface-ink) 80%);
+    background: linear-gradient(180deg, rgba(10, 40, 72, .1) 0%, rgba(10, 40, 72, 0) 18%, rgba(10, 40, 72, .55) 34%, rgba(14, 51, 92, .9) 54%, var(--surface-ink) 74%);
   }
   .hero-skyline { display: none; }
   .closing-phone { grid-template-columns: minmax(0, 1fr); grid-template-areas: "key" "value" "actions"; }
@@ -458,4 +494,11 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
 @media (prefers-reduced-motion: reduce) {
   .hero-media-image { animation: none; scale: 1.02; transition: none; }
   .capability-plate, .capability-copy { transition: none; }
+}
+
+/* Shorter phones: the intro paragraph gives way so both routes stay on the
+   first screen; the credentials strip directly below carries its key facts
+   (licensed, Dammam, since 2017). */
+@media (max-width: 620px) and (max-height: 760px) {
+  .hero-lede { display: none; }
 }

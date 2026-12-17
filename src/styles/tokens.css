@@ -87,11 +87,11 @@
   --heading: var(--navy-800);
   --text-strong: var(--steel-900);
   --text: var(--steel-800);
-  --text-muted: var(--steel-600);
+  --text-muted: var(--steel-700);   /* 8.1:1 on white, 7.5:1 on mist */
   --text-copy: var(--steel-800);   /* supporting paragraphs: darker steel, 10.6:1 */
   --on-ink: #FFFFFF;
   --on-ink-body: #C5D2E0;      /* 8.3:1 on navy-800 */
-  --on-ink-muted: #A9BBCF;     /* 6.5:1 on navy-800, 7.6:1 on navy-900 */
+  --on-ink-muted: #B9C8D8;     /* 7.5:1 on navy-800, 8.7:1 on navy-900 */
 
   /* ── Roles: signal ───────────────────────────────────────────────────── */
   --signal: var(--navy-500);
@@ -204,8 +204,10 @@
   --track-brand: .015em;       /* wide capitals want a little air */
 
   --fs-11: .6875rem;
-  --fs-12: .75rem;
-  --fs-13: .8125rem;
+  /* Floor raised: the old 12/13 px steps read as fine print on phones. Meta
+     labels, footer and form markers now start at 13.5 / 14 px. */
+  --fs-12: .84375rem;
+  --fs-13: .875rem;
   --fs-14: .875rem;
   --fs-15: .9375rem;
   --fs-16: 1rem;

@@ -29,8 +29,13 @@ export function QuoteModal() {
         && element.getClientRects().length > 0
         && !element.parentElement?.closest("details:not([open])")
         || (element.tagName === "SUMMARY" && element.getClientRects().length > 0));
-    const first = modal.querySelector('input[name="name"]') || focusable()[0];
-    first?.focus();
+    // On a touch screen, focusing a field would open the keyboard over half
+    // the dialog before the visitor has read it, so focus goes to the dialog
+    // itself (screen readers announce its title). With a mouse or keyboard,
+    // focus goes straight to the first field.
+    const coarse = window.matchMedia?.("(pointer: coarse)").matches;
+    const first = coarse ? modal : (modal.querySelector('input[name="name"]') || focusable()[0]);
+    first?.focus({ preventScroll: true });
 
     const trapFocus = (event) => {
       if (event.key === "Escape") {
@@ -102,10 +107,17 @@ export function QuoteModal() {
     <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) closeQuote();
     }}>
-      <section className="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title" ref={modalRef}>
-        <button type="button" className="modal-close" aria-label={t("Close enquiry form")} onClick={closeQuote}>
-          <LuX />
-        </button>
+      <section className="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabIndex={-1} ref={modalRef}>
+        {/* A slim bar outside the scrolling body keeps the close button in
+            reach however short the screen and however far the form scrolls,
+            without anything scrolling underneath it. */}
+        <div className="quote-modal-bar">
+          <span className="modal-kicker">{t("AALKC Enquiry")}</span>
+          <button type="button" className="modal-close" aria-label={t("Close enquiry form")} onClick={closeQuote}>
+            <LuX />
+          </button>
+        </div>
+        <div className="quote-modal-body">
         {status === "success" ? (
           <div className="success-state" role="status">
             <LuCircleCheck />
@@ -115,7 +127,6 @@ export function QuoteModal() {
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <span className="modal-kicker">{t("AALKC Enquiry")}</span>
             <h2 id="quote-title">{title}</h2>
             <p>{prompt}</p>
             {quoteContext.service && <div className="selected-context">{t("Regarding")} <strong>{t(quoteContext.service)}</strong></div>}
@@ -123,14 +134,17 @@ export function QuoteModal() {
                 folds away, so the dialog fits one screen. A material chosen
                 on the page that opened the dialog keeps the details open. */}
             <div className="form-row">
-              <label>{t("Full name")} <span className="field-status">{t("Required")}</span><input name="name" autoComplete="name" minLength="2" required autoFocus /></label>
+              <label>{t("Full name")} <span className="field-status">{t("Required")}</span><input name="name" autoComplete="name" minLength="2" required /></label>
               <label>{t("Phone")} <span className="field-status">{t("Required")}</span><input name="phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" required /></label>
             </div>
             <div className="form-row">
               <label>{t("Email")} <span className="field-status">{t("Required")}</span><input name="email" type="email" autoComplete="email" required /></label>
               {!quoteContext.service && (
-                <label>{t("Service")}
-                  <select name="service" defaultValue="Scrap Metal Trading">
+                // No service is preselected: the visitor chooses one, so an
+                // enquiry is never filed under a service they did not pick.
+                <label>{t("Service")} <span className="field-status">{t("Required")}</span>
+                  <select name="service" defaultValue="" required>
+                    <option value="" disabled>{t({ en: "Choose a service", ar: "اختر الخدمة" })}</option>
                     {services.map((service) => <option key={service.slug} value={service.title}>{t(service.title)}</option>)}
                   </select>
                 </label>
@@ -160,6 +174,7 @@ export function QuoteModal() {
             </button>
           </form>
         )}
+        </div>
       </section>
     </div>
   );

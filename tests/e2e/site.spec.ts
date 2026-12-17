@@ -88,7 +88,8 @@ test('responds immediately to reduced motion and keeps touch depth static', asyn
   if (testInfo.project.name === 'desktop-chromium') {
     const bounds = await hero.boundingBox();
     expect(bounds).not.toBeNull();
-    await page.mouse.move(bounds!.x + bounds!.width * 0.82, bounds!.y + bounds!.height * 0.68);
+    // Kept on screen: the hero can be taller than a 720px-high window.
+    await page.mouse.move(bounds!.x + bounds!.width * 0.82, bounds!.y + Math.min(bounds!.height * 0.68, 560));
     await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).not.toBe('0px');
   } else {
     await hero.dispatchEvent('pointermove', { clientX: 330, clientY: 240, pointerType: 'touch' });
@@ -114,7 +115,13 @@ test('supports keyboard navigation and the quote dialog focus trap', async ({ pa
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
   await page.getByRole('button', { name: /Request a Quote/i }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').locator('input[name="name"]')).toBeFocused();
+  // A touch screen focuses the dialog itself, so the keyboard does not open
+  // over it; a mouse or keyboard user lands in the first field.
+  if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+    await expect(page.getByRole('dialog')).toBeFocused();
+  } else {
+    await expect(page.getByRole('dialog').locator('input[name="name"]')).toBeFocused();
+  }
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
 });
