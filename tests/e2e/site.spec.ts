@@ -72,7 +72,8 @@ test('scopes cinematic depth to the desktop hero and resets it on exit', async (
 
   // Clear of the floating contact dock, which sits over the hero's lower
   // trailing corner on short viewports.
-  await page.mouse.move(bounds!.x + bounds!.width * 0.8, bounds!.y + bounds!.height * 0.55);
+  // Kept on screen: the full-picture hero is taller than a 720px-high window.
+  await page.mouse.move(bounds!.x + bounds!.width * 0.8, bounds!.y + Math.min(bounds!.height * 0.55, 480));
   await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).not.toBe('0px');
 
   await page.mouse.move(8, 8);

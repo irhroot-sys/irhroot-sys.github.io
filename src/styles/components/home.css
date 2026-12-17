@@ -111,24 +111,22 @@
    1. Two navy leaves part from the centre, as the yard gate opens (0.2s).
    2. Behind them the photograph pushes in from dusk to daylight (2.8s).
    3. One band of light crosses the plate and the sign (from 1.5s).
-   4. Then, on devices with a pointer, one slow 16s drift, which comes to rest.
+   4. On phones, where the panorama is cropped to fit, the frame pans once
+      across the whole yard and rests on the sign.
    All of it is decoration: reduced motion shows the settled frame. */
 .hero-media-image {
-  scale: 1.04;
+  scale: 1.02;
   translate: var(--hero-depth-x) var(--hero-depth-y);
   filter: var(--photo-grade-day);
   animation: hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both;
   transition: translate .6s var(--ease-out);
 }
+/* Settles at 1.02, not 1: the whole picture stays in frame, with just
+   enough margin for the pointer depth effect to move it without a gap. */
 @keyframes hero-settle {
-  from { scale: 1.16; filter: saturate(.35) contrast(1.05) brightness(.58); }
-  to { scale: 1.04; filter: var(--photo-grade-day); }
+  from { scale: 1.14; filter: saturate(.35) contrast(1.05) brightness(.58); }
+  to { scale: 1.02; filter: var(--photo-grade-day); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* One long drift that comes to rest: the hero never loops (e2e guard). */
-  .hero-media-image { animation: hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both, hero-drift 16s cubic-bezier(.37, 0, .63, 1) 3s 1 forwards; }
-}
-@keyframes hero-drift { from { scale: 1.04; } to { scale: 1.075; } }
 
 /* Physical left and right in both languages: a gate opens the same way
    whichever way the page reads. */
@@ -548,4 +546,79 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
    (licensed, Dammam, since 2017). */
 @media (max-width: 620px) and (max-height: 760px) {
   .hero-lede { display: none; }
+}
+
+/* ── Full-picture hero ─────────────────────────────────────────────────────
+   The yard entrance is a wide panorama, shown whole: the statement, intro
+   and the two routes sit in a navy masthead, and the photograph runs edge to
+   edge beneath it at its own proportions, never cropped or mirrored, so the
+   gate, weighbridge and sign read the same in both languages. Later in the
+   file than the split and overlay rules above, which it replaces. */
+.hero { min-height: 0; grid-template-rows: auto auto; }
+.hero-grid { align-items: end; padding-block: clamp(32px, 3.2vw, 56px) 0; }
+/* A tighter statement on wide screens, so most of the yard is on the first
+   screen beneath it. */
+@media (min-width: 1101px) {
+  .hero h1 { font-size: clamp(2.75rem, 1rem + 3vw, 4.1rem); }
+  html[lang="ar"] .hero h1 { font-size: clamp(2.6rem, 1rem + 2.8vw, 3.9rem); line-height: 1.4; }
+  .hero-copy > .hero-lede { font-size: var(--fs-17); }
+  .hero-copy > .hero-paths { margin-top: var(--s-5); }
+}
+.hero-copy {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: calc(var(--gutter) * 2);
+  align-items: end;
+}
+.hero-copy > h1 { grid-column: 1; grid-row: 1 / span 3; align-self: end; }
+.hero-copy > :not(h1) { grid-column: 2; }
+.hero-copy > .hero-lede { margin-top: 0; }
+.hero-plate {
+  position: relative;
+  inset: auto;
+  grid-column: 1 / -1;
+  align-self: auto;
+  height: auto;
+  margin-top: clamp(28px, 2.8vw, 44px);
+  margin-inline: calc(-1 * var(--hero-bleed));
+  aspect-ratio: 1568 / 714;
+}
+.hero-plate .hero-media-image { object-position: 50% 50%; }
+.hero-media::after { background: linear-gradient(0deg, rgba(10, 40, 72, .4) 0%, rgba(10, 40, 72, 0) 16%); }
+
+@media (max-width: 1100px) {
+  .hero-copy { display: block; }
+  .hero-copy > .hero-lede { margin-top: var(--s-6); }
+}
+@media (max-width: 620px) {
+  .hero-grid { min-height: 0; grid-template-rows: auto auto; padding-block: var(--s-7) 0; }
+  .hero-copy { grid-row: auto; align-self: auto; padding-block: 0; }
+  .hero-copy > .hero-lede { margin-top: var(--s-4); }
+  /* A wide band, cropped to fit the phone; the pan below shows the rest. */
+  .hero-plate { grid-row: auto; align-self: auto; height: auto; aspect-ratio: 16 / 10; margin-top: var(--s-6); }
+  .hero-plate .hero-media-image { object-position: 100% 50%; }
+  .hero-media::after { background: linear-gradient(0deg, rgba(10, 40, 72, .4) 0%, rgba(10, 40, 72, 0) 24%); }
+}
+@media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+  .hero-plate .hero-media-image {
+    animation:
+      hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both,
+      hero-pan 10s cubic-bezier(.45, 0, .25, 1) 1.4s 1 both;
+  }
+}
+@keyframes hero-pan { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+/* Where the browser supports it, the pan follows the scroll instead of the
+   clock: the band sits below the routes, so a timed pan would be over before
+   the visitor reaches it. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+    .hero-plate .hero-media-image {
+      animation:
+        hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both,
+        hero-pan linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 40% cover 75%;
+    }
+  }
 }

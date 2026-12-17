@@ -124,7 +124,6 @@ export function Hero() {
               src={HERO_IMAGE}
               sizes={HOME_HERO_SIZES}
               alt={t(photos.yardEntranceDay.alt)}
-              style={{ objectPosition: photos.yardEntranceDay.focus }}
               loading="eager"
               fetchPriority="high"
               decoding="async"
