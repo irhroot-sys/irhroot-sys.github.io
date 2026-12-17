@@ -111,7 +111,7 @@
    1. Two navy leaves part from the centre, as the yard gate opens (0.2s).
    2. Behind them the photograph pushes in from dusk to daylight (2.8s).
    3. One band of light crosses the plate and the sign (from 1.5s).
-   4. Then, on devices with a pointer, a slow drift keeps the yard alive.
+   4. Then, on devices with a pointer, one slow 16s drift, which comes to rest.
    All of it is decoration: reduced motion shows the settled frame. */
 .hero-media-image {
   scale: 1.04;
@@ -125,9 +125,10 @@
   to { scale: 1.04; filter: var(--photo-grade-day); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-media-image { animation: hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both, hero-drift 32s ease-in-out 3s infinite alternate; }
+  /* One long drift that comes to rest: the hero never loops (e2e guard). */
+  .hero-media-image { animation: hero-settle 2.8s cubic-bezier(.16, 1, .3, 1) .15s both, hero-drift 16s cubic-bezier(.37, 0, .63, 1) 3s 1 forwards; }
 }
-@keyframes hero-drift { from { scale: 1.04; } to { scale: 1.09; } }
+@keyframes hero-drift { from { scale: 1.04; } to { scale: 1.075; } }
 
 /* Physical left and right in both languages: a gate opens the same way
    whichever way the page reads. */
