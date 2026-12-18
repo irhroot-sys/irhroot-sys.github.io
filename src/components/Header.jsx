@@ -88,8 +88,8 @@ export function Header() {
           <BrandMark className="brand-mark" animate />
           <span className="brand-wordmark" aria-hidden="true">
             <strong lang="en" dir="ltr">AALKC</strong>
-            <span lang="en">Amanat Al-Kalima Company</span>
             <span lang="ar" dir="rtl">شركة أمانة الكلمة</span>
+            <span lang="en">Amanat Al-Kalima Company</span>
           </span>
         </Link>
 

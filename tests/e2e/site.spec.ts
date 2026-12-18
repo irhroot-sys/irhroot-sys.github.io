@@ -22,31 +22,19 @@ test('renders critical content in the new industrial design', async ({ page }) =
   expect(runtimeErrors).toEqual([]);
 });
 
-test('loads the cinematic hero as high-priority media without hiding conversion content', async ({ page }) => {
+test('opens on the signboard hero with both routes and the registration in view', async ({ page }) => {
   await page.goto('/');
 
   const hero = page.locator('.hero');
-  const image = hero.locator('img.hero-media-image');
   const heading = hero.getByRole('heading', { level: 1 });
-  const actions = hero.locator('.hero-actions');
-
-  await expect(image).toHaveAttribute('src', '/assets/yard/aalkc-yard-entrance-floodlit.webp');
-  await expect(image).toHaveAttribute('fetchpriority', 'high');
-  await expect(image).toHaveJSProperty('complete', true);
   await expect(heading).toBeVisible();
-  await expect(actions).toBeVisible();
-
-  // The preload must offer exactly the candidates the <picture> chooses from,
-  // so the browser downloads the hero once — never the preload plus a second,
-  // different file.
-  const preload = page.locator('link[rel="preload"][as="image"]');
-  await expect(preload).toHaveCount(1);
-  const preloadCandidates = (await preload.getAttribute('imagesrcset'))!.split(',').map((candidate) => candidate.trim().split(' ')[0]);
-  const chosen = new URL(await image.evaluate((element: HTMLImageElement) => element.currentSrc)).pathname;
-  expect(preloadCandidates).toContain(chosen);
-  const chosenDownloads = await page.evaluate((path) => performance.getEntriesByType('resource')
-    .filter((entry) => new URL(entry.name).pathname === path).length, chosen);
-  expect(chosenDownloads).toBe(1);
+  await expect(hero.locator('.hero-actions')).toBeVisible();
+  await expect(hero.locator('.hero-path')).toHaveCount(2);
+  // The board carries the company's name in both scripts and its registration.
+  await expect(hero.locator('.sign-ar')).toHaveText('شركة أمانة الكلمة');
+  await expect(hero.locator('.sign-id')).toContainText('7050308233');
+  // The signboard is drawn live (SVG and text): no photograph to preload.
+  await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(0);
 
   const entranceState = await heading.evaluate((element) => {
     const style = getComputedStyle(element.firstElementChild ?? element);
@@ -99,7 +87,7 @@ test('responds immediately to reduced motion and keeps touch depth static', asyn
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).toBe('0px');
   await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-y').trim())).toBe('0px');
-  await expect(hero.locator('.hero-media-image')).toHaveCSS('animation-name', 'none');
+  await expect(hero.locator('.sign-logo .logo-a')).toHaveCSS('animation-name', 'none');
 });
 
 test('has no serious or critical axe findings', async ({ page }) => {
@@ -190,7 +178,7 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   expect(englishFonts.body).toMatch(/^"?futura-pt"?, "?General Sans/);
   expect(englishFonts.heading).toMatch(/^"?AALKC"?,/);
   expect(englishFonts.wordmark).toMatch(/^"?AALKC"?,/);
-  expect(englishFonts.section).toMatch(/^"?futura-pt/);
+  expect(englishFonts.section).toMatch(/^"?AALKC"?,/);
   expect(englishFonts.figure).toMatch(/^"?futura-pt/);
   // The project ships two weights of Sweet Square Pro and one of Mawzoon;
   // the browser must never fake the others.
@@ -206,8 +194,8 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   const activeNav = page.locator('.primary-nav a.active');
   const compactMenu = await page.evaluate(() => matchMedia('(max-width: 1279px)').matches);
   await expect(activeNav).toHaveCSS('color', compactMenu ? 'rgb(255, 255, 255)' : 'rgb(14, 51, 92)');
-  // Page titles use Futura PT; the AALKC capitals stay with the statement and wordmark.
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero h1')!).fontFamily)).toMatch(/^"?futura-pt/);
+  // Page titles are set in the AALKC capitals, as the brand file specifies.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero h1')!).fontFamily)).toMatch(/^"?AALKC"?,/);
   await page.goto('/');
 
   const footerLink = page.locator('.footer-links a').first();
@@ -547,22 +535,28 @@ test('renders the footer identity as live text tinted for the dark surface', asy
 
 test('shows the official mark in its own navy and steel on the white header', async ({ page }) => {
   // The header is white so the approved logo is never recoloured there: the A
-  // keeps the logo navy and the skyline bars keep the logo steel.
+  // keeps the logo's navy gradient and the skyline the logo's steel.
   await page.goto('/');
   const mark = page.locator('.brand .brand-mark');
   await expect(mark).toBeVisible();
-  const fills = await mark.evaluate((svg) => ({
-    a: getComputedStyle(svg.querySelector(':scope > path')!).fill,
-    bars: getComputedStyle(svg.querySelector(':scope > g path')!).fill,
-  }));
-  expect(fills).toEqual({ a: 'rgb(14, 51, 92)', bars: 'rgb(125, 131, 137)' });
+  const stops = await mark.evaluate((svg) => {
+    const fillOf = (path: Element) => getComputedStyle(path).fill;
+    const gradient = (fill: string) => {
+      const id = fill.match(/#([^"')]+)/)?.[1];
+      return [...(svg.querySelector(`[id="${id}"]`)?.querySelectorAll('stop') ?? [])].map((stop) => stop.getAttribute('stop-color'));
+    };
+    const [a, city] = [...svg.querySelectorAll(':scope > path')];
+    return { a: gradient(fillOf(a)), city: gradient(fillOf(city)) };
+  });
+  expect(stops.a).toContain('#0E335C');
+  expect(stops.city).toContain('#7D8389');
   // The mark assembles on load, and once its motion has finished every
   // reveal clip sits at rest over the whole mark: the approved artwork, intact.
   const rest = await mark.evaluate(async (svg) => {
     await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
     return [...svg.querySelectorAll('.mark-reveal')].map((rect) => getComputedStyle(rect).transform);
   });
-  expect(rest).toHaveLength(3);
+  expect(rest).toHaveLength(2);
   for (const transform of rest) expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(transform);
   const headerSurface = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')!, '::before').backgroundColor);
   expect(headerSurface).toBe('rgb(255, 255, 255)');

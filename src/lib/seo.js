@@ -3,7 +3,7 @@ import { LANGUAGES, DEFAULT_LANGUAGE, directionFor, localizePath, plainText, tra
 import { knowledgeFaq } from "./knowledge.jsx";
 
 export const SITE_URL = "https://aalkc.com";
-const LOGO_PATH = "/assets/aalkc-logo-official-9233f531.svg";
+const LOGO_PATH = "/assets/aalkc-logo-2026.svg";
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const OG_LOCALES = { en: "en_US", ar: "ar_SA" };

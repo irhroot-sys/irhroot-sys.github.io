@@ -1,0 +1,184 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   AALKC 2026: the machined layer
+   Loaded last. Takes the site from the December 2026 brand file (logo
+   system, signboard, colour and type boards): navy leads, steel supports,
+   pale steel is the ground; titles are set in the company's own capitals;
+   every hard edge is cut on the signboard's diagonal. Patterns in the spirit
+   of heavy-equipment and performance-car flagships: big capitals, thin
+   rules, chamfered plates, measured motion, no ornament for its own sake.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* The brand file's palette, mapped onto the existing roles. */
+  --brand-navy: #0E335C;
+  --brand-deep: #0A2948;
+  --brand-steel: #7D8389;
+  --brand-steel-light: #A3A9AF;
+  --brand-pale: #F5F6F7;
+  --mist: var(--brand-pale);
+  --surface-alt: var(--brand-pale);
+  --chamfer: 12px;
+  --cut: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+  --ease-machine: cubic-bezier(.77, 0, .18, 1);
+  --grid-line: rgba(14, 51, 92, .07);
+  --grid-line-ink: rgba(255, 255, 255, .06);
+}
+
+/* ── Kicker: a navy rule and spaced capitals, as on the signboard ───────── */
+:is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker) {
+  gap: 12px;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+:is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker)::before {
+  width: 28px;
+  height: 2px;
+  background: var(--kicker-tall);
+}
+html[lang="ar"] :is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker) { letter-spacing: 0; text-transform: none; font-size: var(--fs-14); }
+
+/* ── Titles: the company's capitals ───────────────────────────────────────
+   Section and page titles take the brand face in capitals, tight and large;
+   Arabic titles take AALKC Kufi Bold (through the statement stack). */
+:is(.section-heading h2, .page-hero h1) {
+  font-family: var(--font-statement);
+  font-weight: 700;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+}
+.section-heading h2 { max-width: 17ch; font-size: clamp(2rem, .9rem + 2.7vw, 3.75rem); line-height: .98; }
+.section-heading.is-compact h2 { font-size: clamp(1.75rem, .9rem + 2vw, 2.75rem); }
+.section-heading.is-center h2 { max-width: 18ch; }
+html[lang="ar"] :is(.section-heading h2, .page-hero h1) { text-transform: none; letter-spacing: 0; }
+html[lang="ar"] .section-heading h2 { line-height: 1.3; }
+
+/* ── Buttons: chamfered plates, capitals ──────────────────────────────────
+   The chamfer clips any outline, so focus is drawn inside the plate. */
+:is(.primary-button, .secondary-button, .explore-button, .quote-button) {
+  min-height: 54px;
+  padding: 0 var(--s-6);
+  border-radius: 0;
+  clip-path: var(--cut);
+  font-size: var(--fs-13);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+:is(.secondary-button, .explore-button) { box-shadow: inset 0 0 0 1px var(--rule-strong); border-color: transparent; }
+.on-ink :is(.secondary-button, .explore-button) { box-shadow: inset 0 0 0 1px var(--rule-ink-strong); }
+:is(.primary-button, .secondary-button, .explore-button, .quote-button):focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+html[lang="ar"] :is(.primary-button, .secondary-button, .explore-button, .quote-button) { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+.inline-action { letter-spacing: .1em; text-transform: uppercase; font-size: var(--fs-13); }
+html[lang="ar"] .inline-action { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+
+/* ── Header: a precise bar ──────────────────────────────────────────────── */
+.site-header .primary-header { border-bottom: 1px solid var(--steel-200); }
+.primary-nav :is(a, button) { font-size: var(--fs-13); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+html[lang="ar"] .primary-nav :is(a, button) { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+.brand-wordmark strong { font-size: 18px; letter-spacing: .16em; }
+.brand-wordmark span[lang="ar"] { color: var(--navy-800); font-family: var(--family-arabic-heading); font-weight: 700; font-size: 12px; }
+.brand-wordmark span[lang="en"] { font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; }
+
+/* ── Interior page openings: deep navy, a drafting grid, a diagonal cut ───
+   Every page now opens like the signboard: the title in the company's
+   capitals on deep navy over a faint drafting grid, the photograph cut in
+   on the signboard's diagonal, and the steel band under it. */
+.page-hero {
+  color: var(--white);
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(70% 90% at 0% 100%, rgba(26, 78, 134, .5), transparent 60%),
+    var(--brand-deep);
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%);
+}
+.page-hero h1 { max-width: 15ch; color: var(--white); font-size: clamp(2.4rem, 1rem + 3.6vw, 4.6rem); line-height: .96; }
+html[lang="ar"] .page-hero h1 { line-height: 1.25; }
+.page-hero-copy > p { color: var(--on-ink-body); }
+.page-hero .page-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
+.page-breadcrumb { font-size: var(--fs-13); letter-spacing: .12em; text-transform: uppercase; }
+html[lang="ar"] .page-breadcrumb { letter-spacing: 0; text-transform: none; font-size: var(--fs-14); }
+.page-hero .page-breadcrumb { color: var(--on-ink-muted); }
+.page-hero .page-breadcrumb a { color: var(--white); text-decoration-color: rgba(255, 255, 255, .35); }
+.page-hero .page-breadcrumb a:hover, .page-hero .page-breadcrumb a:focus-visible { text-decoration-color: var(--white); }
+.page-hero .page-breadcrumb svg { color: var(--brand-steel-light); }
+.page-hero .page-breadcrumb :focus-visible { outline-color: var(--focus-on-ink); }
+.page-hero-plate { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+[dir="rtl"] .page-hero-plate { clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-plate { animation: plate-cut 1.25s var(--ease-machine) .1s both; }
+  [dir="rtl"] .page-hero-plate { animation-name: plate-cut-rtl; }
+  .page-hero::after { transform-origin: left center; animation: band-draw 1.1s var(--ease-machine) .45s both; }
+  [dir="rtl"] .page-hero::after { transform-origin: right center; }
+}
+@keyframes plate-cut { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes plate-cut-rtl { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%); } }
+@keyframes band-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 1100px) {
+  .page-hero-plate, [dir="rtl"] .page-hero-plate { clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); animation: none; }
+}
+
+/* ── Cards and plates: hard edges, a steel line that runs on hover ─────── */
+:is(.service-card, .product-card, .grading-card, .value-card, .mission-grid > article, .engagement-grid > li) { position: relative; }
+:is(.service-card, .product-card, .grading-card, .value-card)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--brand-navy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .6s var(--ease-machine);
+  pointer-events: none;
+}
+[dir="rtl"] :is(.service-card, .product-card, .grading-card, .value-card)::after { transform-origin: right center; }
+:is(.service-card, .product-card, .grading-card, .value-card):is(:hover, :focus-within)::after { transform: scaleX(1); }
+:is(.plate-frame, .service-media, .product-media, .service-detail-media) img { transition: scale 1.1s var(--ease-out), filter .6s var(--ease-std); }
+:is(.service-card, .product-card, .service-detail, .capability-stage):hover :is(.plate-frame, .service-media, .product-media, .service-detail-media) img { scale: 1.05; }
+
+/* ── Navy statements: the drafting grid behind them too ────────────────── */
+:is(.cta-band, .surface-ink) {
+  background-image:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Footer: deep navy, the stacked logo reversed, the steel band on top ── */
+.site-footer {
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    var(--brand-deep);
+  border-top: 6px solid var(--brand-navy);
+}
+.site-footer h2 { font-size: var(--fs-13); letter-spacing: .18em; text-transform: uppercase; }
+html[lang="ar"] .site-footer h2 { letter-spacing: 0; text-transform: none; }
+.footer-wordmark span[lang="ar"] { color: var(--white); font-family: var(--family-arabic-heading); font-weight: 700; font-size: var(--fs-18); }
+.footer-wordmark span[lang="en"] { letter-spacing: .16em; text-transform: uppercase; font-size: var(--fs-12); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.service-card, .product-card, .grading-card, .value-card)::after,
+  :is(.plate-frame, .service-media, .product-media, .service-detail-media) img { transition: none; }
+}
+
+/* Narrower desktops: the capitals menu tightens so the bar keeps one line. */
+@media (max-width: 1440px) {
+  .primary-nav { gap: clamp(12px, 1.3vw, 24px); }
+  .primary-nav :is(a, button) { font-size: 12.5px; letter-spacing: .07em; }
+  .site-header .quote-button { padding: 0 var(--s-5); letter-spacing: .1em; }
+}
+.site-header .header-quote { min-height: 48px; height: 48px; }
+
+/* The closing statement takes the capitals too. */
+:is(.closing-copy h2, .cta-band h2) { font-family: var(--font-statement); font-weight: 700; letter-spacing: .005em; line-height: .98; text-transform: uppercase; }
+html[lang="ar"] :is(.closing-copy h2, .cta-band h2) { text-transform: none; letter-spacing: 0; line-height: 1.3; }

@@ -1,75 +1,109 @@
 import { useId } from "react";
 
-// Inline reproduction of AALKC's official brand mark. The path data is
-// copied verbatim from /public/assets/aalkc-logo-official-9233f531.svg
-// (the same file used for the header logo, the favicon, and the
-// Organization.logo entry in index.html's structured data) so this
-// component always renders the real, approved mark rather than a
-// generic icon — never a placeholder or a different/unapproved shape.
-// It is inlined as JSX (not an <img>) so individual paths can be
-// styled and staged into view with CSS in the hero without an extra
-// network request.
-// The steel skyline bars of the mark, exported so the supergraphic can reuse
-// the approved geometry instead of a redrawn copy. The mark itself renders
-// these exact paths below, unchanged.
-export const SKYLINE_PATHS = [
-  "M46.3139,110.1072l-.1612-.2923c1.3761-2.3601,2.7957-4.52,4.6226-6.4603l2.5109-2.6669,1.1303-1.088c2.9907-2.8788,6.2468-5.2935,9.6831-7.5664l6.7631-4.1621,6.9038-3.9957.9603-.5612.0027-26.033,1.4801-.0404-.0018-13.2297,1.3007-.0226.0116-8.5381c.0005-.3364.4865-.6045.7421-.6096.2572-.0051.785.2651.7849.6245l-.0033,6.2693-.0038,2.2478,1.2252.0614.0035,13.2324,1.3734.05.0009,32.2799,1.8994.0043.0033-36.7816c0-.4493.4755-.6813.7366-.701.3211-.0242.8568.2108.8569.6897l.0039,23.191,1.6537-.0355.0016-37.8151,1.3112-.0428-.0037-11.1921,1.5966-.0187.0078-10.8849c.4456-.262.9029-.2824,1.3367-.0155l-.0022,10.7798.1652.1449,1.0862-.0471.1798.1818.0014,11.0576,1.5091.0248-.0185,22.1238-.0255,13.8055-.0052,28.3215c.0108.0551.1126.2718.1567.2711l2.026-.0288.0008-21.8134,9.5746-.0031.2012.1699v4.076s-.0004.9645-.0004.9645l.0038,8.5232.0129,2.1583,5.9321-.0026,1.2514.0498-.0134,13.3343-38.0138.0038c-.1504-.0055-.3357-.1927-.3363-.324l.0177-16.8472-1.9078,1.0527-.011,16.1093-4.1457.0137-.0241-2.7375.0149-6.5284.0242-4.5128-1.8077.9823c-.0835.0454-.1872.3764-.1892.4578l.0037,12.1299-.1737.2021-4.7875.0046-.0108-9.8945c-2.8923,1.7744-5.4969,3.7431-8.0104,5.9803-1.3789,1.2273-2.5919,2.4387-3.8465,3.8989l-7.5652.0204ZM82.5273,99.98l-.0024-32.9846-1.5321-.0009.0021,33.0208,1.5323-.0353Z",
-  "M64.1274,110.1067l-7.5755-.0178c2.3653-2.3894,4.7338-4.2923,7.5392-6.1628l.0363,6.1805Z",
-];
+// AALKC's refined brand mark (December 2026 logo system). Path data is
+// copied verbatim from the approved artwork: the navy A (both strokes and
+// their inner lines), the steel skyline, the rule with arrowheads and the
+// AALKC wordmark. Inlined as JSX so the header can stage it into view and
+// every surface can switch tone without another file.
+const NAVY_A = "M0.6,804.8 C21,794.8 40.1,785.9 56.6,770.4 C74.4,756.3 88.5,739.5 100.4,720 L387.6,109 409.5,93 567.9,93 368.5,517.2 520,517.2 489.5,582 338.1,582 233.4,804.8 Z M745.3,314 838,227.9 1082.9,749 C1086.5,756.9 1090.4,764.8 1096.2,771.1 L1109.3,785.2 C1115.9,792.5 1120.5,796.7 1128.8,800.6 L1137.4,804.8 L976,804.8 Z M398.3,150 L407.3,150 L148.8,700 L139.8,700 Z M856,330 L1046.3,735 L1037.3,735 L847,330 Z";
+const SKYLINE = "M253.6 806.1 C326.6 744.4 426.9 674.5 558 576 L558 354 L571 354 L571 241 L582 241 L582 169 C582 165.4 584.9 162.5 588.5 162.5 C592.1 162.5 595 165.4 595 169 L595 241 L605.5 241 L605.5 354 L617 354 L617 630 L633.3 630 L633.3 317 C633.3 313.2 636.3 310.2 640.1 310.2 C643.9 310.2 646.9 313.2 646.9 317 L646.9 514 L661 514 L661 191 L672.2 191 L672.2 95.5 L686 95.5 L686 8 C686 4.9 688.6 2.3 691.7 2.3 C694.8 2.3 697.4 4.9 697.4 8 L697.4 95.5 L709.5 95.5 L709.5 191 L722 191 L722 741 L740.6 741 L740.6 555 L824 555 L824 691 L885.4 691 L885.4 805 L558 805 L558 658 L542 667 L542 805 L506.6 805 L506.6 687 L489.8 696 L489.8 805 L447.4 805 L447.4 720.5 C419.7 737.1 365.6 781 365.6 781 C365.6 781 341.6 798.3 334 805 Z M577.5 437 L577.5 719 L590.5 719 L590.5 437 Z M430.9 805 L417 805 L363.5 802.8 C385.8 785.1 408 768 430.7 752.2 Z M688.5 205 L688.5 600 L694.5 600 L694.5 205 Z";
+const RULE = "M206,830 H946 V836 H206 Z M194,833 L206,826 V840 Z M958,833 L946,826 V840 Z";
+const WORDMARK = "M 677.6,862.2 L 678,863.5 L 706.8,863.5 L 707.2,862.2 L 708.2,862.8 L 708.2,893 L 726.9,881.4 L 757.2,862.3 L 801,862.3 L 801.2,863 L 793.4,867.9 L 777.6,877.9 L 747.2,897.1 L 767.5,912.3 L 813.3,946.2 L 831.4,959.5 L 957.7,959.6 L 957.7,986.7 L 822.5,986.5 L 821.4,987.1 L 768.8,946 L 743.6,926.9 L 725.1,913.1 L 716.5,907.2 L 708.2,902.9 L 708.2,941.8 L 675.7,941.8 L 675.7,862.5 Z M 677.6,862.2 M 957.7,986.7 L 957.7,987.8 L 823.1,987.8 L 821.4,987.1 L 822.5,986.5 Z M 957.7,986.7 M 954.4,938.4 L 952.9,940.8 L 947.7,940.8 L 850.6,940.8 L 849.6,941.6 C 840.8,941.1 832.6,938.9 825.2,934.2 C 818.4,929.7 814.1,922.7 814,914.6 L 813.9,890.6 C 813.8,876.5 824.3,867.9 837.9,864.3 C 842.3,863.2 846.5,862.3 851.4,862.3 L 941.7,862.3 C 942.1,862.6 942,864.1 941.6,864.5 L 932.7,872.8 L 924.9,880.3 L 857.3,880.3 C 852.8,880.3 847.4,883.6 847.4,887.5 L 847.4,914.8 C 847.4,919.9 852.5,922.9 858.6,922.9 L 938.7,922.9 Z M 954.4,938.4 M 849.6,941.6 L 850.6,940.8 L 947.7,940.8 L 952.9,940.8 L 954.4,938.4 L 957.6,941.7 L 947.1,942.1 L 850.7,942.1 Z M 849.6,941.6 M 707.2,862.2 L 706.8,863.5 L 678,863.5 L 677.6,862.2 Z M 707.2,862.2 M 421,903.2 L 421.2,904.7 L 468.1,904.8 C 468.3,904.8 469.7,904.4 469.6,904.2 L 468.4,901.9 L 448.1,876.2 L 442.5,876.2 Z M 406.5,922.4 L 400.3,930 L 353.3,987.8 L 317.2,987.7 L 355.8,939.4 L 363.3,930.4 L 380.9,908 L 417.3,862.3 L 473.3,862.3 L 535.8,941.6 L 524.4,941.8 L 498.6,941.8 L 483.4,922.4 Z M 406.5,922.4 M 469.6,904.2 C 469.7,904.4 468.3,904.8 468.1,904.8 L 421.2,904.7 L 421,903.2 L 449.3,903.5 L 452,904.1 L 466.8,904.1 Z M 469.6,904.2 M 261.8,903.1 L 261.5,904.8 L 311,904.7 L 310.6,903.5 L 308.7,900.6 L 290,876.4 L 283.6,876.3 L 274.7,887.2 Z M 339.1,941.8 L 324.4,922.4 L 247,922.4 L 231.4,941.8 L 194.4,941.8 L 195.6,940 L 258,862.3 L 314.2,862.3 L 316.2,863.7 L 332.1,884 L 361.1,922.5 L 345.4,941.7 Z M 339.1,941.8 M 310.6,903.5 L 311,904.7 L 261.5,904.8 L 261.8,903.1 Z M 310.6,903.5 M544.4 862.8H576.9V923.9000000000001H663V941.9000000000001H544.4Z";
 
-// The two navy strokes of the A, exactly as drawn in the official file.
-const STROKE_LEFT = "M40.6097,109.6633l-.2689.4369-26.9875-.0155c2.3892-1.16,4.6273-2.2115,6.5648-4.0248,1.9144-1.6539,3.3848-3.6204,4.6217-5.9149l9.9303-21.0167.9007-1.8843,3.2142-6.7224,4.1347-8.6643.768-1.6079,3.2151-6.7188,3.8128-7.9508,3.3912-7.0713,3.0176-6.2684,2.6889-5.607,20.2558.0011-1.9293,4.0544-2.641,5.4686-3.6494,7.6057-7.1456,14.8039-5.1876,10.7553-2.7643,5.7504-.5575,1.288,18.2575.0076-1.8829,3.8939-1.2544,2.5469-.5772,1.1623-17.9689.0015-1.7553,3.8278-5.0307,10.783-5.1729,11.0798Z";
-const STROKE_RIGHT = "M142.8912,107.7974c.7852.8507,1.7717,1.3494,2.7529,1.8046l1.0026.4651-19.3773.0079-2.7007-5.8472-3.9694-8.5782-3.8937-8.4056-4.2211-9.1075-2.8123-6.0995-2.9674-6.4438-3.1455-6.8028-2.8907-6.2462,10.8727-10.1026,2.0743,4.4832,4.8898,10.5299,4.0132,8.6738,2.9769,6.4425,3.0171,6.5378,3.2628,7.0701,2.8937,6.2704,3.2644,7.0646,1.8644,4.0336c.4309.9322.8856,1.8583,1.5673,2.5968l1.5259,1.6533Z";
+export const SKYLINE_PATHS = [SKYLINE];
 
-// `animate` stages the mark into view once, on page load (the header uses
-// it): the left stroke of the A rises from its foot, the right stroke falls
-// from its apex, the skyline grows between them, and a single band of light
-// crosses the finished mark. Nothing about the mark changes — the paths are
-// revealed through clip paths, so at rest, with reduced motion, or before the
-// animation runs, it is the approved logo, pixel for pixel. Every other use
-// renders the plain mark.
-export function BrandMark({ className = "", title, animate = false }) {
-  const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
-  const a11y = title ? { role: "img" } : { "aria-hidden": "true" };
-  const strokes = [STROKE_LEFT, STROKE_RIGHT];
-  if (!animate) {
-    return (
-      <svg className={className} viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" focusable="false" {...a11y}>
-        {title ? <title>{title}</title> : null}
-        {strokes.map((d) => <path key={d} d={d} fill="#0e335c" />)}
-        <g>
-          {SKYLINE_PATHS.map((d) => <path key={d} d={d} fill="#7d8389" />)}
-        </g>
-      </svg>
-    );
-  }
-  const id = (name) => `mark-${name}-${uid}`;
-  const url = (name) => `url(#${id(name)})`;
+// Fills for each tone. "color" is the primary artwork on light grounds;
+// "reverse" is the artwork for dark surfaces (white A, light steel city);
+// "mono" is one colour (navy), for small sizes and print.
+function fills(tone, id) {
+  if (tone === "reverse") return { navy: "#FFFFFF", steel: `url(#${id}-sr)`, rule: "#A3A9AF" };
+  if (tone === "mono") return { navy: "#0E335C", steel: "#0E335C", rule: "#0E335C" };
+  return { navy: `url(#${id}-n)`, steel: `url(#${id}-s)`, rule: "#7D8389" };
+}
+
+function Gradients({ id }) {
   return (
-    <svg className={`${className} is-animated`} viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" focusable="false" {...a11y}>
+    <defs>
+      <linearGradient id={`${id}-n`} x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stopColor="#16436F" /><stop offset="0.55" stopColor="#0E335C" /><stop offset="1" stopColor="#0A2948" />
+      </linearGradient>
+      <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stopColor="#A3A9AF" /><stop offset="0.5" stopColor="#7D8389" /><stop offset="1" stopColor="#666C72" />
+      </linearGradient>
+      <linearGradient id={`${id}-sr`} x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stopColor="#E3E6E9" /><stop offset="1" stopColor="#A3A9AF" />
+      </linearGradient>
+    </defs>
+  );
+}
+
+const useSvgId = (prefix) => `${prefix}${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
+
+// The symbol: the A and its skyline. `animate` stages it into view once on
+// page load (the header uses it): the A rises from its foot, the skyline
+// grows inside it, and a band of light crosses the finished mark. At rest,
+// with reduced motion, or before it runs, it is the approved mark exactly.
+export function BrandMark({ className = "", title, animate = false, tone = "color" }) {
+  const id = useSvgId("bm");
+  const f = fills(tone, id);
+  const a11y = title ? { role: "img" } : { "aria-hidden": "true" };
+  const url = (name) => `url(#${id}-${name})`;
+  return (
+    <svg className={`${className}${animate ? " is-animated" : ""}`} viewBox="0 0 1138 806" xmlns="http://www.w3.org/2000/svg" focusable="false" {...a11y}>
       {title ? <title>{title}</title> : null}
-      <defs>
-        <clipPath id={id("rise")}><rect className="mark-reveal mark-reveal-rise" width="160" height="160" /></clipPath>
-        <clipPath id={id("fall")}><rect className="mark-reveal mark-reveal-fall" width="160" height="160" /></clipPath>
-        <clipPath id={id("city")}><rect className="mark-reveal mark-reveal-city" width="160" height="160" /></clipPath>
-        <clipPath id={id("shape")}>
-          {strokes.map((d) => <path key={d} d={d} />)}
-          {SKYLINE_PATHS.map((d) => <path key={d} d={d} />)}
-        </clipPath>
-        <linearGradient id={id("light")} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".5" stopColor="#fff" stopOpacity=".7" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={STROKE_LEFT} fill="#0e335c" clipPath={url("rise")} />
-      <path d={STROKE_RIGHT} fill="#0e335c" clipPath={url("fall")} />
-      <g clipPath={url("city")}>
-        {SKYLINE_PATHS.map((d) => <path key={d} d={d} fill="#7d8389" />)}
-      </g>
-      <g clipPath={url("shape")}>
-        <rect className="mark-light" x="-40" y="0" width="40" height="160" fill={url("light")} />
-      </g>
+      <Gradients id={id} />
+      {animate && (
+        <defs>
+          <clipPath id={`${id}-rise`}><rect className="mark-reveal mark-reveal-rise" width="1138" height="806" /></clipPath>
+          <clipPath id={`${id}-city`}><rect className="mark-reveal mark-reveal-city" width="1138" height="806" /></clipPath>
+          <clipPath id={`${id}-shape`}><path d={NAVY_A} /><path d={SKYLINE} /></clipPath>
+          <linearGradient id={`${id}-light`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".7" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+      )}
+      <path d={NAVY_A} fill={f.navy} fillRule="evenodd" clipPath={animate ? url("rise") : undefined} />
+      <path d={SKYLINE} fill={f.steel} fillRule="evenodd" clipPath={animate ? url("city") : undefined} />
+      {animate && (
+        <g clipPath={url("shape")}>
+          <rect className="mark-light" x="-280" y="0" width="280" height="806" fill={url("light")} />
+        </g>
+      )}
     </svg>
   );
 }
+
+// The primary stacked logo: symbol, rule and AALKC wordmark.
+export function BrandLogo({ className = "", title, tone = "color" }) {
+  const id = useSvgId("bl");
+  const f = fills(tone, id);
+  const a11y = title ? { role: "img" } : { "aria-hidden": "true" };
+  return (
+    <svg className={className} viewBox="0 0 1138 989" xmlns="http://www.w3.org/2000/svg" focusable="false" {...a11y}>
+      {title ? <title>{title}</title> : null}
+      <Gradients id={id} />
+      <path className="logo-a" d={NAVY_A} fill={f.navy} fillRule="evenodd" />
+      <path className="logo-city" d={SKYLINE} fill={f.steel} fillRule="evenodd" />
+      <path className="logo-rule" d={RULE} fill={f.rule} />
+      <path className="logo-word" d={WORDMARK} fill={f.navy} />
+    </svg>
+  );
+}
+
+// The AALKC wordmark alone, as drawn in the logo.
+export function BrandWordmark({ className = "", title, tone = "color" }) {
+  const id = useSvgId("bw");
+  const f = fills(tone, id);
+  const a11y = title ? { role: "img" } : { "aria-hidden": "true" };
+  return (
+    <svg className={className} viewBox="190 858 772 134" xmlns="http://www.w3.org/2000/svg" focusable="false" {...a11y}>
+      {title ? <title>{title}</title> : null}
+      <Gradients id={id} />
+      <path d={WORDMARK} fill={f.navy} />
+    </svg>
+  );
+}
+
+// Plain SVG source of the stacked logo, for the favicon, structured data and
+// share images built at release.
+export const LOGO_SVG_SOURCE = { NAVY_A, SKYLINE, RULE, WORDMARK };

@@ -15,7 +15,7 @@ export function Footer() {
       <div className="footer-main content-width">
         <div className="footer-brand">
           <div className="footer-lockup">
-            <BrandMark className="footer-brandmark" />
+            <BrandMark className="footer-brandmark" tone="reverse" />
             <p className="footer-wordmark">
               <strong lang="en" dir="ltr">AALKC</strong>
               <span lang="en" dir="ltr">Amanat Al-Kalima Company</span>

@@ -16,9 +16,7 @@
 .footer-lockup { display: flex; align-items: center; gap: var(--s-4); }
 /* On navy the mark uses its approved reversed form: the A in white, the
    skyline bars keep the logo's steel. */
-.footer-brandmark { width: 60px; height: 60px; flex: 0 0 auto; }
-.footer-brandmark > path { fill: var(--white); }
-.footer-brandmark > g path { fill: var(--steel-500); }
+.footer-brandmark { width: 78px; height: 56px; flex: 0 0 auto; }
 .footer-wordmark { display: grid; gap: 3px; margin: 0; color: var(--white); line-height: 1.1; }
 .footer-wordmark strong { font-family: var(--font-brand); font-size: 20px; font-weight: 700; letter-spacing: .12em; }
 .footer-wordmark span { color: var(--on-ink-muted); font-size: var(--fs-12); }
