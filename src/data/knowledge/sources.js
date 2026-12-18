@@ -127,4 +127,59 @@ export const sources = {
     title: "Saudi Investment Recycling Company aims to drive the circular economy",
     url: "https://www.pif.gov.sa/en/news-and-insights/news-network/2023/saudi-investment-recycling-company-aims-to-drive-the-circular-economy/",
   },
+  lmeReferencePrices: {
+    publisher: "London Metal Exchange, LME Digest",
+    title: "How are LME prices referenced in physical contracts?",
+    url: "https://www.lme.com/en/education/online-resources/lme-digest/how-are-the-lme-prices-referenced-in-physical-contracts",
+  },
+  lmePremiums: {
+    publisher: "London Metal Exchange, LME Digest",
+    title: "The role of premiums and discounts in pricing of industrial metals contracts",
+    url: "https://www.lme.com/en/education/online-resources/lme-digest/the-role-of-premiums-and-discounts-in-pricing-of-industrial-metals-contracts",
+  },
+  lmePriceDiscovery: {
+    publisher: "London Metal Exchange, LME Insight",
+    title: "Price discovery demystified",
+    url: "https://www.lme.com/Education/Online-resources/LME-Insight/Price-Discovery-Demystified",
+  },
+  analyserComparison: {
+    publisher: "Recycling Today",
+    title: "XRF and LIBS hand-held analyzers for scrap sorting",
+    url: "https://www.recyclingtoday.com/article/rt1015-xrf-libs-hand-held-analyzers",
+  },
+  handheldAnalysers: {
+    publisher: "Thermo Fisher Scientific",
+    title: "How to improve your scrap metal recycling business with handheld analyzers",
+    url: "https://www.thermofisher.com/blog/metals/how-to-improve-your-scrap-metal-recycling-business-with-handheld-analyzers/",
+  },
+  stainlessGradeTests: {
+    publisher: "Australian Stainless Steel Development Association (ASSDA)",
+    title: "Testing for grade confirmation",
+    url: "https://assda.asn.au/publications/technical-faqs/testing-for-grade-confirmation",
+  },
+  stainlessSortingTests: {
+    publisher: "Atlas Steels, Technical Note 1",
+    title: "Qualitative sorting tests for stainless steels",
+    url: "https://atlassteels.com.au/wp-content/uploads/2021/08/Atlas-Tech-Note-No-1-Qualitative-Sorting-Tests-for-Stainless-Steels-11-08-21.pdf",
+  },
+  stainlessMagnetism: {
+    publisher: "Atlas Steels, Technical Note 11",
+    title: "Magnetic response of stainless steel",
+    url: "https://atlassteels.com.au/wp-content/uploads/2021/07/Atlas-Tech-Note-No-11-Magnetic-Response-of-Stainless-Steel-17-06-21.pdf",
+  },
+  unepPcbs: {
+    publisher: "UN Environment Programme",
+    title: "Toward elimination of PCBs",
+    url: "https://www.unep.org/toward-elimination-pcbs",
+  },
+  unepWhatArePcbs: {
+    publisher: "UN Environment Programme",
+    title: "What are PCBs?",
+    url: "https://www.unep.org/index%2ephp/ar/node/1194",
+  },
+  undpPcbs: {
+    publisher: "UN Development Programme, April 2025",
+    title: "Eliminating polychlorinated biphenyls",
+    url: "https://www.undp.org/chemicals-waste/publications/eliminating-polychlorinated-biphenyls",
+  },
 };

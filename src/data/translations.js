@@ -559,4 +559,9 @@ export const arabicTranslations = {
   "The yard": "الساحة",
   "Our operation, in pictures": "أعمالنا بالصور",
   "AALKC's own photographs of its yard, its equipment and the material it handles.": "صور أمانة الكلمة لساحتها ومعدّاتها والمواد التي تتعامل معها.",
+  "Scrap knowledge": "معرفة الخردة",
+  "Know your scrap before you sell it": "اعرف خردتك قبل أن تبيعها",
+  "Cited guides on identifying metals, grades, pricing, preparation and safety — written for the people who sell and manage scrap.": "أدلة موثّقة المصادر عن التعرف على المعادن والدرجات والتسعير والتجهيز والسلامة — مكتوبة لمن يبيعون الخردة ويديرونها.",
+  "All guides": "كل الأدلة",
+  "Read the guide": "اقرأ الدليل",
 };

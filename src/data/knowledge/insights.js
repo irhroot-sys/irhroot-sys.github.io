@@ -1,4 +1,5 @@
 import { L } from "../../lib/i18n.js";
+import { moreInsightBodies } from "./insights-more.js";
 
 // Industry insights. Each article answers one question a supplier,
 // procurement team or researcher actually asks, opens with a short "in brief",
@@ -368,4 +369,5 @@ export const insightBodies = {
       { to: "/about", label: L("Certifications", "الشهادات"), note: L("AALKC's management standards and registration", "معايير الإدارة والتسجيل لدى أمانة الكلمة") },
     ],
   },
+  ...moreInsightBodies,
 };

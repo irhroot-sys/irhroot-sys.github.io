@@ -112,6 +112,7 @@ export const processMeta = {
 };
 
 export const PUBLISHED = "2026-10-21";
+export const PUBLISHED_DEC = "2026-12-18";
 
 // Articles in reading order. All six were written together; an article
 // revised later carries its own dateModified.
@@ -192,5 +193,44 @@ export const insightMeta = [
     sources: ["remaCircular", "iaeaScrap", "wasteLaw", "recyclingLicences", "mwan"],
     datePublished: PUBLISHED,
     dateModified: PUBLISHED,
+  },
+  {
+    slug: "how-to-identify-scrap-metals",
+    category: L("Grades and specifications", "الدرجات والمواصفات"),
+    title: L("How to identify scrap metals: magnet, colour, spot tests and analysers", "كيف تتعرف على معادن الخردة: المغناطيس واللون واختبارات النقطة وأجهزة التحليل"),
+    seoTitle: L("How to identify scrap metals: magnet, colour and XRF", "كيف تتعرف على معادن الخردة"),
+    description: L(
+      "A field guide to identifying scrap: the magnet test and its stainless-steel exceptions, colour, weight and fracture, spot tests, and how handheld XRF and LIBS analysers confirm the alloy.",
+      "دليل ميداني للتعرف على الخردة: اختبار المغناطيس واستثناءات الفولاذ المقاوم للصدأ، واللون والوزن وشكل الكسر، واختبارات النقطة، وكيف تؤكد أجهزة XRF وLIBS المحمولة نوع السبيكة.",
+    ),
+    sources: ["stainlessGradeTests", "stainlessMagnetism", "stainlessSortingTests", "analyserComparison", "handheldAnalysers"],
+    datePublished: PUBLISHED_DEC,
+    dateModified: PUBLISHED_DEC,
+  },
+  {
+    slug: "how-scrap-metal-prices-are-set",
+    category: L("Markets and pricing", "الأسواق والتسعير"),
+    title: L("How scrap metal prices are set: reference prices, discounts and your load", "كيف تُحدَّد أسعار الخردة المعدنية: الأسعار المرجعية والخصومات وحمولتك"),
+    seoTitle: L("How scrap metal prices are set", "كيف تُحدَّد أسعار الخردة المعدنية"),
+    description: L(
+      "Why there is no single scrap price: exchange reference prices and discounts for non-ferrous scrap, published assessments for ferrous scrap, and the factors that move the value of a load.",
+      "لماذا لا يوجد سعر واحد للخردة: الأسعار المرجعية في البورصة والخصومات للخردة غير الحديدية، والتقييمات المنشورة للخردة الحديدية، والعوامل التي تحرّك قيمة الحمولة.",
+    ),
+    sources: ["lmeReferencePrices", "lmePremiums", "lmePriceDiscovery", "heavyMeltingSteel", "exportBanLifted", "nonFerrousDuty"],
+    datePublished: PUBLISHED_DEC,
+    dateModified: PUBLISHED_DEC,
+  },
+  {
+    slug: "electrical-equipment-and-transformer-scrap",
+    category: L("Quality and safety", "الجودة والسلامة"),
+    title: L("Electrical equipment and transformer scrap: value, PCBs and safe handling", "خردة المعدات الكهربائية والمحولات: القيمة ومركبات PCBs والمناولة الآمنة"),
+    seoTitle: L("Transformer and electrical scrap: PCBs and safe handling", "خردة المحولات والمعدات الكهربائية"),
+    description: L(
+      "Where the metal is in transformers, motors, switchgear and cable, why older oil-filled equipment may contain PCBs, the Stockholm Convention's 2025 and 2028 goals, and the steps before dismantling.",
+      "أين يوجد المعدن في المحولات والمحركات ولوحات المفاتيح والكابلات، ولماذا قد تحتوي المعدات القديمة المملوءة بالزيت على PCBs، وأهداف اتفاقية ستوكهولم لعامي 2025 و2028، والخطوات قبل التفكيك.",
+    ),
+    sources: ["unepPcbs", "unepWhatArePcbs", "undpPcbs", "copperRecycling", "wasteLaw"],
+    datePublished: PUBLISHED_DEC,
+    dateModified: PUBLISHED_DEC,
   },
 ];
