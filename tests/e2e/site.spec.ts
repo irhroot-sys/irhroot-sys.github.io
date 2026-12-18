@@ -623,7 +623,8 @@ test('pins every scroll-driven effect when reduced motion is requested', async (
 });
 
 test('moves the hero image with scroll when motion is allowed', async ({ page }) => {
-  await page.goto('/services');
+  // /services opens on a film; /about still opens on a photograph.
+  await page.goto('/about');
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
   await page.waitForTimeout(250);
   const readParallax = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-parallax]')!).getPropertyValue('--parallax-y').trim());
@@ -631,6 +632,36 @@ test('moves the hero image with scroll when motion is allowed', async ({ page })
   await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight * 0.7)));
   await page.waitForTimeout(320);
   expect(await readParallax(), 'parallax should track scroll').not.toBe(atTop);
+});
+
+test('loads one hero film for the screen, after the page, with a pause control', async ({ page, isMobile }) => {
+  const requested: string[] = [];
+  page.on('request', (request) => { if (request.url().endsWith('.mp4')) requested.push(request.url().split('/').pop()!); });
+  await page.goto('/');
+  const video = page.locator('.sign-video video');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc.split('/').pop()), { timeout: 8000 })
+    .toBe(isMobile ? 'aalkc-operations-720x1280.mp4' : 'aalkc-operations-1600.mp4');
+  expect(new Set(requested).size).toBe(1);
+  // Open-source Chromium builds ship without H.264; there the poster stays.
+  const canPlay = await video.evaluate((v: HTMLVideoElement) => v.canPlayType('video/mp4; codecs="avc1.640028"'));
+  test.skip(!canPlay, 'this browser build cannot decode H.264');
+  const toggle = page.locator('.sign-video .loop-video-toggle');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 8000 }).toBe(true);
+  await toggle.click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(toggle).toHaveAttribute('aria-label', 'Play background video');
+});
+
+test('keeps the hero film on its poster when the visitor prefers reduced motion', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.waitForTimeout(1500);
+  const state = await page.locator('.sign-video video').evaluate((v: HTMLVideoElement) => ({ src: v.currentSrc, paused: v.paused }));
+  expect(state).toEqual({ src: '', paused: true });
+  await expect(page.locator('.sign-video .loop-video-poster img')).toBeVisible();
+  await context.close();
 });
 
 test('keeps blend modes out of the stylesheet', async ({ page }) => {

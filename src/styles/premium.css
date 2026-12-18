@@ -317,3 +317,118 @@ html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none
 .quote-modal-bar .modal-close:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: -4px; }
 .quote-modal h2 { font-family: var(--font-statement); text-transform: uppercase; letter-spacing: .02em; line-height: 1.02; text-wrap: balance; }
 html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-height: 1.3; }
+
+/* ── Films: looping background video, brand film, process film ───────────── */
+.loop-video { position: relative; width: 100%; height: 100%; overflow: hidden; background: #04080E; }
+.loop-video-poster, .loop-video-poster img, .loop-video-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loop-video-film { opacity: 0; transition: opacity .9s ease; }
+.loop-video[data-playing="true"] .loop-video-film { opacity: 1; }
+.loop-video-toggle {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--white);
+  background: rgba(4, 8, 14, .55);
+  border: 1px solid rgba(255, 255, 255, .35);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.loop-video-toggle svg { width: 18px; height: 18px; }
+.loop-video-toggle:hover { background: rgba(14, 51, 92, .85); border-color: var(--white); }
+.loop-video-toggle:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: -5px; }
+
+/* Homepage: the operations film runs behind the signboard, held down by a
+   dark veil so the board stays the subject. */
+.sign-video { position: absolute; inset: 0; width: auto; height: auto; background: transparent; }
+.sign-video .loop-video-poster img, .sign-video .loop-video-film { filter: saturate(.8) contrast(1.05); }
+.sign-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, .74) 42%, rgba(4, 8, 14, .58) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, 0) 38%),
+    radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .3), transparent 60%);
+}
+.sign-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 20px; }
+@media (max-width: 760px) {
+  .sign-video::after {
+    background:
+      linear-gradient(180deg, rgba(4, 8, 14, .6) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .92) 100%);
+  }
+  .sign-video .loop-video-toggle { inset-block-start: 12px; inset-inline-end: 12px; }
+}
+
+/* Interior page hero with a film in place of the photograph */
+.page-hero-video { position: absolute; inset: 0; }
+.page-hero-video .loop-video-film, .page-hero-video .loop-video-poster img { filter: saturate(.85) contrast(1.06); }
+.page-hero-video .loop-video-toggle { inset-block-end: 28px; }
+
+/* About: the brand film */
+.film-feature { background: #04080E; color: var(--on-ink-body); }
+.film-feature .section-heading h2 { color: var(--white); }
+.film-feature .section-heading p { color: var(--on-ink-body); }
+.film-feature .section-heading > span { color: var(--on-ink-muted); }
+.film-stage {
+  position: relative;
+  margin-top: var(--s-7, 48px);
+  aspect-ratio: 16 / 9;
+  background: #04080E;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.film-cover { position: absolute; inset: 0; }
+.film-player { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.film-play {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: clamp(16px, 4vw, 48px);
+  inset-block-end: clamp(16px, 4vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px 10px 10px;
+  color: #04080E;
+  font: 600 .8rem/1 var(--font-body, inherit);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: var(--white);
+  border: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  cursor: pointer;
+}
+[dir="rtl"] .film-play { padding: 10px 10px 10px 22px; letter-spacing: 0; }
+.film-play-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--white); background: #0E335C; }
+.film-play-icon svg { width: 18px; height: 18px; }
+.film-play-time { color: #5c636a; letter-spacing: .08em; }
+.film-play:hover .film-play-icon { background: #1A4E86; }
+.film-play:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: 4px; }
+
+/* Process: the enquiry-to-settlement film */
+.process-film-stage { margin: var(--s-7, 48px) 0 0; }
+.process-film-video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.process-film-stage figcaption { margin-top: var(--s-4, 16px); font-size: .85rem; color: var(--on-ink-muted); max-width: 60ch; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .process-film-video { aspect-ratio: 9 / 16; width: min(100%, calc(78svh * 9 / 16)); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .loop-video-film { transition: none; } }
+@media (max-width: 1100px) {
+  .page-hero-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 12px; inset-inline-end: 12px; }
+}

@@ -1,5 +1,6 @@
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { PageHero } from "../components/PageHero.jsx";
+import { operationsFilm } from "../data/videos.js";
 import { SectionHeading } from "../components/SectionHeading.jsx";
 import { CtaBand } from "../components/CtaBand.jsx";
 import { services } from "../data/siteContent.jsx";
@@ -26,6 +27,7 @@ export function ServicesPage() {
         alt={photos.cableReelTrucks.alt}
         focus={photos.cableReelTrucks.focus}
         trail="Services"
+        video={operationsFilm}
       />
 
       <section className="content-section container">

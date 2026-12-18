@@ -8,6 +8,8 @@ import { processGuide } from "../data/knowledge/process.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
 import { photos } from "../data/photos.js";
+import { LoopVideo } from "../components/LoopVideo.jsx";
+import { everyTonneFilm } from "../data/videos.js";
 
 // The stages are a true sequence — each depends on the one before — so this is
 // the one place on the site where they are numbered.
@@ -29,6 +31,16 @@ export function ProcessPage() {
 
       <section className="content-section container process-intro">
         <InBrief points={brief} />
+      </section>
+
+      <section className="process-film content-section surface-ink on-ink" aria-labelledby="process-film-title">
+        <div className="container">
+          <SectionHeading id="process-film-title" eyebrow="In motion" title="From enquiry to settlement" copy="Inspection, grading, certified weighing and documented settlement, in one continuous film." />
+          <figure className="process-film-stage" data-motion="reveal">
+            <LoopVideo sources={everyTonneFilm} className="process-film-video" />
+            <figcaption>{t("Illustrative footage; the captions in the film are in English. The weights and grades shown are graphics, not records of a real load.")}</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="content-section surface-mist process-stages-section" aria-labelledby="stages-title">

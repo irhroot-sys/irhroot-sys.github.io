@@ -5,6 +5,8 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { contactDetails } from "../data/siteContent.jsx";
 import { BrandLogo } from "./BrandMark.jsx";
+import { LoopVideo } from "./LoopVideo.jsx";
+import { operationsFilm } from "../data/videos.js";
 
 // The ledger under the signboard: facts the company states elsewhere on the
 // site and in its registration. Nothing here is a performance claim.
@@ -85,6 +87,7 @@ export function Hero() {
   return (
     <section ref={heroRef} className="hero sign-hero" aria-labelledby="hero-title">
       <div className="sign-board">
+        <LoopVideo sources={operationsFilm} className="sign-video" eager />
         <div className="sign-field" aria-hidden="true">
           <div className="sign-grid" />
           <svg className="sign-ghost" viewBox="0 0 1138 806" focusable="false">
