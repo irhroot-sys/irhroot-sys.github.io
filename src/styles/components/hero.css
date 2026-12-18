@@ -175,7 +175,16 @@
   white-space: nowrap;
   transition: background .35s var(--ease-std), color .35s var(--ease-std);
 }
-.hero-path.is-buy { color: var(--white); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.hero-path.is-buy { position: relative; color: var(--white); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.hero-path.is-buy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% + .8px), transparent calc(50% + .8px)) left top / 10px 10px no-repeat,
+    linear-gradient(135deg, transparent calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% + .8px), transparent calc(50% + .8px)) right bottom / 10px 10px no-repeat;
+}
 .hero-path:hover, .hero-path:focus-visible { color: var(--sign-navy); background: var(--navy-200); }
 .hero-path.is-buy:hover, .hero-path.is-buy:focus-visible { color: var(--sign-navy); background: var(--white); }
 .hero-path:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }

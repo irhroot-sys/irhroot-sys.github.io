@@ -3,6 +3,7 @@ import { Link } from "../lib/router.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { PAGE_HERO_SIZES } from "../data/imageSizes.js";
 import { ResponsiveImage } from "./ResponsiveImage.jsx";
+import { keepHyphenated } from "../lib/keepHyphenated.jsx";
 
 // Interior pages open on a light ground: the title is set large on the
 // measure and the photograph runs from the header to the edge of the screen
@@ -20,7 +21,7 @@ export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, paren
             <span aria-current="page">{t(trail || title)}</span>
           </nav>
           {eyebrow && <span className="page-kicker">{t(eyebrow)}</span>}
-          <h1 id="page-title">{t(title)}</h1>
+          <h1 id="page-title">{keepHyphenated(t(title))}</h1>
           <p>{t(copy)}</p>
         </div>
         <figure className="page-hero-plate">

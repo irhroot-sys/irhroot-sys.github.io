@@ -1,4 +1,5 @@
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { keepHyphenated } from "../lib/keepHyphenated.jsx";
 
 // The section opening: a quiet kicker, the title and the supporting copy.
 // Sections are not a sequence, so they are not numbered. Three arrangements
@@ -13,7 +14,7 @@ export function SectionHeading({ eyebrow, title, copy, align = "left", variant =
   return (
     <header className={`section-heading is-${align} is-${shape}${compact ? " is-compact" : ""}`}>
       {eyebrow && <span>{t(eyebrow)}</span>}
-      <h2 id={id}>{t(title)}</h2>
+      <h2 id={id}>{keepHyphenated(t(title))}</h2>
       {copy && <p>{t(copy)}</p>}
       {action && <div className="section-heading-action">{action}</div>}
     </header>
