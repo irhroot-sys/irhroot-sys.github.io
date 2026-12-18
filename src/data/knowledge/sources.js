@@ -182,4 +182,29 @@ export const sources = {
     title: "Eliminating polychlorinated biphenyls",
     url: "https://www.undp.org/chemicals-waste/publications/eliminating-polychlorinated-biphenyls",
   },
+  isriSpecsFactSheet: {
+    publisher: "Institute of Scrap Recycling Industries (now ReMA)",
+    title: "ISRI's scrap specifications: understanding what they are and how they are used",
+    url: "https://www.isri.org/docs/default-source/commodities/fact-sheet---isri-scrap-specifications.pdf?sfvrsn=4",
+  },
+  remaCopperSpecs: {
+    publisher: "Recycled Materials Association (ReMA)",
+    title: "Proposed specification changes for nonferrous scrap metal (copper wire and solids)",
+    url: "https://www.recycledmaterials.org/press-release/public-notice-rema-proposed-specification-changes-for-nonferrous-scrap-metal/",
+  },
+  nonferrousTerminology: {
+    publisher: "Recycling Today, from the ISRI Scrap Specifications Circular",
+    title: "Nonferrous scrap terminology",
+    url: "https://recyclingtoday.com/article/nonferrous-scrap-terminology",
+  },
+  smmAluminiumGrades: {
+    publisher: "Shanghai Metals Market (SMM), July 2025",
+    title: "Common ISRI classifications of aluminium scrap and their applications",
+    url: "https://news.metal.com/newscontent/103457101-smm-scrap-aluminumcommon-isri-classifications-of-aluminum-scrap-and-their-applications",
+  },
+  astmCopperGuide: {
+    publisher: "ASTM International, work item WK86863",
+    title: "Guide for inspecting and grading No. 1 and No. 2 copper scrap",
+    url: "https://www.astm.org/workitem-wk86863",
+  },
 };

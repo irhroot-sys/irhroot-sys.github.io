@@ -233,4 +233,17 @@ export const insightMeta = [
     datePublished: PUBLISHED_DEC,
     dateModified: PUBLISHED_DEC,
   },
+  {
+    slug: "scrap-trade-names-glossary",
+    category: L("Grades and specifications", "الدرجات والمواصفات"),
+    title: L("Scrap trade names explained: Barley, Berry, Candy, Honey, Zorba and more", "شرح الأسماء التجارية للخردة: باركلي وبيري وكاندي وهوني وزوربا وغيرها"),
+    seoTitle: L("Scrap trade names (ISRI codes) explained", "شرح الأسماء التجارية للخردة"),
+    description: L(
+      "A glossary of the one-word trade names used to buy and sell scrap worldwide: copper, brass, aluminium and motor grades from the ISRI (ReMA) specifications circular, and what each one means.",
+      "مسرد للأسماء التجارية المكوّنة من كلمة واحدة المستخدمة في بيع الخردة وشرائها حول العالم: درجات النحاس والنحاس الأصفر والألمنيوم والمحركات من نشرة مواصفات ISRI ‏(ReMA)، ومعنى كل منها.",
+    ),
+    sources: ["isriSpecsFactSheet", "remaCopperSpecs", "nonferrousTerminology", "smmAluminiumGrades", "astmCopperGuide", "remaCircular"],
+    datePublished: PUBLISHED_DEC,
+    dateModified: PUBLISHED_DEC,
+  },
 ];
