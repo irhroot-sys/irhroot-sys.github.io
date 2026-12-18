@@ -24,8 +24,8 @@ The photographs below are used as licensed, representative industrial imagery. T
 - `service-container-handling.webp` — Willians Huerta, [Pexels](https://www.pexels.com/photo/36397860/), used under the Pexels License.
 - `service-metal-sorting.webp` — Willians Huerta, [Pexels](https://www.pexels.com/photo/36397854/), used under the Pexels License.
 - `service-global-trade.webp` — Willians Huerta, [Pexels](https://www.pexels.com/photo/36397819/), used under the Pexels License.
-- `service-scrap-metal.webp` — source and license undocumented. Used on the Scrap Purchasing service card and on four material cards (copper, heavy melt steel, aluminum, brass). A reverse-image and photographer-portfolio search did not surface an exact match on Pexels, Unsplash, or Wikimedia Commons; the image shows no signs of AI generation and no geographic markers that would make it inappropriate, but its license could not be positively confirmed. Recommend AALKC confirm the original purchase/download record, or commission a replacement, before this file is relied on for commercial use at scale.
-- `service-construction-materials.webp` — source and license undocumented. Used on the Materials page hero and on three material cards (rebar, stainless steel, plate/structural). Same status and recommendation as above.
+- `service-scrap-metal.webp` — source and license undocumented. Aluminium's card now uses a licensed frame (see Material close-ups); still used on the Brass card. A reverse-image and photographer-portfolio search did not surface an exact match on Pexels, Unsplash, or Wikimedia Commons; the image shows no signs of AI generation and no geographic markers that would make it inappropriate, but its license could not be positively confirmed. Recommend AALKC confirm the original purchase/download record, or commission a replacement, before this file is relied on for commercial use at scale.
+- `service-construction-materials.webp` — source and license undocumented. No longer used on the material cards for rebar and stainless steel (replaced December 2026 by licensed frames, see Material close-ups); check any remaining use. Same status and recommendation as above.
 
 ## Responsive variants
 
@@ -41,3 +41,11 @@ Supplied by AALKC in December 2026 as three kits (AALKC-Hero-Kit, AALKC-Industri
 - `aalkc-brand-film-*` — Eastern Province kit, bilingual brand film with sound (from `AALKC-Brand-Web.mp4`). About page, plays on request.
 
 The full-length and presentation masters (`AALKC-Cinematic`, `AALKC-Eastern-Province`, `AALKC-Every-Tonne`, `AALKC-Brand-Film`, the bilingual hero preview) are not used on the site and stay in Dropbox.
+
+## Material close-ups (`public/assets/materials/`)
+
+Frames taken in December 2026 from the AALKC video kits, cropped to remove the burned-in captions. They come from the kits' 3D material renders and Pexels stock clips (see the kit footage index), so they carry the same licences as the films. Illustrative material, not AALKC stock.
+
+- `aluminium-profiles.webp` — Eastern Province web cut, 34 s. Aluminium card.
+- `stainless-tubes.webp` — Every Tonne web cut, 38 s. Stainless steel card.
+- `rebar-mesh.webp` — Every Tonne web cut, 40.5 s. Rebar card.

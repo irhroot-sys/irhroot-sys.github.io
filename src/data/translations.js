@@ -575,4 +575,7 @@ export const arabicTranslations = {
   "From enquiry to settlement": "من الاستفسار إلى التسوية",
   "Inspection, grading, certified weighing and documented settlement, in one continuous film.": "الفحص والتصنيف والوزن المعتمد والتسوية الموثقة، في فيلم واحد متصل.",
   "Illustrative footage; the captions in the film are in English. The weights and grades shown are graphics, not records of a real load.": "لقطات توضيحية، وتعليقات الفيلم باللغة الإنجليزية. الأوزان والدرجات المعروضة رسوم توضيحية وليست سجلات لحمولة حقيقية.",
+  "Aluminium box-section profiles": "مقاطع ألمنيوم مربعة مجوفة",
+  "Deformed steel reinforcement bars tied into a mesh": "حديد تسليح مضلّع مربوط على شكل شبكة",
+  "Stacked stainless steel tubes": "أنابيب فولاذ مقاوم للصدأ مرصوصة",
 };

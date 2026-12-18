@@ -11,6 +11,10 @@ export const responsiveImages = {
   "/assets/service-metal-sorting.webp": { width: 1600, height: 900 },
   "/assets/service-global-trade.webp": { width: 1600, height: 900 },
   "/assets/service-construction-materials.webp": { width: 1690, height: 931 },
+  // Material close-ups taken from the AALKC video kits (see PHOTO-CREDITS.md).
+  "/assets/materials/aluminium-profiles.webp": { width: 1600, height: 620 },
+  "/assets/materials/stainless-tubes.webp": { width: 1600, height: 620 },
+  "/assets/materials/rebar-mesh.webp": { width: 1600, height: 620 },
   // AALKC's own photographs of its yard, fleet and material (see
   // public/assets/PHOTO-CREDITS.md), plus one licensed foundry photograph.
   "/assets/yard/aalkc-yard-entrance-day.webp": { width: 1568, height: 714 },
