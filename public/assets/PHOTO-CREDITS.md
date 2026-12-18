@@ -6,7 +6,7 @@ Supplied by AALKC (October 2026) from the company's own photograph library ("WEB
 
 - `aalkc-yard-entrance-day.webp` — the AALKC yard entrance by day: gate, weighbridge and company sign (homepage hero). Supplied by AALKC, December 2026.
 - `aalkc-yard-entrance-night.webp` — the AALKC yard entrance at night, company sign on the gate wall (homepage hero, Contact).
-- `aalkc-yard-entrance-floodlit.webp` — the daylight entrance photo above, regraded to night (dark sky, floodlit gate, sign and weighbridge) for the homepage hero. Derived from the AALKC-supplied photo, December 2026.
+- `aalkc-yard-entrance-floodlit.webp` — the daylight entrance photo above, regraded to night (dark sky, floodlit sign and weighbridge) and cropped to the company sign (upscaled 1.7x), for the homepage hero. Derived from the AALKC-supplied photo, December 2026.
 - `cable-reel-loading`, `cable-reel-trucks`, `crane-cable-reels`, `flatbed-cable-loops`, `cable-drums-grapple` — cable reels and cable handling and transport.
 - `cast-metal-components`, `structural-scrap-yard`, `ferrous-scrap-yard`, `grapple-steel-piles`, `steel-channels-pipes`, `steel-plates`, `steel-beams-containers`, `galvanized-cable-trays` — ferrous and structural material.
 - `used-transformers`, `transformers-safety-gates`, `switchgear-dismantling`, `generator-stator`, `stator-interior` — electrical equipment recovery and dismantling.

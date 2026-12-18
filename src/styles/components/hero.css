@@ -44,7 +44,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 50%;
+  object-position: 50% 50%;
 }
 /* Night falls to black at the foot, under the statement, and a little at
    the head. */
@@ -257,11 +257,14 @@ html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-al
 }
 @media (max-width: 620px) {
   .hero { min-height: max(600px, calc(100svh - var(--header-h))); }
-  .hero-media .hero-media-image { object-position: 84% 50%; }
+  /* Phones: the sign across the top half, whole and at its sharpest; the
+     statement below it on black. */
+  .hero-media { inset: 0 0 auto; height: 50svh; }
+  .hero-media .hero-media-image { object-position: 94% 50%; }
   .hero-media::after, [dir="rtl"] .hero-media::after {
     background:
-      linear-gradient(0deg, var(--hero-bg) 0%, rgba(2, 5, 10, .85) 38%, rgba(2, 5, 10, .2) 62%, rgba(2, 5, 10, 0) 72%),
-      linear-gradient(180deg, rgba(2, 5, 10, .5) 0%, rgba(2, 5, 10, 0) 14%);
+      linear-gradient(0deg, var(--hero-bg) 0%, rgba(2, 5, 10, .6) 22%, rgba(2, 5, 10, 0) 46%),
+      linear-gradient(180deg, rgba(2, 5, 10, .45) 0%, rgba(2, 5, 10, 0) 16%);
   }
   .hero-copy { padding-block: 40svh var(--s-5); }
   .hero-eyebrow { gap: var(--s-2); margin-bottom: var(--s-4); letter-spacing: .1em; white-space: nowrap; }
