@@ -16,8 +16,9 @@ CustomEase.create("aalkc.settle", "M0,0 C0.12,0.72 0.24,0.96 1,1");
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const fontReady = (font, ms) => Promise.race([document.fonts?.load(font).catch(() => {}) ?? Promise.resolve(), wait(ms)]);
 
-// The photograph's wipe runs in CSS from the first paint (see hero.css); this
-// module times the type against it and adds depth on scroll.
+// The opening (letters opening onto the yard) runs in CSS from the first
+// paint (see hero.css); this module brings the type in as the yard opens
+// and adds depth on scroll.
 export async function startHeroMotion({ hero, plate, rtl }) {
   // Frame-accurate capture for review videos only: a capture script sets
   // window.__AALKC_FILM__ before load, then steps GSAP's clock itself.
@@ -47,11 +48,11 @@ export async function startHeroMotion({ hero, plate, rtl }) {
     const rows = SplitText.create(lines, { type: "lines", mask: "lines", linesClass: "hero-split-line", aria: "none" });
     splits.push(rows);
     gsap.set([lines, ".hero-eyebrow", ".hero-caption"], { visibility: "visible" });
-    statement = gsap.timeline({ defaults: { ease: "aalkc.settle" }, delay: fromStart(0.3) });
+    statement = gsap.timeline({ defaults: { ease: "aalkc.settle" }, delay: fromStart(1.35) });
     statement
-      .from(".hero-eyebrow", { x: sideways, autoAlpha: 0, duration: 1.1 }, 0)
+      .fromTo(".hero-eyebrow", { x: sideways, clipPath: closed }, { x: 0, clipPath: open, duration: 1.1, clearProps: "clipPath,transform" }, 0)
       .from(rows.lines, { yPercent: 112, duration: 1.3, stagger: 0.11 }, 0.08)
-      .from(".hero-caption", { y: 14, autoAlpha: 0, duration: 1 }, 0.9);
+      .fromTo(".hero-caption", { y: 14, clipPath: closed }, { y: 0, clipPath: open, duration: 1, clearProps: "clipPath,transform" }, 0.9);
 
     // Depth on scroll: the photograph drifts slower than the statement.
     const scroll = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
@@ -64,8 +65,8 @@ export async function startHeroMotion({ hero, plate, rtl }) {
   // intro uses autoSplit: SplitText measures again when the face arrives.
   await fontReady(rtl ? '400 17px "AALKC Kufi"' : '400 17px "futura-pt"', 2400);
   ctx.add(() => {
-    gsap.set([".hero-lede", ".hero-paths", ".hero-actions"], { visibility: "visible" });
-    const at = fromStart(0.6);
+    gsap.set([".hero-paths", ".hero-aside"], { visibility: "visible" });
+    const at = fromStart(1.75);
     splits.push(SplitText.create(hero.querySelector(".hero-lede"), {
       type: "lines",
       mask: "lines",
@@ -76,9 +77,12 @@ export async function startHeroMotion({ hero, plate, rtl }) {
     }));
     const rest = gsap.timeline({ defaults: { ease: "aalkc.settle" }, delay: at });
     rest
-      .fromTo(".hero-path", { y: 24, clipPath: closed }, { y: 0, clipPath: open, duration: 1.1, stagger: 0.1, clearProps: "clipPath" }, 0.15)
+      // The plates keep their own chamfer (a clip-path), so the reveal clips
+      // their row instead, and each plate rises inside it.
+      .fromTo(".hero-paths", { clipPath: closed }, { clipPath: open, duration: 1.1, clearProps: "clipPath" }, 0.15)
+      .from(".hero-path", { yPercent: 60, duration: 1.1, stagger: 0.1, clearProps: "transform" }, 0.15)
       .fromTo(".hero-actions", { clipPath: closed }, { clipPath: open, duration: 0.9, clearProps: "clipPath" }, 0.45)
-      .from(".hero-ledger dl > div", { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.06 }, 0.6);
+      .fromTo(".hero-ledger dl > div", { y: 14, clipPath: closed }, { y: 0, clipPath: open, duration: 0.9, stagger: 0.06, clearProps: "clipPath,transform" }, 0.6);
     // Release the splits once everything has settled.
     const done = Math.max(statement?.endTime() ?? 0, rest.endTime()) + 0.3;
     gsap.delayedCall(Math.max(0, done - gsap.globalTimeline.time()), () => splits.forEach((split) => split.revert()));

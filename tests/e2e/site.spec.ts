@@ -30,7 +30,7 @@ test('loads the cinematic hero as high-priority media without hiding conversion 
   const heading = hero.getByRole('heading', { level: 1 });
   const actions = hero.locator('.hero-actions');
 
-  await expect(image).toHaveAttribute('src', '/assets/yard/aalkc-yard-entrance-day.webp');
+  await expect(image).toHaveAttribute('src', '/assets/yard/aalkc-yard-entrance-floodlit.webp');
   await expect(image).toHaveAttribute('fetchpriority', 'high');
   await expect(image).toHaveJSProperty('complete', true);
   await expect(heading).toBeVisible();
