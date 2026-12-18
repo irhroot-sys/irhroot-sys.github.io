@@ -1,5 +1,5 @@
 import { Hero } from "../components/Hero.jsx";
-import { IntentPaths } from "../components/Pathways.jsx";
+import { RouteShowcase, YardBlock } from "../components/Showcase.jsx";
 import { MaterialsAssay } from "../components/MaterialsAssay.jsx";
 import { Capabilities } from "../components/Services.jsx";
 import { ProcessSection } from "../components/ProcessSection.jsx";
@@ -21,17 +21,17 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 export function HomePage() {
   const { language } = useLanguage();
   return (
-    <>
-      {/* Remounted per language: the reveal splits the statement's text into
-          letters, so a language switch gets a fresh, untouched statement. */}
+    <div className="home-lux">
+      {/* Remounted per language, so a language switch replays the build. */}
       <Hero key={language} />
-      <IntentPaths />
+      <RouteShowcase />
       <TrackRecord surface="surface-mist" headingAlign="center" />
       <Capabilities services={services} />
       <MaterialsAssay />
       <IndustriesPreview />
       <ProcessSection surface="surface-white" headingAlign="center" eyebrow="How it works" title="From enquiry to settlement in four steps" copy="A documented process keeps every load transparent, from the first enquiry to the final payment." />
+      <YardBlock />
       <CtaBand />
-    </>
+    </div>
   );
 }

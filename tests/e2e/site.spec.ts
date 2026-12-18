@@ -191,9 +191,13 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   // The bar is white, so the active page is set in brand navy (#0E335C); in
   // the compact menu the links sit on a navy sheet and the active one is white.
   await page.goto('/services');
+  // The site map lives in the full-screen menu sheet, white on near-black;
+  // the current page is marked in ice.
+  await page.locator('.menu-button').click();
   const activeNav = page.locator('.primary-nav a.active');
-  const compactMenu = await page.evaluate(() => matchMedia('(max-width: 1279px)').matches);
-  await expect(activeNav).toHaveCSS('color', compactMenu ? 'rgb(255, 255, 255)' : 'rgb(14, 51, 92)');
+  await expect(activeNav).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(activeNav.locator('.menu-text')).toHaveCSS('color', 'rgb(169, 195, 222)');
+  await page.keyboard.press('Escape');
   // Page titles are set in the AALKC capitals, as the brand file specifies.
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero h1')!).fontFamily)).toMatch(/^"?AALKC"?,/);
   await page.goto('/');
@@ -210,7 +214,7 @@ test('uses the premium bilingual body fonts and interactive link states', async 
     body: getComputedStyle(document.body).fontFamily,
     statement: getComputedStyle(document.querySelector('h1')!).fontFamily,
     heading: getComputedStyle(document.querySelector('main h2')!).fontFamily,
-    title: getComputedStyle(document.querySelector('main h3')!).fontFamily,
+    title: getComputedStyle(document.querySelector('main section:not(.showcase) h3')!).fontFamily,
     wordmark: getComputedStyle(document.querySelector('.brand-wordmark strong')!).fontFamily,
   }));
   // Arabic stacks lead with the Latin face (no Arabic glyphs), so Arabic
@@ -342,9 +346,17 @@ test('filters and searches the material catalogue', async ({ page }) => {
 
 test('routes each kind of visitor from the homepage to their own page', async ({ page }) => {
   await page.goto('/');
-  const routes = page.locator('.pathways .pathway');
-  await expect(routes).toHaveCount(3);
-  await routes.filter({ hasText: 'Sell scrap' }).getByRole('link').click();
+  // The homepage shows the three routes as a tabbed showcase.
+  const tabs = page.getByRole('tablist', { name: 'Ways to work with AALKC' }).getByRole('tab');
+  await expect(tabs).toHaveCount(3);
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.showcase-title')).toHaveText('Buy materials');
+  await tabs.nth(0).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(1)).toBeFocused();
+  await tabs.nth(0).click();
+  await page.locator('.showcase-panel').getByRole('link', { name: 'Discover more' }).click();
   await expect(page).toHaveURL(/\/sell$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Sell your scrap to AALKC.' })).toBeVisible();
   await expect(page.locator('.material-index a')).toHaveCount(8);
@@ -533,33 +545,26 @@ test('renders the footer identity as live text tinted for the dark surface', asy
   await expect(wordmark.locator('[lang="ar"]')).toHaveText('شركة أمانة الكلمة');
 });
 
-test('shows the official mark in its own navy and steel on the white header', async ({ page }) => {
-  // The header is white so the approved logo is never recoloured there: the A
-  // keeps the logo's navy gradient and the skyline the logo's steel.
+test('shows the mark reversed on the dark header, as the logo system sets it', async ({ page }) => {
+  // The header is a dark bar, so the mark uses the logo system's reverse
+  // artwork: a white A and a light-steel skyline.
   await page.goto('/');
   const mark = page.locator('.brand .brand-mark');
   await expect(mark).toBeVisible();
-  const stops = await mark.evaluate((svg) => {
-    const fillOf = (path: Element) => getComputedStyle(path).fill;
-    const gradient = (fill: string) => {
-      const id = fill.match(/#([^"')]+)/)?.[1];
-      return [...(svg.querySelector(`[id="${id}"]`)?.querySelectorAll('stop') ?? [])].map((stop) => stop.getAttribute('stop-color'));
-    };
+  const fills = await mark.evaluate((svg) => {
     const [a, city] = [...svg.querySelectorAll(':scope > path')];
-    return { a: gradient(fillOf(a)), city: gradient(fillOf(city)) };
+    const id = getComputedStyle(city).fill.match(/#([^"')]+)/)?.[1];
+    return { a: getComputedStyle(a).fill, city: [...(svg.querySelector(`[id="${id}"]`)?.querySelectorAll('stop') ?? [])].map((stop) => stop.getAttribute('stop-color')) };
   });
-  expect(stops.a).toContain('#0E335C');
-  expect(stops.city).toContain('#7D8389');
-  // The mark assembles on load, and once its motion has finished every
-  // reveal clip sits at rest over the whole mark: the approved artwork, intact.
+  expect(fills.a).toBe('rgb(255, 255, 255)');
+  expect(fills.city).toContain('#A3A9AF');
+  // Once its motion has finished, every reveal clip rests over the whole mark.
   const rest = await mark.evaluate(async (svg) => {
     await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
     return [...svg.querySelectorAll('.mark-reveal')].map((rect) => getComputedStyle(rect).transform);
   });
   expect(rest).toHaveLength(2);
   for (const transform of rest) expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(transform);
-  const headerSurface = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header')!, '::before').backgroundColor);
-  expect(headerSurface).toBe('rgb(255, 255, 255)');
 });
 
 test('clears the 44px touch-target floor on coarse pointers', async ({ page }, testInfo) => {
@@ -930,7 +935,7 @@ test('links every service card to its own page and opens the quote dialog from i
   await expect(dialog.locator('select[name="material"] option')).toContainText(['Copper', 'Mixed or other metals']);
 });
 
-test('keeps the full menu on one line wherever it is shown', async ({ page }, testInfo) => {
+test('keeps the header bar in three zones with the mark centred', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'Desktop header only');
   for (const width of [1600, 1440, 1366, 1280]) {
     for (const path of ['/', '/ar']) {
@@ -939,63 +944,42 @@ test('keeps the full menu on one line wherever it is shown', async ({ page }, te
       const boxes = await page.evaluate(() => {
         const box = (selector: string) => {
           const rect = document.querySelector(selector)!.getBoundingClientRect();
-          return { left: rect.left, right: rect.right, height: rect.height };
+          return { left: rect.left, right: rect.right, height: rect.height, center: rect.left + rect.width / 2 };
         };
-        return { nav: box('.primary-nav'), lang: box('.language-toggle'), quote: box('.header-quote'), brand: box('.brand') };
+        return { menu: box('.menu-button'), brand: box('.brand'), lang: box('.language-toggle'), quote: box('.header-quote') };
       });
       const label = `${width} ${path}`;
       expect(boxes.quote.height, label).toBeLessThanOrEqual(48);
-      const ordered = path === '/' ? [boxes.brand, boxes.nav, boxes.lang, boxes.quote] : [boxes.quote, boxes.lang, boxes.nav, boxes.brand];
+      expect(Math.abs(boxes.brand.center - width / 2), label).toBeLessThanOrEqual(2);
+      const ordered = path === '/' ? [boxes.menu, boxes.brand, boxes.lang, boxes.quote] : [boxes.quote, boxes.lang, boxes.brand, boxes.menu];
       for (let i = 1; i < ordered.length; i += 1) expect(ordered[i].left, label).toBeGreaterThanOrEqual(ordered[i - 1].right);
       expect(Math.max(...ordered.map((b) => b.right)), label).toBeLessThanOrEqual(width);
     }
   }
 });
 
-test('keeps call, WhatsApp and the quote form within reach on phones', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'mobile-chromium', 'Phone layout only');
-  for (const [path, quote] of [['/', 'Request a quote'], ['/ar', 'اطلب عرض سعر']] as const) {
-    await page.goto(path);
-    const bar = page.locator('.mobile-action-bar');
-    // Over the hero, whose own actions are on screen, the bar steps aside.
-    await expect(bar).toBeHidden();
-    await page.locator('#track-record').evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY));
-    await expect(bar).toBeVisible();
-    await expect(page.locator('.concierge-toggle')).toBeHidden();
-    const box = (await bar.boundingBox())!;
-    expect(Math.round(box.y + box.height)).toBe(page.viewportSize()!.height);
-    await expect(bar.locator('a[href="tel:+966551811700"]')).toBeVisible();
-    expect(await bar.locator('a[href^="https://wa.me/966551811700"]').getAttribute('target')).toBe('_blank');
-    await bar.getByRole('button', { name: quote }).click();
-    await expect(page.locator('.quote-modal')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('.quote-modal')).toHaveCount(0);
-  }
-  // The page reserves room, so the footer's last line is not hidden behind the bar.
-  const reserved = await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom));
-  expect(reserved).toBeGreaterThanOrEqual(60);
-});
-
-test('groups company pages under one accessible menu', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-chromium', 'Desktop disclosure only');
+test('opens the full site map as an accessible full-screen menu', async ({ page }) => {
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Company' });
+  const toggle = page.locator('.menu-button');
+  const sheet = page.locator('.menu-sheet');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('.nav-group-panel')).toBeHidden();
+  await expect(sheet).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const panel = page.locator('.nav-group-panel');
+  await expect(sheet).toBeVisible();
   for (const name of ['About us', 'Industries', 'Auctions & tenders', 'How we work', 'Sustainability', 'FAQ', 'Contact']) {
-    await expect(panel.getByRole('link', { name, exact: true })).toBeVisible();
+    await expect(sheet.getByRole('link', { name, exact: true })).toBeVisible();
   }
+  // The page behind is inert while the sheet is open.
+  await expect(page.locator('main')).toHaveAttribute('inert', '');
   await page.keyboard.press('Escape');
-  await expect(panel).toBeHidden();
+  await expect(sheet).toBeHidden();
   await expect(toggle).toBeFocused();
+  await expect(page.locator('main')).not.toHaveAttribute('inert', /.*/);
   await toggle.click();
-  await panel.getByRole('link', { name: 'Industries', exact: true }).click();
+  await sheet.getByRole('link', { name: 'Industries', exact: true }).click();
   await expect(page).toHaveURL(/\/industries$/);
-  await expect(panel).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Company' })).toHaveClass(/active/);
+  await expect(sheet).toBeHidden();
 });
 
 test('folds optional enquiry details so the quote dialog fits one screen', async ({ page }) => {

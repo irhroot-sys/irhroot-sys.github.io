@@ -93,7 +93,7 @@ export function Hero() {
           <span className="sign-topbar" />
         </div>
         <div className="sign-body container" dir="ltr">
-          <BrandLogo className="sign-logo" title="AALKC" />
+          <BrandLogo className="sign-logo" title="AALKC" tone="reverse" />
           <div className="sign-ruler" aria-hidden="true" />
           <div className="sign-names">
             <span className="sign-bracket is-top" aria-hidden="true" />

@@ -266,7 +266,7 @@
   --gutter: clamp(16px, 2vw, 28px);
   --margin: clamp(20px, 5vw, 88px);
   --header-h: 84px;
-  --utility-h: 34px;
+  --utility-h: 0px;   /* the contact strip moved into the menu sheet */
 
   /* ── Surface ─────────────────────────────────────────────────────────────
      Square corners throughout: steel is cut, not moulded. Depth comes from

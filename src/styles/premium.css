@@ -71,13 +71,6 @@ html[lang="ar"] :is(.primary-button, .secondary-button, .explore-button, .quote-
 .inline-action { letter-spacing: .1em; text-transform: uppercase; font-size: var(--fs-13); }
 html[lang="ar"] .inline-action { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
 
-/* ── Header: a precise bar ──────────────────────────────────────────────── */
-.site-header .primary-header { border-bottom: 1px solid var(--steel-200); }
-.primary-nav :is(a, button) { font-size: var(--fs-13); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-html[lang="ar"] .primary-nav :is(a, button) { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
-.brand-wordmark strong { font-size: 18px; letter-spacing: .16em; }
-.brand-wordmark span[lang="ar"] { color: var(--navy-800); font-family: var(--family-arabic-heading); font-weight: 700; font-size: 12px; }
-.brand-wordmark span[lang="en"] { font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; }
 
 /* ── Interior page openings: deep navy, a drafting grid, a diagonal cut ───
    Every page now opens like the signboard: the title in the company's
@@ -111,19 +104,47 @@ html[lang="ar"] .page-breadcrumb { letter-spacing: 0; text-transform: none; font
 .page-hero .page-breadcrumb a:hover, .page-hero .page-breadcrumb a:focus-visible { text-decoration-color: var(--white); }
 .page-hero .page-breadcrumb svg { color: var(--brand-steel-light); }
 .page-hero .page-breadcrumb :focus-visible { outline-color: var(--focus-on-ink); }
-.page-hero-plate { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
-[dir="rtl"] .page-hero-plate { clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%); }
+/* The photograph runs full bleed behind the title, as flagship sites open
+   their pages: dark from the reading edge and from the foot, so the title
+   always sits on a quiet ground. */
+.page-hero { background-color: #04080E; }
+.page-hero-grid { min-height: clamp(520px, 74vh, 780px); align-items: end; }
+.page-hero-copy { position: relative; z-index: 1; padding-bottom: var(--s-4); }
+.page-hero-plate { inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); z-index: 0; }
+.page-hero-media { background: #04080E; }
+.page-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
+    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+}
+[dir="rtl"] .page-hero-media::after {
+  background:
+    linear-gradient(270deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
+    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+}
+.page-hero-media img { filter: saturate(.85) contrast(1.06); }
 @media (prefers-reduced-motion: no-preference) {
-  .page-hero-plate { animation: plate-cut 1.25s var(--ease-machine) .1s both; }
-  [dir="rtl"] .page-hero-plate { animation-name: plate-cut-rtl; }
+  .page-hero-media { animation: hero-reveal 1.3s cubic-bezier(.77, 0, .18, 1) .05s both; }
+  .page-hero-media img { animation: hero-settle-in 2.2s cubic-bezier(.16, 1, .3, 1) .05s both; }
   .page-hero::after { transform-origin: left center; animation: band-draw 1.1s var(--ease-machine) .45s both; }
   [dir="rtl"] .page-hero::after { transform-origin: right center; }
 }
-@keyframes plate-cut { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); } }
-@keyframes plate-cut-rtl { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%); } }
+@keyframes hero-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+[dir="rtl"] .page-hero-media { animation-name: hero-reveal-rtl; }
+@keyframes hero-reveal-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-settle-in { from { scale: 1.14; } to { scale: 1; } }
 @keyframes band-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 1100px) {
-  .page-hero-plate, [dir="rtl"] .page-hero-plate { clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); animation: none; }
+  .page-hero-grid { min-height: clamp(560px, 82svh, 760px); padding-block: var(--s-8) var(--s-6); }
+  .page-hero-plate { position: absolute; inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); aspect-ratio: auto; margin-inline: 0; }
+  .page-hero-media::after, [dir="rtl"] .page-hero-media::after {
+    background: linear-gradient(0deg, rgba(4, 8, 14, .96) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .25) 80%, rgba(4, 8, 14, .45) 100%);
+  }
 }
 
 /* ── Cards and plates: hard edges, a steel line that runs on hover ─────── */
@@ -170,14 +191,6 @@ html[lang="ar"] .site-footer h2 { letter-spacing: 0; text-transform: none; }
   :is(.service-card, .product-card, .grading-card, .value-card)::after,
   :is(.plate-frame, .service-media, .product-media, .service-detail-media) img { transition: none; }
 }
-
-/* Narrower desktops: the capitals menu tightens so the bar keeps one line. */
-@media (max-width: 1440px) {
-  .primary-nav { gap: clamp(12px, 1.3vw, 24px); }
-  .primary-nav :is(a, button) { font-size: 12.5px; letter-spacing: .07em; }
-  .site-header .quote-button { padding: 0 var(--s-5); letter-spacing: .1em; }
-}
-.site-header .header-quote { min-height: 48px; height: 48px; }
 
 /* The closing statement takes the capitals too. */
 :is(.closing-copy h2, .cta-band h2) { font-family: var(--font-statement); font-weight: 700; letter-spacing: .005em; line-height: .98; text-transform: uppercase; }

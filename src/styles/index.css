@@ -15,4 +15,5 @@
 @import "./pages/guides.css";
 @import "./pages/pathways.css";
 @import "./pages/auctions.css";
+@import "./components/lux.css";
 @import "./premium.css";
