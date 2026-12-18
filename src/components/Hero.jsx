@@ -1,12 +1,11 @@
 import { useEffect, useRef } from "react";
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { Link } from "../lib/router.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { contactDetails } from "../data/siteContent.jsx";
 import { HOME_HERO_SIZES } from "../data/imageSizes.js";
 import { ResponsiveImage } from "./ResponsiveImage.jsx";
-import { SkylineGraphic } from "./SkylineGraphic.jsx";
 import { photos } from "../data/photos.js";
 
 export const HERO_IMAGE = photos.yardEntranceDay.src;
@@ -108,8 +107,8 @@ function useSequenceWhenSeen(plateRef) {
   }, [plateRef]);
 }
 
-// The cinematic reveal (GSAP + WebGL) is loaded on demand, so it never
-// weighs on the first paint, and skipped entirely with reduced motion.
+// The type choreography (GSAP) is loaded on demand, so it never weighs on
+// the first paint, and is skipped entirely with reduced motion.
 function useHeroMotion(heroRef, plateRef, rtl) {
   useEffect(() => {
     const hero = heroRef.current;
@@ -140,9 +139,7 @@ export function Hero() {
       <div className="hero-grid container">
         <div className="hero-copy">
           <p className="hero-eyebrow">
-            {t({ en: "Amanat Al-Kalima Company", ar: "شركة أمانة الكلمة" })}
-            <span aria-hidden="true"> · </span>{t({ en: "Dammam", ar: "الدمام" })}
-            <span aria-hidden="true"> · </span>{t({ en: "Since 2017", ar: "منذ 2017" })}
+            <span>AALKC</span>{t({ en: "Dammam · Since 2017", ar: "الدمام · منذ 2017" })}
           </p>
           <h1 id="hero-title">
             <span className="hero-line hero-line-1">{t("Integrity,")}</span>{" "}
@@ -155,12 +152,16 @@ export function Hero() {
               general quote stays one tap away for anything else. */}
           <nav className="hero-paths" aria-label={t({ en: "Choose your route", ar: "اختر مسارك" })}>
             <Link className="hero-path is-sell" to="/sell">
-              <span className="hero-path-title">{t("Sell scrap")} <LuArrowRight className="directional-icon" aria-hidden="true" /></span>
+              <span className="hero-path-index" aria-hidden="true">01</span>
+              <span className="hero-path-title">{t("Sell scrap")}</span>
               <span className="hero-path-note">{t({ en: "Collected or delivered, graded and weighed", ar: "بالجمع أو التسليم، مع التصنيف والوزن" })}</span>
+              <LuArrowUpRight className="hero-path-arrow directional-icon" aria-hidden="true" />
             </Link>
             <Link className="hero-path is-buy" to="/buy">
-              <span className="hero-path-title">{t("Buy materials")} <LuArrowRight className="directional-icon" aria-hidden="true" /></span>
+              <span className="hero-path-index" aria-hidden="true">02</span>
+              <span className="hero-path-title">{t("Buy materials")}</span>
               <span className="hero-path-note">{t({ en: "Graded scrap for mills, foundries and international buyers", ar: "خردة مصنّفة للمصانع والمسابك والمشترين الدوليين" })}</span>
+              <LuArrowUpRight className="hero-path-arrow directional-icon" aria-hidden="true" />
             </Link>
           </nav>
           <div className="hero-actions">
@@ -171,10 +172,8 @@ export function Hero() {
         </div>
         <figure className="hero-plate" ref={plateRef}>
           <div className="hero-media">
-            {/* The photograph. On capable devices a WebGL lens (lib/heroLens)
-                is laid over it for the reveal: a rack focus out of deep bokeh,
-                pre-dawn to daylight, a raking key light. The <img> stays the
-                content, the LCP and the fallback. */}
+            {/* Cut in by one wipe from the seam outward (CSS), the camera
+                settling as it opens. Nothing is drawn over the photograph. */}
             <div className="hero-stage">
               <ResponsiveImage
                 className="hero-media-image"
@@ -187,8 +186,11 @@ export function Hero() {
               />
             </div>
           </div>
+          <figcaption className="hero-caption">
+            {t({ en: "Yard entrance · Dammam", ar: "مدخل الساحة · الدمام" })}
+            <small dir="ltr">26.42° N&nbsp;&nbsp;50.09° E</small>
+          </figcaption>
         </figure>
-        <SkylineGraphic className="hero-skyline" />
       </div>
       <div className="hero-ledger">
         <dl className="container" aria-label={t("Company credentials")}>
