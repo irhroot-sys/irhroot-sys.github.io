@@ -15,6 +15,7 @@ export const responsiveImages = {
   "/assets/materials/aluminium-profiles.webp": { width: 1600, height: 620 },
   "/assets/materials/stainless-tubes.webp": { width: 1600, height: 620 },
   "/assets/materials/rebar-mesh.webp": { width: 1600, height: 620 },
+  "/assets/materials/brass-bar-stock.webp": { width: 1440, height: 660 },
   // AALKC's own photographs of its yard, fleet and material (see
   // public/assets/PHOTO-CREDITS.md), plus one licensed foundry photograph.
   "/assets/yard/aalkc-yard-entrance-day.webp": { width: 1568, height: 714 },
