@@ -33,7 +33,7 @@ The photographs below are used as licensed, representative industrial imagery. T
 
 ## Video (`public/assets/video/`)
 
-Supplied by AALKC in December 2026 as three kits (AALKC-Hero-Kit, AALKC-Industrial-Hero-Kit, AALKC-Kit / Eastern Province) and re-encoded for the web (H.264, faststart, silent loops). Posters are frames from the same files.
+Made by AALKC with ChatGPT from the AALKC logo and supplied in December 2026 as three kits (AALKC-Hero-Kit, AALKC-Industrial-Hero-Kit, AALKC-Kit / Eastern Province) and re-encoded for the web (H.264, faststart, silent loops). Posters are frames from the same files.
 
 - `aalkc-operations-*` — Industrial Hero kit, trimmed to 0–12.6 s (before its logo reveal). Homepage hero and Services hero. Built from Pexels stock footage (Pexels licence, https://www.pexels.com/license/), cropped, retimed and graded; the kit's `Footage.txt` lists every clip. Illustrative: it does not show an AALKC site, vehicle or employee.
 - `aalkc-mark-*` — Hero kit: rendered 3D AALKC mark. Cover of the brand film on the About page.
