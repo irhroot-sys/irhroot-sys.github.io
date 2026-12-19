@@ -24,3 +24,39 @@ export const processStepsFilm = [
 
 // Eastern Province kit, bilingual brand film with sound, 67 s.
 export const brandFilm = { src: `${V}aalkc-brand-film-1280.mp4`, poster: `${V}aalkc-brand-film-1280.webp` };
+
+// Page heroes: a short loop from the AALKC Cinematic film for each page,
+// cropped out of its letterbox, played forward then back so it loops without
+// a jump, with a dark veil on the text side. Keyed by route (no /ar prefix).
+const P = `${V}pages/`;
+const film = (name) => [{ src: `${P}${name}.mp4`, poster: `${P}${name}.webp` }];
+export const pageFilms = {
+  "/about": film("handshake"),
+  "/sell": film("grapple"),
+  "/buy": film("rebar"),
+  "/auctions-and-tenders": film("excavator"),
+  "/services/container-service": film("containers-aerial"),
+  "/services/industrial-demolition": film("dismantling"),
+  "/services/scrap-purchasing": film("grapple"),
+  "/services/heavy-logistics": film("truck-road"),
+  "/services/metal-sorting": film("metal-sorting"),
+  "/services/global-export": film("global-export"),
+  "/industries": film("excavator"),
+  "/industries/construction": film("rebar"),
+  "/industries/manufacturing": film("dismantling"),
+  "/industries/industrial-plants": film("excavator"),
+  "/industries/electrical": film("copper"),
+  "/industries/commercial": film("grapple"),
+  "/process": film("weighing-grade"),
+  "/sustainability": film("cast-iron"),
+  "/materials": film("heavy-melt-steel"),
+  "/materials/copper": film("copper"),
+  "/materials/brass": film("brass"),
+  "/materials/aluminum": film("aluminum"),
+  "/materials/stainless-steel": film("stainless-steel"),
+  "/materials/heavy-melt-steel": film("heavy-melt-steel"),
+  "/materials/rebar": film("rebar"),
+  "/materials/cast-iron": film("cast-iron"),
+  "/materials/plate-structural": film("plate-structural"),
+  "/insights": film("heavy-logistics"),
+};

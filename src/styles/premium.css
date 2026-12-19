@@ -438,3 +438,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 .home-lux .capability-title { color: rgba(255, 255, 255, .78); }
 /* Closing band: contact list beside the heading, not sunk to the bottom */
 .closing-layout { align-items: center; }
+/* Page films carry their dark veil on the left; in Arabic the text sits on
+   the right, so the film is mirrored to keep the veil behind the text. */
+[dir="rtl"] .page-hero-video .loop-video-film,
+[dir="rtl"] .page-hero-video .loop-video-poster img { transform: scaleX(-1); }

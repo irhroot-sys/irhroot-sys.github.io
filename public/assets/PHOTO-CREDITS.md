@@ -50,3 +50,7 @@ Frames taken in December 2026 from the AALKC video kits, cropped to remove the b
 - `stainless-tubes.webp` — Every Tonne web cut, 38 s. Stainless steel card.
 - `rebar-mesh.webp` — Every Tonne web cut, 40.5 s. Rebar card.
 - `brass-bar-stock.webp` — AALKC-Web cut, 13.2 s (copper bar stock), caption removed and colour graded to brass. Brass card.
+
+## Page films (`public/assets/video/pages/`)
+
+Short loops cut from `AALKC-Cinematic.mp4` (AALKC-Kit, made by AALKC with ChatGPT), cropped out of the letterbox, played forward then back, with a dark veil on the text side. One per page hero (see `pageFilms` in `src/data/videos.js`); the brass loop is the copper shot graded to brass.

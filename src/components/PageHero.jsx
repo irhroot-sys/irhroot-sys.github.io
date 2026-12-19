@@ -1,5 +1,6 @@
 import { LuArrowRight } from "react-icons/lu";
-import { Link } from "../lib/router.jsx";
+import { Link, useLocation } from "../lib/router.jsx";
+import { pageFilms } from "../data/videos.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { PAGE_HERO_SIZES } from "../data/imageSizes.js";
 import { ResponsiveImage } from "./ResponsiveImage.jsx";
@@ -11,6 +12,8 @@ import { LoopVideo } from "./LoopVideo.jsx";
 // beside it, so every page opens on the yard itself while the homepage's
 // navy statement stays the one dark opening on the site.
 export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, parent, video }) {
+  const { route } = useLocation();
+  const heroFilm = video || pageFilms[route];
   const { t } = useLanguage();
   return (
     <section className="page-hero" aria-labelledby="page-title">
@@ -27,8 +30,8 @@ export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, paren
         </div>
         <figure className="page-hero-plate">
           <div className="page-hero-media">
-            {video
-              ? <LoopVideo sources={video} className="page-hero-video" eager />
+            {heroFilm
+              ? <LoopVideo sources={heroFilm} className="page-hero-video" eager />
               : <ResponsiveImage className="page-hero-image" data-parallax="0.05" src={image} sizes={PAGE_HERO_SIZES} alt={t(alt)} style={focus ? { objectPosition: focus } : undefined} loading="eager" fetchPriority="high" decoding="async" />}
           </div>
         </figure>

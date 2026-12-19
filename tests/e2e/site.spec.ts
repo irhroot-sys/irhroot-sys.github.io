@@ -623,8 +623,8 @@ test('pins every scroll-driven effect when reduced motion is requested', async (
 });
 
 test('moves the hero image with scroll when motion is allowed', async ({ page }) => {
-  // /services opens on a film; /about still opens on a photograph.
-  await page.goto('/about');
+  // Most pages open on a film; /contact still opens on a photograph.
+  await page.goto('/contact');
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
   await page.waitForTimeout(250);
   const readParallax = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-parallax]')!).getPropertyValue('--parallax-y').trim());
