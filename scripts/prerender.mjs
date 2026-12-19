@@ -13,6 +13,11 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { variantSrcSet } from "../src/data/responsiveImages.js";
+import { operationsFilm, pageFilms } from "../src/data/videos.js";
+
+// Pages whose hero is a film: preload the poster frame the visitor will see,
+// not the photograph the film replaced.
+const heroFilms = { ...pageFilms, "/services": operationsFilm };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -51,7 +56,13 @@ function preloadTags(route, language) {
   // The hero photograph is the largest element on every page that has one.
   // Preload exactly the AVIF candidates the <picture> will choose from, so the
   // browser starts the download before React renders and never fetches twice.
-  if (route.heroImage) {
+  const film = heroFilms[route.path];
+  if (film) {
+    for (const source of film) {
+      const media = source.media ? ` media="${source.media}"` : film.length > 1 ? ` media="not all and ${film.find((s) => s.media).media}"` : "";
+      tags.push(`<link rel="preload" as="image" type="image/webp" href="${source.poster}"${media} fetchpriority="high" />`);
+    }
+  } else if (route.heroImage) {
     tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="${variantSrcSet(route.heroImage, "avif")}" imagesizes="${route.heroSizes ?? "100vw"}" fetchpriority="high" />`);
   }
   return tags;
