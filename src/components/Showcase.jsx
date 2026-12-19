@@ -111,7 +111,7 @@ export function RouteShowcase() {
 // The yard, full bleed, with one action: the flagship sites' locator block.
 export function YardBlock() {
   const { t, isArabic } = useLanguage();
-  const photo = photos.yardEntranceFloodlit;
+  const photo = photos.structuralScrap;
   return (
     <section className="yard-block" aria-labelledby="yard-block-title">
       <div className="yard-block-media">
