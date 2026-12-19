@@ -21,7 +21,7 @@
 .pathway h3 { font-size: var(--fs-32); }
 .pathway dl { grid-row: span 2; display: grid; grid-template-rows: subgrid; margin: 0; }
 .pathway dt { color: var(--text-muted); font-size: var(--fs-13); font-weight: 600; }
-.pathway dd { margin: var(--s-1) 0 0; color: var(--text); font-size: var(--fs-16); line-height: 1.6; }
+.pathway dd { margin: var(--s-1) 0 0; color: var(--text); font-size: var(--fs-17); line-height: 1.6; }
 .pathway .inline-action { align-self: end; justify-self: start; }
 
 /* ── A route's page: what we handle beside what to send ──────────────────── */

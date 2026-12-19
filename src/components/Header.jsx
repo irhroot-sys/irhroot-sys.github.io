@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { LuArrowRight, LuChevronDown, LuMail, LuMapPin, LuMenu, LuPhone, LuX } from "react-icons/lu";
+import { LuArrowRight, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 import { navigation, contactDetails } from "../data/siteContent.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { Link, NavLink, useLocation } from "../lib/router.jsx";
@@ -9,125 +9,85 @@ import { localizePath } from "../lib/i18n.js";
 import { PhoneNumber } from "./PhoneNumber.jsx";
 import { BrandMark } from "./BrandMark.jsx";
 
+// The header follows the flagship-site pattern: a dark bar with MENU at the
+// leading edge, the mark centred, language and the quote at the trailing
+// edge. The whole site map opens as a full-screen sheet: numbered routes in
+// the company's capitals, the company pages beside them, and the direct
+// lines. The sheet traps focus, closes on Escape and returns focus to MENU.
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [groupOpen, setGroupOpen] = useState(false);
-  const navRef = useRef(null);
+  const sheetRef = useRef(null);
   const menuButtonRef = useRef(null);
-  const groupRef = useRef(null);
-  const groupPanelId = useId();
+  const sheetId = useId();
   const { pathname, route } = useLocation();
   const { openQuote } = useQuote();
   const { language, setLanguage, t } = useLanguage();
+  const routes = navigation.filter((item) => !item.children);
+  const company = navigation.find((item) => item.children);
 
-  useEffect(() => { setMenuOpen(false); setGroupOpen(false); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-  // The desktop Company menu is a disclosure: Escape or a click elsewhere
-  // closes it, and Escape returns focus to its button.
-  useEffect(() => {
-    if (!groupOpen) return undefined;
-    const handleKey = (event) => {
-      if (event.key !== "Escape") return;
-      setGroupOpen(false);
-      groupRef.current?.querySelector(".nav-group-toggle")?.focus();
-    };
-    const handlePointer = (event) => { if (!groupRef.current?.contains(event.target)) setGroupOpen(false); };
-    document.addEventListener("keydown", handleKey);
-    document.addEventListener("pointerdown", handlePointer);
-    return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.removeEventListener("pointerdown", handlePointer);
-    };
-  }, [groupOpen]);
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const nav = navRef.current;
+    const sheet = sheetRef.current;
     const main = document.querySelector("main");
     const footer = document.querySelector("footer");
     main?.setAttribute("inert", "");
     footer?.setAttribute("inert", "");
-    // Only what the sheet actually shows: the desktop Company button is hidden there.
-    const focusable = [...(nav?.querySelectorAll("a, button") ?? [])].filter((element) => element.offsetParent !== null);
-    const first = focusable?.[0];
-    const last = focusable?.[focusable.length - 1];
-    first?.focus();
-
-    const trapFocus = (event) => {
+    document.documentElement.classList.add("has-menu-open");
+    const focusables = () => [menuButtonRef.current, ...(sheet?.querySelectorAll("a, button") ?? [])].filter(Boolean);
+    sheet?.querySelector("a")?.focus();
+    const onKey = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
         return;
       }
-      if (event.key !== "Tab" || !first || !last) return;
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      const index = items.indexOf(document.activeElement);
       event.preventDefault();
-      const items = Array.from(focusable);
-      const activeIndex = items.indexOf(document.activeElement);
-      const nextIndex = event.shiftKey
-        ? (activeIndex <= 0 ? items.length - 1 : activeIndex - 1)
-        : (activeIndex >= items.length - 1 ? 0 : activeIndex + 1);
-      items[nextIndex].focus();
+      const next = event.shiftKey ? (index <= 0 ? items.length - 1 : index - 1) : (index >= items.length - 1 ? 0 : index + 1);
+      items[next].focus();
     };
-    nav?.addEventListener("keydown", trapFocus);
+    document.addEventListener("keydown", onKey);
     return () => {
-      nav?.removeEventListener("keydown", trapFocus);
+      document.removeEventListener("keydown", onKey);
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
+      document.documentElement.classList.remove("has-menu-open");
     };
   }, [menuOpen]);
 
-  return (
-    <header className="site-header" aria-label={t("AALKC website header")}>
-      <div className="utility-bar">
-        <a href={contactDetails.phoneHref}><LuPhone /> <PhoneNumber>{contactDetails.phoneLabel}</PhoneNumber></a>
-        <a href={`mailto:${contactDetails.email}`}><LuMail /> {contactDetails.email}</a>
-        <span><LuMapPin /> {t("Dammam, Saudi Arabia")}</span>
-      </div>
+  const number = (index) => String(index + 1).padStart(2, "0");
 
+  return (
+    <header className={`site-header${menuOpen ? " is-menu-open" : ""}`} aria-label={t("AALKC website header")}>
       <div className="primary-header">
+        <button
+          type="button"
+          className="menu-button"
+          ref={menuButtonRef}
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls={sheetId}
+          aria-label={menuOpen ? t("Close navigation") : t("Open navigation")}
+        >
+          <span className="menu-burger" aria-hidden="true"><i /><i /></span>
+          <span className="menu-label" aria-hidden="true">{menuOpen ? t({ en: "Close", ar: "إغلاق" }) : t({ en: "Menu", ar: "القائمة" })}</span>
+        </button>
+
         <Link className="brand" to="/" aria-label={t("AALKC home")}>
-          <BrandMark className="brand-mark" animate />
+          <BrandMark className="brand-mark" tone="reverse" animate />
           <span className="brand-wordmark" aria-hidden="true">
             <strong lang="en" dir="ltr">AALKC</strong>
-            <span lang="en">Amanat Al-Kalima Company</span>
             <span lang="ar" dir="rtl">شركة أمانة الكلمة</span>
           </span>
         </Link>
 
-        <div className="primary-nav-wrap">
-          <nav className={`primary-nav ${menuOpen ? "is-open" : ""}`} aria-label={t("Primary navigation")} ref={navRef}>
-            {navigation.map(({ label, to, children }) => children ? (
-              <div className={`nav-group${groupOpen ? " is-open" : ""}`} key={label} ref={groupRef}>
-                <button
-                  type="button"
-                  className={`nav-group-toggle${children.some((child) => child.to === route) ? " active" : ""}`}
-                  aria-expanded={groupOpen}
-                  aria-controls={groupPanelId}
-                  onClick={() => setGroupOpen((open) => !open)}
-                >
-                  {t(label)} <LuChevronDown aria-hidden="true" />
-                </button>
-                {/* In the compact sheet the group is a labelled list, always open. */}
-                <span className="nav-group-label" aria-hidden="true">{t(label)}</span>
-                <div className="nav-group-panel" id={groupPanelId}>
-                  {children.map((child) => <NavLink key={child.to} to={child.to}>{t(child.label)}</NavLink>)}
-                </div>
-              </div>
-            ) : (
-              <NavLink key={to} to={to}>
-                {t(label)}
-              </NavLink>
-            ))}
-            <button type="button" className="mobile-nav-quote" onClick={() => openQuote()}>
-              {t("Request a quote")} <LuArrowRight className="directional-icon" />
-            </button>
-            <div className="mobile-nav-direct">
-              <a href={contactDetails.whatsappHref} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> {t("WhatsApp")}</a>
-              <a href={contactDetails.phoneHref}><LuPhone aria-hidden="true" /> {t("Call")}</a>
-            </div>
-          </nav>
+        <div className="header-end">
           {/* Real links, so the other language's URL is discoverable without
-              JavaScript. The href is the bare page URL (identical in the
-              prerendered HTML); the in-app click also keeps ?query and #hash. */}
+              JavaScript; the in-app click also keeps ?query and #hash. */}
           <div className="language-toggle" role="group" aria-label={t("Website language")}>
             {[["en", "EN"], ["ar", "AR"]].map(([code, label], index) => (
               <span className="language-option" key={code}>
@@ -149,21 +109,45 @@ export function Header() {
             ))}
           </div>
           <button type="button" className="quote-button header-quote" onClick={() => openQuote()}>
-            {t("Request a quote")} <LuArrowRight className="directional-icon" />
-          </button>
-          <button
-            type="button"
-            className="menu-button"
-            ref={menuButtonRef}
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? t("Close navigation") : t("Open navigation")}
-          >
-            {menuOpen ? <LuX /> : <LuMenu />}
+            <span>{t("Request a quote")}</span> <LuArrowRight className="directional-icon" />
           </button>
         </div>
       </div>
-      {menuOpen && <button className="nav-scrim" aria-hidden="true" tabIndex="-1" onClick={() => setMenuOpen(false)} />}
+
+      <div className="menu-sheet" id={sheetId} ref={sheetRef} data-open={menuOpen ? "true" : "false"} inert={!menuOpen}>
+        <div className="menu-sheet-inner container">
+          <nav className="primary-nav" aria-label={t("Primary navigation")}>
+            <ol className="menu-routes">
+              {routes.map(({ label, to }, index) => (
+                <li key={to} style={{ "--i": index }}>
+                  <NavLink to={to}>
+                    <span className="menu-index" aria-hidden="true">{number(index)}</span>
+                    <span className="menu-text">{t(label)}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ol>
+            {company && (
+              <div className="menu-company" style={{ "--i": routes.length }}>
+                <p className="menu-group-label">{t(company.label)}</p>
+                <ul>
+                  {company.children.map((child) => <li key={child.to}><NavLink to={child.to}>{t(child.label)}</NavLink></li>)}
+                </ul>
+              </div>
+            )}
+          </nav>
+          <aside className="menu-aside" style={{ "--i": routes.length + 1 }}>
+            <p className="menu-group-label">{t("Contact")}</p>
+            <a href={contactDetails.phoneHref}><LuPhone aria-hidden="true" /> <PhoneNumber>{contactDetails.phoneLabel}</PhoneNumber></a>
+            <a href={contactDetails.whatsappHref} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> {t("WhatsApp")}</a>
+            <a href={`mailto:${contactDetails.email}`}><LuMail aria-hidden="true" /> {contactDetails.email}</a>
+            <a href={contactDetails.mapHref} target="_blank" rel="noopener noreferrer"><LuMapPin aria-hidden="true" /> {t("Dammam, Saudi Arabia")}</a>
+            <button type="button" className="primary-button menu-quote" onClick={() => { setMenuOpen(false); openQuote(); }}>
+              {t("Request a quote")} <LuArrowRight className="directional-icon" />
+            </button>
+          </aside>
+        </div>
+      </div>
     </header>
   );
 }

@@ -8,6 +8,7 @@ import { CertificationList } from "../components/CertificationList.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { photos } from "../data/photos.js";
 import { YardGallery } from "../components/YardGallery.jsx";
+import { FilmFeature } from "../components/FilmFeature.jsx";
 
 export function AboutPage() {
   const { t } = useLanguage();
@@ -40,6 +41,8 @@ export function AboutPage() {
           <article><span className="label">{t("Our vision")}</span><p>{t("Strengthen the circular industrial economy by returning valuable materials to productive use.")}</p></article>
         </div>
       </section>
+
+      <FilmFeature />
 
       <section className="content-section surface-white">
         <div className="container">

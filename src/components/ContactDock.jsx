@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { BrandMark } from "./BrandMark.jsx";
 import { PhoneNumber } from "./PhoneNumber.jsx";
+import { useContactPromptQuiet } from "../lib/useContactPromptQuiet.js";
 
 // One branded entry point for every direct channel. WhatsApp is the default
 // business channel in the Kingdom, so it leads the panel, followed by a call,
@@ -15,6 +16,7 @@ export function ContactDock() {
   const { t } = useLanguage();
   const { openQuote } = useQuote();
   const [open, setOpen] = useState(false);
+  const quiet = useContactPromptQuiet() && !open;
   const rootRef = useRef(null);
   const toggleRef = useRef(null);
   const panelId = useId();
@@ -44,7 +46,7 @@ export function ContactDock() {
   }, [open, close]);
 
   return (
-    <div ref={rootRef} className={`contact-concierge${open ? " is-open" : ""}`}>
+    <div ref={rootRef} className={`contact-concierge${open ? " is-open" : ""}${quiet ? " is-quiet" : ""}`} inert={quiet || undefined}>
       {open && (
         <div id={panelId} className="concierge-panel" role="dialog" aria-labelledby={titleId}>
           <div className="concierge-head">

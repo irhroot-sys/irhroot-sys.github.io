@@ -1,0 +1,316 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Homepage hero: the signboard
+   The company's December 2026 signboard, built live: pale steel ground, a
+   drafting grid fading in from the right, the outline of the A behind the
+   names, the stacked logo, the name in AALKC Kufi and the AALKC capitals,
+   and the navy band cut on the diagonal, which carries the two routes and
+   the registration. The board reads the same in both languages, as the
+   printed sign does.
+   ══════════════════════════════════════════════════════════════════════════ */
+.sign-hero {
+  --sign-navy: #0E335C;
+  --sign-deep: #0A2948;
+  --sign-steel: #7D8389;
+  --sign-steel-light: #A3A9AF;
+  --sign-pale: #F5F6F7;
+  --sign-band-h: clamp(84px, 7vw, 104px);
+  --sign-band-start: 30%;
+  --hero-depth-x: 0px;
+  --hero-depth-y: 0px;
+  --ease-machine: cubic-bezier(.77, 0, .18, 1);
+  position: relative;
+  isolation: isolate;
+  color: var(--white);
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .28), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(14, 51, 92, .35), transparent 60%),
+    #04080E;
+}
+.sign-board {
+  position: relative;
+  overflow: clip;
+  min-height: max(600px, calc(100svh - var(--header-h)));
+  display: grid;
+  align-items: center;
+  padding-bottom: var(--sign-band-h);
+}
+
+/* ── The field: grid, outline A, top bar ────────────────────────────────── */
+.sign-field { position: absolute; inset: 0; pointer-events: none; }
+.sign-grid {
+  position: absolute;
+  inset: 0 0 0 38%;
+  background:
+    linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px) 0 0 / 60px 60px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
+  mask-image: linear-gradient(90deg, transparent, #000 35%);
+  translate: calc(var(--hero-depth-x) * .5) calc(var(--hero-depth-y) * .5);
+  transition: translate .8s cubic-bezier(.16, 1, .3, 1);
+}
+.sign-ghost {
+  position: absolute;
+  top: -42%;
+  left: 50%;
+  width: min(80vw, 1420px);
+  height: auto;
+  overflow: visible;
+  translate: var(--hero-depth-x) var(--hero-depth-y);
+  transition: translate .8s cubic-bezier(.16, 1, .3, 1);
+}
+.sign-ghost path { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .16); stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.sign-topbar { position: absolute; top: 0; inset-inline-end: 0; width: 15%; height: 4px; background: var(--sign-steel-light); }
+
+/* ── The body: logo, ruler, names ───────────────────────────────────────── */
+.sign-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) auto minmax(0, 60fr);
+  align-items: center;
+  column-gap: clamp(32px, 4.5vw, 88px);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.sign-logo { width: 100%; max-width: 440px; height: auto; justify-self: start; overflow: visible; }
+.sign-ruler {
+  align-self: center;
+  width: 14px;
+  height: clamp(220px, 22vw, 300px);
+  background:
+    linear-gradient(var(--white), var(--white)) 0 0 / 4px 24% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .25)) 0 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .35) 0 1.2px, transparent 1.2px 12px) 6px 0 / 8px 100% no-repeat;
+}
+.sign-names { position: relative; display: grid; justify-items: end; padding: clamp(18px, 2vw, 28px) clamp(18px, 2.2vw, 34px) clamp(18px, 2vw, 28px) 0; }
+.sign-name { display: grid; justify-items: end; gap: clamp(8px, 1vw, 16px); margin: 0; color: var(--white); }
+.sign-ar {
+  font-family: "AALKC Kufi", var(--family-arabic-heading);
+  font-size: clamp(2.6rem, .6rem + 5vw, 6.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.sign-en {
+  color: #C9D1D9;
+  margin-inline-end: -.14em;
+  font-family: "AALKC", var(--family-caps);
+  font-size: clamp(.95rem, .3rem + 1.45vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sign-rule { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: clamp(14px, 1.4vw, 22px); }
+.sign-rule i { flex: 1; height: 2px; background: rgba(255, 255, 255, .22); }
+.sign-rule b { flex: none; width: 72px; height: 6px; background: var(--sign-steel); }
+.sign-tagline {
+  margin-top: clamp(16px, 1.6vw, 26px);
+  color: var(--navy-300);
+  font-family: var(--font-statement);
+  font-size: clamp(.9rem, .5rem + .7vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-align: end;
+  text-transform: uppercase;
+}
+[lang="ar"] .sign-tagline { letter-spacing: 0; text-transform: none; font-size: clamp(1.1rem, .7rem + .8vw, 1.5rem); }
+.sign-lede { max-width: 46ch; margin-top: var(--s-3); color: #A9B7C7; font-size: var(--fs-15); line-height: 1.6; text-align: end; }
+.sign-bracket { position: absolute; inset-inline-end: 0; width: 34px; height: 34px; border-color: rgba(255, 255, 255, .7); border-style: solid; border-width: 0; }
+.sign-bracket.is-top { top: 0; border-top-width: 2px; border-right-width: 2px; }
+.sign-bracket.is-bottom { bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ── The band ───────────────────────────────────────────────────────────── */
+.sign-band {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: var(--sign-band-h);
+  color: var(--white);
+}
+.sign-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sign-deep), var(--sign-navy) 45%, #16436F);
+  clip-path: polygon(calc(var(--sign-band-start) + 6.5vw) 0, 100% 0, 100% 100%, var(--sign-band-start) 100%);
+}
+.sign-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 3px;
+  left: calc(var(--sign-band-start) + 6.5vw);
+  right: 0;
+  background: var(--sign-steel-light);
+}
+.sign-slash {
+  position: absolute;
+  inset: 0;
+  background: var(--sign-steel);
+  clip-path: polygon(calc(var(--sign-band-start) + 4.7vw) 0, calc(var(--sign-band-start) + 5.5vw) 0, calc(var(--sign-band-start) - 1vw) 100%, calc(var(--sign-band-start) - 1.8vw) 100%);
+}
+.sign-band-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2vw, 32px);
+  padding-inline-start: calc(var(--sign-band-start) + 7vw);
+}
+.sign-band .hero-paths { display: flex; gap: var(--s-2); }
+.hero-path {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-5);
+  height: 50px;
+  padding: 0 var(--s-5);
+  color: var(--sign-navy);
+  background: var(--white);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .35s var(--ease-std), color .35s var(--ease-std);
+}
+.hero-path.is-buy { position: relative; color: var(--white); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.hero-path.is-buy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% + .8px), transparent calc(50% + .8px)) left top / 10px 10px no-repeat,
+    linear-gradient(135deg, transparent calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% - .8px), rgba(255, 255, 255, .55) calc(50% + .8px), transparent calc(50% + .8px)) right bottom / 10px 10px no-repeat;
+}
+.hero-path:hover, .hero-path:focus-visible { color: var(--sign-navy); background: var(--navy-200); }
+.hero-path.is-buy:hover, .hero-path.is-buy:focus-visible { color: var(--sign-navy); background: var(--white); }
+.hero-path:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.hero-path svg { font-size: 16px; transition: translate .35s var(--ease-out); }
+.hero-path:hover svg { translate: 4px 0; }
+[dir="rtl"] .hero-path:hover svg { translate: -4px 0; }
+[lang="ar"] .hero-path { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+.sign-names .hero-actions { margin-top: var(--s-4); }
+.sign-names .hero-actions button.inline-action { padding: 0; border: 0; background: none; color: var(--white); font: inherit; font-size: var(--fs-13); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+[lang="ar"] .sign-names .hero-actions button.inline-action { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+.sign-id { display: flex; align-items: center; gap: var(--s-4); color: var(--white); font-family: "AALKC", var(--family-caps); font-size: var(--fs-14); font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
+.sign-id span { display: inline-flex; align-items: center; gap: 8px; }
+.sign-id small { color: #D3D7DB; font-family: "AALKC Kufi", var(--family-arabic-heading); font-size: var(--fs-14); font-weight: 400; letter-spacing: 0; }
+.sign-id-sep { width: 2px; height: 22px; background: rgba(255, 255, 255, .4); }
+
+/* ── Credentials ────────────────────────────────────────────────────────── */
+.hero-ledger { position: relative; z-index: 2; color: var(--white); background: var(--sign-deep); }
+.hero-ledger dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-block: 0; }
+.hero-ledger dl > div { min-width: 0; padding-block: var(--s-5); padding-inline: 0 var(--s-5); }
+.hero-ledger dl > div + div { padding-inline-start: var(--s-5); border-inline-start: 1px solid rgba(255, 255, 255, .14); }
+.hero-ledger dt { color: var(--on-ink-muted); font-size: var(--fs-13); font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
+[lang="ar"] .hero-ledger dt { letter-spacing: 0; text-transform: none; }
+.hero-ledger dd { margin: var(--s-2) 0 0; color: var(--white); font-size: var(--fs-16); font-weight: 500; line-height: 1.4; font-variant-numeric: lining-nums; }
+.hero-ledger dd.is-mono { letter-spacing: .02em; }
+.hero-ledger dd small { display: block; margin-top: 2px; color: var(--navy-300); font-size: var(--fs-13); font-weight: 400; }
+html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-align: right; }
+
+/* ── The build ──────────────────────────────────────────────────────────────
+   The sign is assembled once, in the order a fabricator would: the grid is
+   ruled, the outline A is drawn, the band slides in on its diagonal, the A
+   of the logo rises and its skyline grows, the names are lifted out of
+   their lines, the rules are drawn and the brackets close. Text is revealed
+   by masks, never faded, so it is legible from its first frame on screen. */
+@media (prefers-reduced-motion: no-preference) {
+  .sign-grid { animation: sign-wipe 1.4s var(--ease-machine) .05s both; }
+  .sign-ghost path { stroke-dasharray: 1; animation: sign-draw 2.4s cubic-bezier(.65, 0, .35, 1) .1s both, sign-fill 1s ease .9s both; }
+  .sign-band::before, .sign-band::after, .sign-slash { animation: sign-band-in 1.15s var(--ease-machine) .25s both; }
+  .sign-logo .logo-a { animation: sign-rise 1s cubic-bezier(.16, 1, .3, 1) .35s both; }
+  .sign-logo .logo-city { animation: sign-rise 1.1s cubic-bezier(.16, 1, .3, 1) .6s both; }
+  .sign-logo .logo-rule { transform-box: fill-box; transform-origin: center; animation: sign-scale 1s var(--ease-machine) .85s both; }
+  .sign-logo .logo-word { animation: sign-rise .9s cubic-bezier(.16, 1, .3, 1) 1s both; }
+  .sign-ruler { animation: sign-drop 1.1s var(--ease-machine) .5s both; }
+  .sign-ar { animation: sign-lift 1.1s cubic-bezier(.16, 1, .3, 1) .55s both; }
+  .sign-en { animation: sign-open 1.2s var(--ease-machine) .8s both; }
+  .sign-rule i, .sign-rule b { transform-origin: right center; animation: sign-scale 1s var(--ease-machine) 1s both; }
+  .sign-rule b { animation-delay: 1.2s; }
+  .sign-tagline { animation: sign-lift .9s cubic-bezier(.16, 1, .3, 1) 1.15s both; }
+  .sign-lede { animation: sign-lift .9s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
+  .sign-bracket { animation: sign-bracket .7s var(--ease-machine) 1.3s both; }
+  .sign-topbar { transform-origin: right center; animation: sign-scale .9s var(--ease-machine) 1.35s both; }
+  .sign-band-inner > * { animation: sign-lift .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .sign-band-inner > :nth-child(1) { animation-delay: 1.05s; }
+  .sign-band-inner > :nth-child(2) { animation-delay: 1.15s; }
+  .sign-names .hero-actions { animation: sign-lift .9s cubic-bezier(.16, 1, .3, 1) 1.25s both; }
+}
+@keyframes sign-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sign-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sign-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes sign-band-in { from { transform: translateX(105%); } to { transform: translateX(0); } }
+@keyframes sign-rise { from { clip-path: inset(100% 0 0 0); translate: 0 6%; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+@keyframes sign-scale { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sign-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sign-lift { from { clip-path: inset(0 0 100% 0); translate: 0 40%; } to { clip-path: inset(0 0 -20% 0); translate: 0 0; } }
+@keyframes sign-open { from { clip-path: inset(0 0 0 100%); letter-spacing: .3em; } to { clip-path: inset(0 0 0 0); letter-spacing: .14em; } }
+@keyframes sign-bracket { from { opacity: 0; scale: 1.6; } to { opacity: 1; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-grid, .sign-ghost { transition: none; }
+}
+
+/* ── Smaller screens ────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .sign-hero { --sign-band-start: 22%; }
+  .sign-id small { display: none; }
+}
+@media (max-width: 1100px) {
+  .sign-hero { --sign-band-h: auto; }
+  .sign-board { min-height: 0; padding-bottom: 0; }
+  .sign-body { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: var(--s-6); padding-block: var(--s-8) var(--s-7); }
+  .sign-logo { max-width: min(300px, 56vw); justify-self: center; }
+  .sign-ruler { display: none; }
+  .sign-names { justify-items: center; width: 100%; padding: var(--s-4) var(--s-5); }
+  .sign-name { justify-items: center; }
+  .sign-en { margin-inline-end: 0; }
+  .sign-tagline, .sign-lede { text-align: center; }
+  .sign-grid { inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%); mask-image: linear-gradient(180deg, transparent, #000 50%); }
+  .sign-ghost { top: auto; bottom: -30%; left: 20%; width: 130vw; }
+  .sign-band { position: relative; height: auto; }
+  .sign-band::before { clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%); }
+  .sign-band::after, .sign-slash { display: none; }
+  .sign-band-inner { flex-wrap: wrap; justify-content: center; padding-block: calc(18px + var(--s-5)) var(--s-5); padding-inline: var(--margin); max-width: none; }
+  .sign-band .hero-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 520px; }
+  .hero-path { justify-content: space-between; }
+  .sign-id { width: 100%; justify-content: center; }
+  .sign-id small { display: inline; }
+  .hero-ledger dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-ledger dl > div:nth-child(4) { padding-inline-start: 0; border-inline-start: 0; }
+  .hero-ledger dl > div:nth-child(n + 4) { border-top: 1px solid rgba(255, 255, 255, .14); }
+}
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .sign-band::before { animation: sign-drop 1s var(--ease-machine) .25s both; }
+}
+@media (max-width: 620px) and (max-height: 760px) {
+  .sign-lede { display: none; }
+}
+@media (max-width: 620px) {
+  .sign-body { padding-block: var(--s-6) var(--s-5); row-gap: var(--s-4); }
+  .sign-logo { max-width: 46vw; }
+  .sign-names { padding: var(--s-3) var(--s-4); }
+  .sign-ar { font-size: clamp(1.6rem, .4rem + 6.2vw, 2.4rem); }
+  .sign-en { font-size: clamp(.78rem, .4rem + 1.9vw, 1rem); letter-spacing: .1em; }
+  .sign-bracket { width: 22px; height: 22px; }
+  .hero-path { height: 50px; padding: 0 var(--s-4); gap: var(--s-2); font-size: var(--fs-13); letter-spacing: .06em; }
+  .sign-names .hero-actions .inline-action { min-height: 44px; }
+  .sign-band-inner { padding-inline: var(--margin); }
+  .sign-band .hero-paths { max-width: none; }
+  .hero-path { min-width: 0; }
+  .sign-id { flex-wrap: wrap; row-gap: var(--s-2); font-size: var(--fs-12); gap: var(--s-3); }
+  .sign-id-sep { display: none; }
+  .hero-ledger dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-ledger dl > div:nth-child(n) { padding-inline: 0 var(--s-4); border-inline-start: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .hero-ledger dl > div:nth-child(even) { padding-inline: var(--s-4) 0; border-inline-start: 1px solid rgba(255, 255, 255, .14); }
+  .hero-ledger dl > div:first-child, .hero-ledger dl > div:nth-child(2) { border-top: 0; }
+  .hero-ledger dl > div:last-child { grid-column: 1 / -1; padding-inline: 0; border-inline-start: 0; }
+}

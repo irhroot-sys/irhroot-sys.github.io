@@ -10,13 +10,18 @@ export function IndustriesPreview() {
   const { t } = useLanguage();
   return (
     <section className="sectors content-section surface-ink on-ink" aria-labelledby="sectors-title">
-      <div className="container">
-        <SectionHeading
-          id="sectors-title"
-          eyebrow="Industries"
-          title="Built around the sectors that generate scrap"
-          copy="From active construction sites to plant shutdowns, collection and grading are planned around how each sector works."
-        />
+      {/* Editorial side layout: the heading holds the left of the measure
+          while the sector list runs beside it. */}
+      <div className="container sectors-layout">
+        <div className="sectors-intro">
+          <SectionHeading
+            id="sectors-title"
+            variant="stacked"
+            eyebrow="Industries"
+            title="Built around the sectors that generate scrap"
+            copy="From active construction sites to plant shutdowns, collection and grading are planned around how each sector works."
+          />
+        </div>
         <ul className="sector-list">
           {industries.map(({ slug, title, copy, materials }) => (
             <li key={slug}>

@@ -215,7 +215,8 @@ export const materials = [
   {
     id: "copper",
     // Chemical symbol, or the principal elements of an alloy, and the
-    // atomic number for single-element metals.
+    // atomic number for single-element metals. `code` replaces the symbol
+    // on the homepage register where several families share one element.
     symbol: "Cu",
     atomicNumber: 29,
     name: "Copper",
@@ -229,6 +230,7 @@ export const materials = [
   {
     id: "heavy-melt-steel",
     symbol: "Fe",
+    code: "HMS 1&2",
     atomicNumber: 26,
     name: "Heavy Melt Steel",
     category: "Ferrous",
@@ -244,8 +246,8 @@ export const materials = [
     atomicNumber: 13,
     name: "Aluminium",
     category: "Non-ferrous",
-    image: "/assets/service-scrap-metal.webp",
-    alt: "Sorted aluminium recyclable material",
+    image: "/assets/materials/aluminium-profiles.webp",
+    alt: "Aluminium box-section profiles",
     icon: LuBox,
     summary: "Extrusions, sheet, castings and wire, graded by alloy family.",
     details: ["6063 extrusions & old sheet", "Wrought, cast & wire grades", "Building & Electrical"],
@@ -253,11 +255,12 @@ export const materials = [
   {
     id: "rebar",
     symbol: "Fe",
+    code: "Gr 60/75",
     atomicNumber: 26,
     name: "Rebar",
     category: "Ferrous",
-    image: "/assets/service-construction-materials.webp",
-    alt: "Deformed steel reinforcement bars",
+    image: "/assets/materials/rebar-mesh.webp",
+    alt: "Deformed steel reinforcement bars tied into a mesh",
     icon: LuFactory,
     summary: "Deformed steel bars for structural concrete applications.",
     details: ["Deformed steel bars", "Grade 60/75", "Structural Concrete"],
@@ -268,8 +271,8 @@ export const materials = [
     atomicNumber: null,
     name: "Brass",
     category: "Non-ferrous",
-    image: "/assets/service-scrap-metal.webp",
-    alt: "Brass and mixed non-ferrous recyclable metal",
+    image: "/assets/materials/brass-bar-stock.webp",
+    alt: "Bundles of brass bar stock",
     icon: LuCog,
     summary: "Yellow and red brass solids, fittings and turnings, sorted by type.",
     details: ["Honey (yellow) brass", "Cu-Zn alloy", "Valves & Plumbing"],
@@ -289,11 +292,12 @@ export const materials = [
   {
     id: "stainless-steel",
     symbol: "Fe–Cr–Ni",
+    code: "304·316",
     atomicNumber: null,
     name: "Stainless Steel",
     category: "Ferrous",
-    image: "/assets/service-construction-materials.webp",
-    alt: "Stainless steel industrial stock",
+    image: "/assets/materials/stainless-tubes.webp",
+    alt: "Stacked stainless steel tubes",
     icon: LuFactory,
     summary: "Chromium-nickel stainless grades for food and chemical applications.",
     details: ["304 & 316 grades", "18/8 Cr-Ni", "Food & Chemical"],
@@ -301,6 +305,7 @@ export const materials = [
   {
     id: "plate-structural",
     symbol: "Fe",
+    code: "A36",
     atomicNumber: 26,
     name: "Plate & Structural",
     category: "Ferrous",

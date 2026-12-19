@@ -8,9 +8,12 @@
 @import "./layout/footer.css";
 @import "./components/overlays.css";
 @import "./components/home.css";
+@import "./components/hero.css";
 @import "./components/gallery.css";
 @import "./components/track-record.css";
 @import "./pages/pages.css";
 @import "./pages/guides.css";
 @import "./pages/pathways.css";
 @import "./pages/auctions.css";
+@import "./components/lux.css";
+@import "./premium.css";

@@ -2,128 +2,6 @@
    Homepage
    ══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Statement hero ───────────────────────────────────────────────────────
-   The statement holds the navy half of the screen; the yard holds the other,
-   a photograph running from the header to the edge of the screen, met by a
-   clean vertical cut. From the credentials band the skyline bars of the mark
-   rise into the photograph as a silhouette — the logo's own geometry,
-   enlarged into architecture. This is the site's one bold gesture;
-   everything else stays quiet around it. */
-.hero {
-  --hero-depth-x: 0px;
-  --hero-depth-y: 0px;
-  /* Distance from the container edge to the edge of the screen. */
-  --hero-bleed: calc((100vw - min(var(--measure), 100vw - 2 * var(--margin))) / 2);
-  --hero-split: calc(7 / 12 * (100% + var(--gutter)));
-  --skyline-h: clamp(260px, 30vw, 460px);
-  position: relative;
-  isolation: isolate;
-  min-height: clamp(640px, calc(100svh - var(--header-h) - var(--utility-h)), 900px);
-  display: grid;
-  grid-template-rows: 1fr auto;
-  overflow: clip;
-  color: var(--on-ink);
-  /* Brand navy, lit softly from the upper left, behind the statement. */
-  background:
-    radial-gradient(70% 90% at 0% 0%, rgba(45, 99, 160, .26), transparent 62%),
-    var(--surface-ink);
-}
-.hero-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  align-items: center;
-  padding-block: clamp(64px, 7vw, 112px) clamp(72px, 8vw, 128px);
-}
-.hero-copy { position: relative; z-index: 2; grid-column: 1 / span 6; }
-.hero h1 {
-  color: var(--white);
-  font-family: var(--font-statement);
-  font-size: var(--fs-statement);
-  font-weight: var(--w-statement);
-  letter-spacing: var(--track-brand);
-  line-height: var(--lh-display);
-}
-/* The statement is unveiled line by line: each line rises out from behind
-   its own baseline, as if lifted from a die, while the mark assembles in the
-   header. Visible at once with reduced motion. */
-.hero-line { display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-line-1 { animation: line-unveil 1s var(--ease-out) .12s both; }
-  .hero-line-2 { animation: line-unveil 1s var(--ease-out) .26s both; }
-}
-.hero-lede { max-width: 46ch; margin-top: var(--s-6); color: var(--on-ink-body); font-size: var(--fs-18); animation: rise .7s var(--ease-out) .5s both; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-7); animation: rise .7s var(--ease-out) .62s both; }
-@keyframes rise { from { opacity: .82; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-
-/* The photograph: from the header to the credentials band, from column 8 to
-   the edge of the screen (the left edge in Arabic — logical insets flip). */
-.hero-plate {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: var(--hero-split);
-  inset-inline-end: calc(-1 * var(--hero-bleed));
-  z-index: 0;
-  animation: plate-open 1.1s var(--ease-out) .1s both;
-}
-@keyframes plate-open { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-html[dir="rtl"] .hero-plate { animation-name: plate-open-rtl; }
-@keyframes plate-open-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.hero-media { position: absolute; inset: 0; overflow: hidden; background: var(--surface-ink-deep); }
-.hero-media .hero-media-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* The photograph settles into the credentials band: a short navy fall-off
-   at its foot, so the skyline and the band read as one ground. The seam with
-   the statement stays a clean cut. */
-.hero-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgba(10, 40, 72, .5) 0%, rgba(10, 40, 72, 0) 32%);
-}
-.hero-media-image {
-  scale: 1.06;
-  translate: var(--hero-depth-x) var(--hero-depth-y);
-  filter: var(--photo-grade-dark);
-  animation: hero-settle 1.8s var(--ease-out) both;
-  transition: translate .6s var(--ease-out);
-}
-@keyframes hero-settle { from { scale: 1.14; } to { scale: 1.06; } }
-
-/* The skyline: the mark's bars, filled with the credentials band's navy so
-   they rise out of it without a seam and stand against the photograph as a
-   silhouette. Never mirrored in Arabic — it is the mark's geometry. */
-.hero-skyline {
-  position: absolute;
-  bottom: -1px;
-  inset-inline-start: calc(var(--hero-split) + 2%);
-  z-index: 1;
-  height: var(--skyline-h);
-  width: calc(var(--skyline-h) * 87 / 106);
-  fill: var(--surface-ink-deep);
-  pointer-events: none;
-  animation: skyline-rise 1.2s var(--ease-out) .35s both;
-}
-@keyframes skyline-rise { from { translate: 0 14%; opacity: 0; } to { translate: 0 0; opacity: 1; } }
-
-/* Credentials: a deeper navy band across the full width. */
-.hero-ledger { position: relative; z-index: 2; background: var(--surface-ink-deep); }
-.hero-ledger dl {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-block: 0;
-}
-.hero-ledger dl > div { min-width: 0; padding-block: var(--s-5); padding-inline: 0 var(--s-5); }
-.hero-ledger dl > div + div { padding-inline-start: var(--s-5); border-inline-start: 1px solid var(--rule-ink); }
-.hero-ledger dt { color: var(--on-ink-muted); font-size: var(--fs-13); line-height: 1.4; }
-.hero-ledger dd { margin: var(--s-2) 0 0; color: var(--white); font-size: var(--fs-16); font-weight: 500; line-height: 1.4; font-variant-numeric: lining-nums; }
-.hero-ledger dd.is-mono { font-weight: 500; letter-spacing: .01em; }
-.hero-ledger dd small { display: block; margin-top: 2px; color: var(--signal-on-ink); font-size: var(--fs-13); font-weight: 400; }
-/* Values take their direction from their own content (plaintext bidi), so a
-   bare number would otherwise align to the left in Arabic. */
-html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-align: right; }
-html[lang="ar"] .hero h1 { font-size: calc(var(--fs-display) * 1.08); font-weight: var(--w-statement); line-height: 1.32; }
 
 /* ── Assay register ───────────────────────────────────────────────────────
    Eight materials on a hairline grid, each under its chemical symbol. The
@@ -159,8 +37,10 @@ html[lang="ar"] .hero h1 { font-size: calc(var(--fs-display) * 1.08); font-weigh
 }
 .assay-symbol:not(:only-child) { white-space: nowrap; }
 .assay-tile[data-alloy] .assay-symbol { font-size: clamp(1.9rem, 1rem + 2.2vw, 3.4rem); }
+/* A grade code (HMS 1&2, A36) is wider than a symbol: set between the two. */
+.assay-tile[data-code] .assay-symbol { font-size: clamp(2.1rem, 1.1rem + 2.6vw, 3.9rem); letter-spacing: -.01em; }
 .assay-name strong { display: block; font-size: var(--fs-18); font-weight: 600; line-height: 1.3; }
-.assay-name small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-14); }
+.assay-name small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-15); }
 .assay-tile::after {
   content: "";
   position: absolute;
@@ -177,28 +57,31 @@ html[dir="rtl"] .assay-tile::after { transform-origin: right center; }
 .assay-tile:hover :is(.assay-meta, .assay-name small), .assay-tile:focus-visible :is(.assay-meta, .assay-name small) { color: var(--on-ink-muted); }
 .assay-tile:hover::after, .assay-tile:focus-visible::after { transform: scaleX(1); }
 .assay-tile:focus-visible { outline-offset: -3px; outline-color: var(--signal-on-ink); }
-.assay-more { margin-top: var(--s-6); }
 
 /* ── Capability index ─────────────────────────────────────────────────── */
 .capability-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-.capability-index { grid-column: 1 / span 7; list-style: none; border-top: 1px solid var(--rule-strong); }
+.capability-index { grid-column: 1 / span 7; margin-inline: calc(-1 * var(--s-4)); list-style: none; border-top: 1px solid var(--rule-strong); }
 .capability-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--s-5);
-  padding: var(--s-5) 0;
+  padding: var(--s-5) var(--s-4);
   border-bottom: 1px solid var(--rule);
   color: var(--text-muted);
-  transition: color var(--t-fast) var(--ease-std);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
 }
+.capability-row:hover { background: var(--state-hover); }
+.capability-row:hover .capability-title { color: var(--heading); }
+.capability-row:hover .capability-arrow { color: var(--navy-800); }
 .capability-text { display: grid; gap: var(--s-1); }
 .capability-cat { color: var(--text-muted); font-size: var(--fs-13); font-weight: 500; }
-/* Inactive titles are set in the logo's steel and turn to its navy when the
-   row is chosen — the mark's two inks, in sequence. Steel passes 3:1 at
-   this size. */
+/* Every title stays in the brand's navy, so no row reads as disabled: the
+   rows not chosen are a lighter navy (6.6:1) and take the full navy on
+   hover, focus or selection, with a tint drawn behind the row. */
 .capability-title {
-  color: var(--steel-500);
+  color: var(--navy-500);
   font-family: var(--font-display);
   font-size: var(--fs-32);
   font-weight: var(--w-heading);
@@ -212,11 +95,11 @@ html[lang="ar"] .capability-title { letter-spacing: 0; line-height: 1.45; }
   max-width: 52ch;
   max-height: 0;
   overflow: hidden;
-  color: var(--text-muted);
+  color: var(--text-copy);
   opacity: 0;
   transition: max-height var(--t-slow) var(--ease-out), opacity var(--t-mid) var(--ease-std), margin var(--t-slow) var(--ease-out);
 }
-.capability-arrow { margin-top: .6em; color: var(--rule-strong); font-size: 22px; transition: color var(--t-fast) var(--ease-std), translate var(--t-fast) var(--ease-soft); }
+.capability-arrow { margin-top: .6em; color: var(--steel-400); font-size: 22px; transition: color var(--t-fast) var(--ease-std), translate var(--t-fast) var(--ease-soft); }
 .capability-row.is-active .capability-title, .capability-row:focus-visible .capability-title { color: var(--heading); }
 .capability-row.is-active .capability-copy { max-height: 8em; margin-top: var(--s-2); opacity: 1; }
 .capability-row.is-active .capability-arrow { color: var(--navy-800); }
@@ -249,9 +132,21 @@ html[dir="rtl"] .capability-row:hover .capability-arrow { translate: -4px 0; }
 .process-grid > li:last-child .method-station { border-color: var(--navy-800); background: var(--navy-800); }
 .process-grid strong { display: block; margin-top: var(--s-5); color: var(--signal); font-size: var(--fs-14); font-weight: 600; font-variant-numeric: lining-nums; }
 .process-grid h3 { margin-top: var(--s-3); font-size: var(--fs-24); }
-.process-grid p { margin-top: var(--s-3); color: var(--text-muted); font-size: var(--fs-15); }
+.process-grid p { margin-top: var(--s-3); color: var(--text-copy); font-size: var(--fs-17); }
 
-/* ── Sectors ────────────────────────────────────────────────────────────── */
+/* ── Sectors ──────────────────────────────────────────────────────────────
+   The heading holds the left of the measure (sticky on wide screens) while
+   the list runs beside it — the page's one editorial side layout. */
+.sectors-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.sectors-intro { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+.sectors-intro .section-heading { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+.sectors-intro .section-heading h2 { font-size: var(--fs-44); }
+.sectors-layout .sector-list { grid-column: 6 / span 7; }
+.sectors-layout .sector-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-2); }
+.sectors-layout .sector-copy, .sectors-layout .sector-materials { grid-column: 1; }
+.sectors-layout .sector-arrow { grid-row: 1; grid-column: 2; }
+.method .section-heading.is-center { margin-bottom: var(--s-8); }
+.method .section-heading.is-center p { max-width: 54ch; }
 .sector-list { list-style: none; border-top: 1px solid var(--rule-ink-strong); }
 .sector-row {
   display: grid;
@@ -266,7 +161,7 @@ html[dir="rtl"] .capability-row:hover .capability-arrow { translate: -4px 0; }
 html[dir="rtl"] .sector-row:hover, html[dir="rtl"] .sector-row:focus-visible { background: linear-gradient(270deg, rgba(201, 218, 238, .06), transparent 70%); }
 .sector-title { color: var(--white); font-family: var(--font-display); font-size: var(--fs-32); font-weight: var(--w-heading); letter-spacing: var(--track-heading); line-height: 1.12; transition: color var(--t-fast) var(--ease-std); }
 html[lang="ar"] .sector-title { letter-spacing: 0; line-height: 1.45; }
-.sector-copy { color: var(--on-ink-body); font-size: var(--fs-15); }
+.sector-copy { color: var(--on-ink-body); font-size: var(--fs-17); }
 .sector-materials { color: var(--signal-on-ink); font-size: var(--fs-14); line-height: 1.6; }
 .sector-arrow { align-self: center; color: var(--rule-ink-strong); font-size: 22px; transition: color var(--t-fast) var(--ease-std), translate var(--t-fast) var(--ease-soft); }
 .sector-row:hover .sector-title, .sector-row:focus-visible .sector-title { color: var(--signal-on-ink); }
@@ -285,7 +180,7 @@ html[dir="rtl"] .register dd[dir="ltr"] { text-align: right; }
 .commitments li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-4); }
 .commitments svg { margin-top: 2px; color: var(--signal); font-size: 22px; }
 .commitments h3 { font-size: var(--fs-18); }
-.commitments p { margin-top: var(--s-1); color: var(--text-muted); font-size: var(--fs-15); }
+.commitments p { margin-top: var(--s-1); color: var(--text-copy); font-size: var(--fs-17); }
 
 /* ── Closing ────────────────────────────────────────────────────────────── */
 .closing {
@@ -298,7 +193,7 @@ html[dir="rtl"] .register dd[dir="ltr"] { text-align: right; }
 .closing-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
 .closing-copy { grid-column: 1 / span 6; }
 .closing-copy h2 { margin-top: var(--s-5); color: var(--white); font-size: var(--fs-60); letter-spacing: var(--track-display); line-height: 1.04; }
-.closing-copy p { max-width: 44ch; margin: var(--s-5) 0 var(--s-7); color: var(--on-ink-body); font-size: var(--fs-18); }
+.closing-copy p { max-width: 44ch; font-weight: 400; margin: var(--s-5) 0 var(--s-7); color: var(--on-ink-body); font-size: var(--fs-18); }
 .closing-channels { grid-column: 8 / span 5; list-style: none; border-top: 1px solid var(--rule-ink-strong); }
 .closing-channels a {
   display: grid;
@@ -315,6 +210,32 @@ html[dir="rtl"] .closing-value { text-align: right; }
 .closing-arrow { grid-area: arrow; align-self: center; color: var(--rule-ink-strong); font-size: 22px; transition: color var(--t-fast) var(--ease-std), translate var(--t-fast) var(--ease-soft); }
 html[dir="rtl"] .closing-arrow { transform: scaleX(-1); }
 .closing-channels a:hover .closing-value, .closing-channels a:focus-visible .closing-value { color: var(--signal-on-ink); }
+/* The one number: called from the figure, or by either action beside it. */
+.closing-phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "key actions" "value actions";
+  gap: var(--s-1) var(--s-4);
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--rule-ink);
+}
+.closing-channels .closing-phone .closing-value { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; }
+.closing-channels .closing-phone .closing-value:hover, .closing-channels .closing-phone .closing-value:focus-visible { color: var(--signal-on-ink); }
+.closing-actions { grid-area: actions; align-self: center; display: flex; gap: var(--s-2); }
+.closing-channels .closing-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--rule-ink-strong);
+  color: var(--on-ink);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  transition: border-color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
+}
+.closing-actions svg { color: var(--signal-on-ink); font-size: 16px; }
+.closing-channels .closing-actions a:hover, .closing-channels .closing-actions a:focus-visible { border-color: var(--platinum); background: var(--navy-700); }
 .closing-channels a:hover .closing-arrow { color: var(--signal-on-ink); translate: 2px -2px; }
 
 /* ── Service card (related services, catalogue links) ───────────────────── */
@@ -326,36 +247,22 @@ html[dir="rtl"] .closing-arrow { transform: scaleX(-1); }
 .service-copy { padding-top: var(--s-5); }
 .service-copy h3 { margin-top: var(--s-3); font-size: var(--fs-24); transition: color var(--t-fast) var(--ease-std); }
 .service-card:hover .service-copy h3 { color: var(--navy-600); }
-.service-copy p { margin-top: var(--s-3); color: var(--text-muted); font-size: var(--fs-15); }
+.service-copy p { margin-top: var(--s-3); color: var(--text-copy); font-size: var(--fs-17); }
 .service-more { display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); color: var(--navy-800); font-size: var(--fs-14); font-weight: 600; }
 .service-card:hover .service-more .directional-icon { translate: 4px 0; }
 html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate: -4px 0; }
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  /* Stacked: statement, then the photograph edge to edge, landing on the
-     credentials band with the skyline rising out of it. */
-  .hero { --skyline-h: clamp(150px, 30vw, 300px); min-height: 0; }
-  .hero-grid { padding-bottom: 0; }
-  .hero-copy { grid-column: 1 / -1; }
-  .hero-plate {
-    position: relative;
-    inset: auto;
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
-    margin-top: var(--s-8);
-    margin-inline: calc(-1 * var(--hero-bleed));
-  }
-  @keyframes plate-open { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  html[dir="rtl"] .hero-plate { animation-name: plate-open; }
-  .hero-skyline { inset-inline-start: calc(-1 * var(--hero-bleed) + var(--margin) * .5); }
-  .hero-ledger dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hero-ledger dl > div:nth-child(4) { padding-inline-start: 0; border-inline-start: 0; }
-  .hero-ledger dl > div:nth-child(n + 4) { border-top: 1px solid var(--rule-ink); }
   .assay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sector-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-3); }
   .sector-copy, .sector-materials { grid-column: 1; }
   .sector-arrow { grid-row: 1; grid-column: 2; }
+}
+@media (max-width: 1100px) {
+  .sectors-layout { display: block; }
+  .sectors-intro { position: static; margin-bottom: var(--s-7); }
+  .sectors-intro .section-heading h2 { max-width: 20ch; }
 }
 @media (max-width: 900px) {
   .capability-layout { display: flex; flex-direction: column-reverse; gap: var(--s-6); }
@@ -370,15 +277,9 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
   .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
-  .hero-grid { padding-block: var(--s-8) 0; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .hero-actions .inline-action { justify-content: center; }
-  .hero-plate { margin-top: var(--s-7); aspect-ratio: 4 / 3; }
-  .hero-ledger dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-ledger dl > div:nth-child(n) { padding-inline: 0 var(--s-4); border-inline-start: 0; border-top: 1px solid var(--rule-ink); }
-  .hero-ledger dl > div:nth-child(even) { padding-inline: var(--s-4) 0; border-inline-start: 1px solid var(--rule-ink); }
-  .hero-ledger dl > div:first-child, .hero-ledger dl > div:nth-child(2) { border-top: 0; }
-  .hero-ledger dl > div:last-child { grid-column: 1 / -1; padding-inline: 0; border-inline-start: 0; }
+  .closing-phone { grid-template-columns: minmax(0, 1fr); grid-template-areas: "key" "value" "actions"; }
+  .closing-actions { margin-top: var(--s-3); }
+  .closing-actions a { flex: 1; justify-content: center; }
   .assay-tile { aspect-ratio: auto; min-height: 168px; padding: var(--s-4); }
   .process-grid { grid-template-columns: minmax(0, 1fr); }
   .sector-row { padding: var(--s-5) 0; }
@@ -386,6 +287,5 @@ html[dir="rtl"] .service-card:hover .service-more .directional-icon { translate:
   .closing-copy .primary-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-media-image { animation: none; scale: 1.02; transition: none; }
   .capability-plate, .capability-copy { transition: none; }
 }

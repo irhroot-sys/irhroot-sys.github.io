@@ -1,324 +1,192 @@
 /* ── Header ───────────────────────────────────────────────────────────────
-   A white bar, because white is the ground the official mark was drawn on:
-   the logo appears here in its true navy and steel, exactly as approved,
-   never recoloured. A thin brand-navy utility strip above carries the direct
-   lines in mono and scrolls away; the main row stays. The active page is
-   marked with a navy rule — the A's stroke, laid flat. */
+   The flagship pattern: a dark bar, MENU at the leading edge, the mark in
+   the centre (reversed, as the logo system sets it for dark surfaces),
+   language and the quote at the trailing edge. The site map opens as a
+   full-screen sheet. Logical properties throughout, so Arabic mirrors. */
 .site-header {
+  --bar-bg: #04080E;
   position: sticky;
-  top: calc(-1 * var(--utility-h));
-  z-index: 40;
+  top: 0;
+  z-index: 60;
   isolation: isolate;
-  color: var(--text);
+  color: var(--white);
 }
-/* The surface lives on a pseudo-element: a backdrop-filter on the header
-   itself would become the containing block for the fixed mobile menu. */
 .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface);
-  transition: background var(--t-mid) var(--ease-std), box-shadow var(--t-mid) var(--ease-std);
+  background: var(--bar-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  transition: background var(--t-mid) var(--ease-std);
 }
-.site-header.is-scrolled::before { background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-header); }
-@supports (backdrop-filter: blur(1px)) {
-  .site-header.is-scrolled::before { background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
-}
-
-.utility-bar {
-  height: var(--utility-h);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--s-6);
-  padding-inline: var(--margin);
-  color: var(--on-ink-muted);
-  background: var(--surface-ink);
-  font-size: var(--fs-13);
-  font-variant-numeric: lining-nums;
-}
-.utility-bar a, .utility-bar span { display: inline-flex; align-items: center; gap: var(--s-2); }
-.utility-bar a { transition: color var(--t-fast) var(--ease-std); }
-.utility-bar a:hover, .utility-bar a:focus-visible { color: var(--white); }
-.utility-bar svg { color: var(--signal-on-ink); font-size: 13px; }
-.utility-bar :focus-visible { outline-color: var(--focus-on-ink); }
-html[lang="ar"] .utility-bar { letter-spacing: 0; }
+.site-header.is-scrolled::before { background: rgba(4, 8, 14, .96); }
 
 .primary-header {
+  position: relative;
   height: var(--header-h);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--s-6);
+  gap: var(--s-5);
   padding-inline: var(--margin);
 }
 
-/* Brand lockup: the official mark in its own navy and steel (the fills come
-   from the approved artwork in BrandMark.jsx and are not overridden here),
-   with the name set in live text in both scripts in the same two inks. */
-.brand { flex: 0 0 auto; display: flex; align-items: center; gap: var(--s-3); min-height: 56px; }
-.brand-mark { width: 52px; height: 52px; flex: 0 0 auto; }
-.brand-wordmark { display: grid; gap: 2px; line-height: 1; }
+/* MENU: two bars that close into a cross, and the word beside them. */
+.menu-button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--white);
+  background: none;
+  font-family: var(--font-statement);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html[lang="ar"] .menu-button { letter-spacing: 0; text-transform: none; font-size: var(--fs-16); }
+.menu-burger { position: relative; width: 28px; height: 14px; }
+.menu-burger i {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform .45s var(--ease-out), top .3s var(--ease-out), width .3s var(--ease-out);
+}
+.menu-burger i:first-child { top: 2px; }
+.menu-burger i:last-child { top: 10px; width: 70%; }
+.menu-button:hover .menu-burger i:last-child { width: 100%; }
+.is-menu-open .menu-burger i:first-child { top: 6px; transform: rotate(45deg); }
+.is-menu-open .menu-burger i:last-child { top: 6px; width: 100%; transform: rotate(-45deg); }
+.menu-button:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 
-/* The mark assembles once, when the page first loads, in step with the hero:
-   the A's left stroke rises from its foot, the right falls from its apex,
-   the skyline grows between them like a gauge filling, and one band of light
-   crosses the finished mark. Hovering the brand sends the light across
-   again. Each part is revealed through a clip, never redrawn, so the mark at
-   rest is the approved artwork; with reduced motion nothing moves at all. */
+/* The mark, centred. */
+.brand { justify-self: center; display: flex; align-items: center; gap: var(--s-3); min-height: 56px; color: var(--white); }
+.brand-mark { width: 58px; height: 41px; flex: 0 0 auto; }
+.brand-wordmark { display: grid; gap: 4px; padding-inline-start: var(--s-3); border-inline-start: 1px solid rgba(255, 255, 255, .25); line-height: 1; }
+.brand-wordmark strong { color: var(--white); font-family: var(--font-brand); font-size: 18px; font-weight: 700; letter-spacing: .18em; }
+.brand-wordmark span[lang="ar"] { color: #C9D1D9; font-family: var(--family-arabic-heading); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.brand:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; }
+
+/* The mark assembles once on load: the A rises, the skyline grows, a band
+   of light crosses it. Hovering sends the light across again. */
 .brand-mark .mark-reveal { transform-box: fill-box; }
 .brand-mark .mark-light { transform-box: view-box; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .brand-mark .mark-reveal-rise { animation: mark-rise 760ms var(--ease-out) 60ms both; }
-  .brand-mark .mark-reveal-fall { animation: mark-fall 760ms var(--ease-out) 200ms both; }
-  .brand-mark .mark-reveal-city { animation: mark-rise 900ms var(--ease-out) 420ms both; }
+  .brand-mark .mark-reveal-city { animation: mark-rise 900ms var(--ease-out) 380ms both; }
   .brand-mark .mark-light { animation: mark-light 1000ms var(--ease-std) 1150ms both; }
   .brand:is(:hover, :focus-visible) .brand-mark .mark-light { animation: mark-light-again 800ms var(--ease-std) both; }
 }
 @keyframes mark-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes mark-fall { from { transform: translateY(-100%); } to { transform: translateY(0); } }
-@keyframes mark-light {
-  0% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 1; transform: translateX(240px); }
-}
-/* A separate name, so hovering restarts the sweep after the intro. */
-@keyframes mark-light-again {
-  0% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 1; transform: translateX(240px); }
-}
-/* The official mark has no wordmark; the name is set in the measured face,
-   spaced like an engraved plate, so it never competes with the mark. */
-.brand-wordmark strong {
-  color: var(--navy-800);
-  font-family: var(--font-brand);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-.brand-wordmark span { color: var(--steel-600); font-size: 10px; font-weight: 500; letter-spacing: .03em; white-space: nowrap; }
-.brand-wordmark span[lang="ar"] { font-family: var(--font-arabic); font-size: 11px; letter-spacing: 0; }
+@keyframes mark-light { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(1420px); } }
+@keyframes mark-light-again { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 1; transform: translateX(1420px); } }
 
-.primary-nav-wrap { flex: 1 1 auto; height: 100%; display: flex; align-items: center; justify-content: flex-end; gap: var(--s-5); }
-.primary-nav { height: 100%; display: flex; align-items: stretch; gap: clamp(18px, 2vw, 32px); margin-inline-end: auto; padding-inline-start: clamp(16px, 3vw, 48px); }
-.primary-nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: var(--steel-700);
-  font-size: var(--fs-15);
-  font-weight: 500;
-  white-space: nowrap;
-  transition: color var(--t-fast) var(--ease-std);
-}
-.primary-nav a::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--navy-800);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--t-mid) var(--ease-out);
-}
-html[dir="rtl"] .primary-nav a::after { transform-origin: right center; }
-.primary-nav a:hover, .primary-nav a:focus-visible, .primary-nav a.active { color: var(--navy-800); }
-.primary-nav a:hover::after, .primary-nav a.active::after { transform: scaleX(1); }
-.mobile-nav-quote, .nav-scrim, .nav-group-label, .mobile-nav-direct { display: none; }
-
-/* Company: a disclosure button set like the links beside it, opening a
-   plain panel of the pages a procurement team checks. */
-.nav-group { position: relative; display: flex; align-items: stretch; }
-.nav-group-toggle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  color: var(--steel-700);
-  background: none;
-  font: inherit;
-  font-size: var(--fs-15);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--t-fast) var(--ease-std);
-}
-.nav-group-toggle svg { font-size: 14px; transition: transform var(--t-fast) var(--ease-std); }
-.nav-group.is-open .nav-group-toggle svg { transform: rotate(180deg); }
-.nav-group-toggle::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--navy-800);
-  transform: scaleX(0);
-  transition: transform var(--t-mid) var(--ease-out);
-}
-.nav-group-toggle:hover, .nav-group-toggle:focus-visible, .nav-group-toggle.active, .nav-group.is-open .nav-group-toggle { color: var(--navy-800); }
-.nav-group-toggle.active::after, .nav-group.is-open .nav-group-toggle::after { transform: scaleX(1); }
-.nav-group-panel {
-  position: absolute;
-  top: 100%;
-  inset-inline-start: -16px;
-  z-index: 5;
-  min-width: 240px;
-  display: none;
-  flex-direction: column;
-  padding: var(--s-2) 0;
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--navy-800);
+/* Language and quote. */
+.header-end { justify-self: end; display: flex; align-items: center; gap: var(--s-5); }
+.language-toggle { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; letter-spacing: .12em; }
+.language-option { display: inline-flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, .4); }
+.language-toggle a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #A9B7C7; transition: color var(--t-fast) var(--ease-std); }
+.language-toggle a[aria-current="true"] { color: var(--white); box-shadow: inset 0 -2px 0 var(--white); }
+.language-toggle a:hover, .language-toggle a:focus-visible { color: var(--white); }
+.language-toggle a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.site-header .header-quote {
+  min-height: 46px;
+  height: 46px;
+  padding: 0 var(--s-5);
+  color: var(--brand-navy, #0E335C);
   background: var(--white);
-  box-shadow: var(--shadow-panel);
 }
-.nav-group.is-open .nav-group-panel { display: flex; }
-.primary-nav .nav-group-panel a { min-height: 44px; padding: 0 var(--s-4); border-inline-start: 2px solid transparent; }
-.primary-nav .nav-group-panel a::after { display: none; }
-.primary-nav .nav-group-panel a:hover, .primary-nav .nav-group-panel a:focus-visible { background: var(--surface-alt); }
-.primary-nav .nav-group-panel a.active { border-inline-start-color: var(--navy-800); font-weight: 600; }
-/* Six destinations fit comfortably; on narrower desktops the menu still
-   tightens a little instead of collapsing early. */
-@media (max-width: 1480px) {
-  .primary-nav { gap: 20px; padding-inline-start: 16px; }
-  .primary-nav a, .nav-group-toggle { font-size: var(--fs-14); }
+.site-header .header-quote:hover, .site-header .header-quote:focus-visible { background: var(--navy-100); }
+.site-header .header-quote:focus-visible { outline-color: var(--brand-navy, #0E335C); }
+
+/* ── The sheet ──────────────────────────────────────────────────────────── */
+.menu-sheet {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: -2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(60% 70% at 100% 100%, rgba(26, 78, 134, .35), transparent 60%),
+    #04080E;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path .7s var(--ease-machine, cubic-bezier(.77, 0, .18, 1)), visibility 0s linear .7s;
+}
+.menu-sheet[data-open="true"] { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .7s var(--ease-machine, cubic-bezier(.77, 0, .18, 1)), visibility 0s; }
+html.has-menu-open { overflow: hidden; }
+.menu-sheet-inner {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: var(--s-8) var(--gutter);
+  align-content: center;
+  padding-block: clamp(32px, 6vh, 80px);
+}
+.primary-nav { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-7) var(--gutter); align-items: start; }
+.menu-routes { display: grid; margin: 0; padding: 0; list-style: none; }
+.menu-routes li { border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.menu-routes a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-5);
+  padding-block: clamp(10px, 1.6vh, 18px);
+  color: var(--white);
+  text-decoration: none;
+}
+.menu-index { flex: none; width: 2.2em; color: #7D8389; font-family: var(--font-brand); font-size: var(--fs-13); font-weight: 700; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.menu-text {
+  font-family: var(--font-statement);
+  font-size: clamp(1.9rem, 1rem + 2.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  transition: color .3s var(--ease-std), translate .45s var(--ease-out);
+}
+html[lang="ar"] .menu-text { text-transform: none; letter-spacing: 0; line-height: 1.25; }
+.menu-routes a:hover .menu-text, .menu-routes a:focus-visible .menu-text { color: var(--navy-300); translate: 10px 0; }
+html[dir="rtl"] .menu-routes a:hover .menu-text, html[dir="rtl"] .menu-routes a:focus-visible .menu-text { translate: -10px 0; }
+.menu-routes a.active .menu-text { color: var(--navy-300); }
+.menu-routes a.active .menu-index { color: var(--white); }
+.menu-routes a:focus-visible, .menu-company a:focus-visible, .menu-aside a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+.menu-group-label { margin: 0 0 var(--s-4); color: #A9B7C7; font-size: var(--fs-13); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+html[lang="ar"] .menu-group-label { letter-spacing: 0; text-transform: none; font-size: var(--fs-14); }
+.menu-company ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.menu-company a { display: inline-flex; min-height: 40px; align-items: center; color: var(--white); font-size: var(--fs-18); font-weight: 500; transition: color .25s var(--ease-std); }
+.menu-company a:hover, .menu-company a.active { color: var(--navy-300); }
+.menu-aside { display: grid; align-content: start; gap: var(--s-2); padding-inline-start: var(--s-6); border-inline-start: 1px solid rgba(255, 255, 255, .12); }
+.menu-aside a { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 40px; color: #DCE3EA; font-size: var(--fs-15); }
+.menu-aside a:hover { color: var(--white); }
+.menu-aside svg { color: var(--navy-300); }
+.menu-aside .menu-quote { margin-top: var(--s-5); justify-self: start; color: var(--brand-navy, #0E335C); background: var(--white); }
+/* Each column lifts in after the sheet opens. */
+.menu-routes li, .menu-company, .menu-aside { opacity: 0; translate: 0 18px; transition: opacity .5s var(--ease-out), translate .7s var(--ease-out); }
+.menu-sheet[data-open="true"] :is(.menu-routes li, .menu-company, .menu-aside) { opacity: 1; translate: 0 0; transition-delay: calc(.28s + var(--i, 0) * 55ms); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet, .menu-sheet[data-open="true"] { transition: none; }
+  .menu-routes li, .menu-company, .menu-aside { transition: none; }
 }
 
-.language-toggle { display: flex; align-items: center; gap: var(--s-1); font-size: var(--fs-13); font-weight: 500; letter-spacing: .04em; }
-.language-option { display: inline-flex; align-items: center; gap: var(--s-1); }
-.language-option > span { color: var(--rule-strong); }
-.language-toggle a {
-  min-width: 34px;
-  min-height: 34px;
-  display: inline-grid;
-  place-items: center;
-  color: var(--steel-600);
-  transition: color var(--t-fast) var(--ease-std);
+/* ── Smaller screens ────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .site-header .header-quote { display: none; }
+  .menu-sheet-inner { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .menu-aside { padding-inline-start: 0; border-inline-start: 0; padding-top: var(--s-5); border-top: 1px solid rgba(255, 255, 255, .12); }
 }
-.language-toggle a:hover { color: var(--navy-800); }
-.language-toggle a[aria-current="true"] { color: var(--navy-800); font-weight: 600; text-decoration: underline; text-decoration-color: var(--navy-800); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-
-.header-quote { min-height: 44px; padding-inline: var(--s-4); color: var(--action-text); background: var(--action); }
-.header-quote:hover, .header-quote:focus-visible { background: var(--action-hover); }
-html[lang="ar"] .primary-nav a, html[lang="ar"] .nav-group-toggle { font-size: var(--fs-16); }
-
-.menu-button { display: none; }
-
-/* ── Compact header and menu ──────────────────────────────────────────────
-   Eight destinations need about 1280px beside the brand and actions. Below
-   that the menu becomes a full-height sheet: numbered, large, unhurried. */
-@media (max-width: 1279px) {
-  :root { --header-h: 72px; }
-  .site-header { top: 0; }
-  .utility-bar { display: none; }
-  .primary-nav-wrap { gap: var(--s-3); }
-  .primary-nav {
-    position: fixed;
-    inset: var(--header-h) 0 0;
-    z-index: 2;
-    height: auto;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    margin: 0;
-    padding: var(--s-6) var(--margin) var(--s-7);
-    overflow-y: auto;
-    color: var(--on-ink);
-    background: var(--surface-ink);
-  }
-  .primary-nav :focus-visible { outline-color: var(--focus-on-ink); }
-  .primary-nav.is-open { display: flex; animation: menu-in var(--t-mid) var(--ease-out) both; }
-  @keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
-  .primary-nav a {
-    min-height: 64px;
-    gap: var(--s-5);
-    border-bottom: 1px solid var(--rule-ink);
-    color: var(--on-ink-body);
-    font-family: var(--font-title);
-    font-size: var(--fs-24);
-    font-weight: var(--w-heading);
-    letter-spacing: -.015em;
-  }
-  /* The active page is marked by an ice bar at the sheet's edge. */
-  .primary-nav a::after {
-    inset: 18px auto 18px calc(-1 * var(--margin));
-    width: 3px;
-    height: auto;
-    background: var(--signal-on-ink);
-    transform: none;
-    opacity: 0;
-    transition: opacity var(--t-fast) var(--ease-std);
-  }
-  html[dir="rtl"] .primary-nav a::after { inset: 18px calc(-1 * var(--margin)) 18px auto; }
-  .primary-nav a.active::after { opacity: 1; transform: none; }
-  .primary-nav a:hover, .primary-nav a:focus-visible { color: var(--white); }
-  .primary-nav a.active { color: var(--white); }
-  html[lang="ar"] .primary-nav a { font-size: var(--fs-24); letter-spacing: 0; }
-  .mobile-nav-quote {
-    display: inline-flex;
-    min-height: 56px;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: var(--s-6);
-    padding: 0 var(--s-5);
-    border: 0;
-    color: var(--action-ink-text);
-    background: var(--action-ink);
-    font-weight: 600;
-  }
-  .mobile-nav-quote:hover, .mobile-nav-quote:focus-visible { background: var(--action-ink-hover); }
-  /* In the sheet the Company group is a labelled, always-open list. */
-  .nav-group { flex-direction: column; }
-  .nav-group-toggle { display: none; }
-  .nav-group-label {
-    display: block;
-    margin-top: var(--s-6);
-    padding-bottom: var(--s-2);
-    color: var(--on-ink-muted);
-    font-size: var(--fs-13);
-    font-weight: 500;
-    letter-spacing: .04em;
-  }
-  .nav-group-panel { position: static; min-width: 0; display: flex; padding: 0; border: 0; background: none; box-shadow: none; }
-  .primary-nav .nav-group-panel a { min-height: 52px; padding: 0; border-inline-start: 0; font-size: var(--fs-20); }
-  .primary-nav .nav-group-panel a::after { display: block; }
-  .primary-nav .nav-group-panel a:hover, .primary-nav .nav-group-panel a:focus-visible { background: none; }
-  html[lang="ar"] .primary-nav .nav-group-panel a { font-size: var(--fs-20); }
-  .mobile-nav-direct { display: flex; gap: var(--s-3); margin-top: var(--s-3); }
-  .primary-nav .mobile-nav-direct a {
-    flex: 1;
-    min-height: 48px;
-    justify-content: center;
-    gap: var(--s-2);
-    border: 1px solid var(--rule-ink-strong);
-    color: var(--on-ink);
-    font-family: var(--font-text);
-    font-size: var(--fs-16);
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-  .primary-nav .mobile-nav-direct a::after { display: none; }
-  .menu-button {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--rule-strong);
-    color: var(--navy-800);
-    background: transparent;
-    font-size: 20px;
-    transition: border-color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
-  }
-  .menu-button:hover, .menu-button:focus-visible { border-color: var(--navy-800); background: var(--state-hover); }
-}
-@media (max-width: 620px) {
+@media (max-width: 760px) {
+  .primary-nav { grid-template-columns: minmax(0, 1fr); }
   .brand-wordmark { display: none; }
-  .brand-mark { width: 48px; height: 48px; }
-  .header-quote { display: none; }
-  .primary-header { gap: var(--s-3); }
-}
-@media (pointer: coarse) {
-  .language-toggle a { min-width: 44px; min-height: 44px; }
+  .menu-label { display: none; }
+  .brand-mark { width: 52px; height: 37px; }
 }

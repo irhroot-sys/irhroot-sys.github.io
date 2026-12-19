@@ -1,0 +1,431 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   AALKC 2026: the machined layer
+   Loaded last. Takes the site from the December 2026 brand file (logo
+   system, signboard, colour and type boards): navy leads, steel supports,
+   pale steel is the ground; titles are set in the company's own capitals;
+   every hard edge is cut on the signboard's diagonal. Patterns in the spirit
+   of heavy-equipment and performance-car flagships: big capitals, thin
+   rules, chamfered plates, measured motion, no ornament for its own sake.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* The brand file's palette, mapped onto the existing roles. */
+  --brand-navy: #0E335C;
+  --brand-deep: #0A2948;
+  --brand-steel: #7D8389;
+  --brand-steel-light: #A3A9AF;
+  --brand-pale: #F5F6F7;
+  --mist: var(--brand-pale);
+  --surface-alt: var(--brand-pale);
+  --chamfer: 12px;
+  --cut: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+  --ease-machine: cubic-bezier(.77, 0, .18, 1);
+  --grid-line: rgba(14, 51, 92, .07);
+  --grid-line-ink: rgba(255, 255, 255, .06);
+}
+
+/* ── Kicker: a navy rule and spaced capitals, as on the signboard ───────── */
+:is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker) {
+  gap: 12px;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+:is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker)::before {
+  width: 28px;
+  height: 2px;
+  background: var(--kicker-tall);
+}
+html[lang="ar"] :is(.label, .section-heading > span, .page-kicker, .panel-kicker, .modal-kicker) { letter-spacing: 0; text-transform: none; font-size: var(--fs-14); }
+
+/* ── Titles: the company's capitals ───────────────────────────────────────
+   Section and page titles take the brand face in capitals, tight and large;
+   Arabic titles take AALKC Kufi Bold (through the statement stack). */
+:is(.section-heading h2, .page-hero h1) {
+  font-family: var(--font-statement);
+  font-weight: 700;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+}
+.section-heading h2 { max-width: 17ch; font-size: clamp(2rem, .9rem + 2.7vw, 3.75rem); line-height: .98; }
+.section-heading.is-compact h2 { font-size: clamp(1.75rem, .9rem + 2vw, 2.75rem); }
+.section-heading.is-center h2 { max-width: 18ch; }
+html[lang="ar"] :is(.section-heading h2, .page-hero h1) { text-transform: none; letter-spacing: 0; }
+html[lang="ar"] .section-heading h2 { line-height: 1.3; }
+
+/* ── Buttons: chamfered plates, capitals ──────────────────────────────────
+   The chamfer clips any outline, so focus is drawn inside the plate. */
+:is(.primary-button, .secondary-button, .explore-button, .quote-button) {
+  min-height: 54px;
+  padding: 0 var(--s-6);
+  border-radius: 0;
+  clip-path: var(--cut);
+  font-size: var(--fs-13);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+:is(.secondary-button, .explore-button) { box-shadow: inset 0 0 0 1px var(--rule-strong); border-color: transparent; }
+.on-ink :is(.secondary-button, .explore-button) { box-shadow: inset 0 0 0 1px var(--rule-ink-strong); }
+:is(.primary-button, .secondary-button, .explore-button, .quote-button):focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+html[lang="ar"] :is(.primary-button, .secondary-button, .explore-button, .quote-button) { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+.inline-action { letter-spacing: .1em; text-transform: uppercase; font-size: var(--fs-13); }
+html[lang="ar"] .inline-action { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+
+
+/* ── Interior page openings: deep navy, a drafting grid, a diagonal cut ───
+   Every page now opens like the signboard: the title in the company's
+   capitals on deep navy over a faint drafting grid, the photograph cut in
+   on the signboard's diagonal, and the steel band under it. */
+.page-hero {
+  color: var(--white);
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(70% 90% at 0% 100%, rgba(26, 78, 134, .5), transparent 60%),
+    var(--brand-deep);
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%);
+}
+.page-hero h1 { max-width: 15ch; color: var(--white); font-size: clamp(2.4rem, 1rem + 3.6vw, 4.6rem); line-height: .96; }
+html[lang="ar"] .page-hero h1 { line-height: 1.25; }
+.page-hero-copy > p { color: var(--on-ink-body); }
+.page-hero .page-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
+.page-breadcrumb { font-size: var(--fs-13); letter-spacing: .12em; text-transform: uppercase; }
+html[lang="ar"] .page-breadcrumb { letter-spacing: 0; text-transform: none; font-size: var(--fs-14); }
+.page-hero .page-breadcrumb { color: var(--on-ink-muted); }
+.page-hero .page-breadcrumb a { color: var(--white); text-decoration-color: rgba(255, 255, 255, .35); }
+.page-hero .page-breadcrumb a:hover, .page-hero .page-breadcrumb a:focus-visible { text-decoration-color: var(--white); }
+.page-hero .page-breadcrumb svg { color: var(--brand-steel-light); }
+.page-hero .page-breadcrumb :focus-visible { outline-color: var(--focus-on-ink); }
+/* The photograph runs full bleed behind the title, as flagship sites open
+   their pages: dark from the reading edge and from the foot, so the title
+   always sits on a quiet ground. */
+.page-hero { background-color: #04080E; }
+.page-hero-grid { min-height: clamp(520px, 74vh, 780px); align-items: end; }
+.page-hero-copy { position: relative; z-index: 1; padding-bottom: var(--s-4); }
+.page-hero-plate { inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); z-index: 0; }
+.page-hero-media { background: #04080E; }
+.page-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
+    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+}
+[dir="rtl"] .page-hero-media::after {
+  background:
+    linear-gradient(270deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
+    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+}
+.page-hero-media img { filter: saturate(.85) contrast(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-media { animation: hero-reveal 1.3s cubic-bezier(.77, 0, .18, 1) .05s both; }
+  .page-hero-media img { animation: hero-settle-in 2.2s cubic-bezier(.16, 1, .3, 1) .05s both; }
+  .page-hero::after { transform-origin: left center; animation: band-draw 1.1s var(--ease-machine) .45s both; }
+  [dir="rtl"] .page-hero::after { transform-origin: right center; }
+}
+@keyframes hero-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+[dir="rtl"] .page-hero-media { animation-name: hero-reveal-rtl; }
+@keyframes hero-reveal-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-settle-in { from { scale: 1.14; } to { scale: 1; } }
+@keyframes band-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 1100px) {
+  .page-hero-grid { min-height: clamp(560px, 82svh, 760px); padding-block: var(--s-8) var(--s-6); }
+  .page-hero-plate { position: absolute; inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); aspect-ratio: auto; margin-inline: 0; }
+  .page-hero-media::after, [dir="rtl"] .page-hero-media::after {
+    background: linear-gradient(0deg, rgba(4, 8, 14, .96) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .25) 80%, rgba(4, 8, 14, .45) 100%);
+  }
+}
+
+/* ── Cards and plates: hard edges, a steel line that runs on hover ─────── */
+:is(.service-card, .product-card, .grading-card, .value-card, .mission-grid > article, .engagement-grid > li) { position: relative; }
+:is(.service-card, .product-card, .grading-card, .value-card)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--brand-navy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .6s var(--ease-machine);
+  pointer-events: none;
+}
+[dir="rtl"] :is(.service-card, .product-card, .grading-card, .value-card)::after { transform-origin: right center; }
+:is(.service-card, .product-card, .grading-card, .value-card):is(:hover, :focus-within)::after { transform: scaleX(1); }
+:is(.plate-frame, .service-media, .product-media, .service-detail-media) img { transition: scale 1.1s var(--ease-out), filter .6s var(--ease-std); }
+:is(.service-card, .product-card, .service-detail, .capability-stage):hover :is(.plate-frame, .service-media, .product-media, .service-detail-media) img { scale: 1.05; }
+
+/* ── Navy statements: the drafting grid behind them too ────────────────── */
+:is(.cta-band, .surface-ink) {
+  background-image:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Footer: deep navy, the stacked logo reversed, the steel band on top ── */
+.site-footer {
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    var(--brand-deep);
+  border-top: 6px solid var(--brand-navy);
+}
+.site-footer h2 { font-size: var(--fs-13); letter-spacing: .18em; text-transform: uppercase; }
+html[lang="ar"] .site-footer h2 { letter-spacing: 0; text-transform: none; }
+.footer-wordmark span[lang="ar"] { color: var(--white); font-family: var(--family-arabic-heading); font-weight: 700; font-size: var(--fs-18); }
+.footer-wordmark span[lang="en"] { letter-spacing: .16em; text-transform: uppercase; font-size: var(--fs-12); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.service-card, .product-card, .grading-card, .value-card)::after,
+  :is(.plate-frame, .service-media, .product-media, .service-detail-media) img { transition: none; }
+}
+
+/* The closing statement takes the capitals too. */
+:is(.closing-copy h2, .cta-band h2) { font-family: var(--font-statement); font-weight: 700; letter-spacing: .005em; line-height: .98; text-transform: uppercase; }
+html[lang="ar"] :is(.closing-copy h2, .cta-band h2) { text-transform: none; letter-spacing: 0; line-height: 1.3; }
+
+/* ── Audit fixes (Dec 2026) ─────────────────────────────────────────────── */
+.nowrap { white-space: nowrap; }
+/* Display titles balance their lines instead of leaving one short word. */
+:is(.section-heading h2, .page-hero h1, .closing-copy h2) { text-wrap: balance; }
+
+/* Outline plates: the chamfer cut away the border at two corners, so the
+   outline looked broken there. A hairline is drawn along each cut. */
+:is(.secondary-button, .explore-button, .footer-contact button) { --cut-line: var(--rule-strong); }
+.on-ink :is(.secondary-button, .explore-button), .footer-contact button { --cut-line: var(--rule-ink-strong); }
+:is(.secondary-button, .explore-button, .footer-contact button)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent calc(50% - .8px), var(--cut-line) calc(50% - .8px), var(--cut-line) calc(50% + .8px), transparent calc(50% + .8px)) left top / var(--chamfer) var(--chamfer) no-repeat,
+    linear-gradient(135deg, transparent calc(50% - .8px), var(--cut-line) calc(50% - .8px), var(--cut-line) calc(50% + .8px), transparent calc(50% + .8px)) right bottom / var(--chamfer) var(--chamfer) no-repeat;
+}
+:is(.secondary-button, .explore-button):is(:hover, :focus-visible) { --cut-line: var(--navy-800); }
+.on-ink :is(.secondary-button, .explore-button):is(:hover, :focus-visible), .footer-contact button:is(:hover, :focus-visible) { --cut-line: var(--platinum); }
+
+/* The footer's quote button joins the plate system. */
+.footer-contact button {
+  position: relative;
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--rule-ink-strong);
+  clip-path: var(--cut);
+  font-size: var(--fs-13);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.footer-contact button:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px var(--platinum); }
+.footer-contact button:focus-visible { outline: 2px solid var(--white); outline-offset: -6px; }
+html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none; font-size: var(--fs-15); }
+
+/* ── Article header: the flagship dark plate, as on every other page ─────── */
+.article-header {
+  position: relative;
+  color: var(--white);
+  padding-block: clamp(32px, 4vw, 56px) clamp(64px, 8vw, 112px);
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(70% 90% at 0% 100%, rgba(26, 78, 134, .45), transparent 60%),
+    #04080E;
+}
+[dir="rtl"] .article-header {
+  background:
+    linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
+    radial-gradient(70% 90% at 100% 100%, rgba(26, 78, 134, .45), transparent 60%),
+    #04080E;
+}
+.article-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%);
+}
+[dir="rtl"] .article-header::after { background: linear-gradient(270deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%); }
+.article-header h1 { color: var(--white); text-wrap: balance; }
+.article-header .article-standfirst { color: var(--on-ink-body); }
+.article-header .page-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
+.article-header .article-record { border-top-color: var(--rule-ink-strong); }
+.article-header .article-record dt { color: var(--on-ink-muted); }
+.article-header .article-record dd { color: var(--white); }
+.article-header .page-breadcrumb { color: var(--on-ink-muted); }
+.article-header .page-breadcrumb a { color: var(--white); text-decoration-color: rgba(255, 255, 255, .35); }
+.article-header .page-breadcrumb a:hover, .article-header .page-breadcrumb a:focus-visible { text-decoration-color: var(--white); }
+.article-header .page-breadcrumb svg { color: var(--brand-steel-light); }
+.article-header .page-breadcrumb :focus-visible { outline-color: var(--focus-on-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .article-header::after { transform-origin: left center; animation: band-draw 1.1s var(--ease-machine) .3s both; }
+  [dir="rtl"] .article-header::after { transform-origin: right center; }
+}
+
+/* ── 404 and legal pages: dark plate headers, full bleed ─────────────────── */
+.not-found:not(.is-compact), .legal-header {
+  position: relative;
+  color: var(--white);
+  background: #04080E;
+  box-shadow: 0 0 0 100vmax #04080E;
+  clip-path: inset(0 -100vmax);
+}
+.not-found:not(.is-compact) { padding-block: var(--s-9) calc(var(--section) * .8); }
+.not-found:not(.is-compact) .not-found-code { color: var(--white); font-family: var(--font-brand); font-weight: 400; letter-spacing: .04em; }
+.not-found:not(.is-compact) h1 { color: var(--white); }
+.not-found:not(.is-compact) p { color: var(--on-ink-body); }
+.not-found:not(.is-compact) .scale-rule { opacity: .5; filter: invert(1); }
+.legal-page { padding-top: 0; }
+.legal-header { padding-block: var(--s-8) var(--s-8); margin-bottom: var(--s-8); }
+.legal-header h1 { color: var(--white); }
+.legal-header .legal-intro { color: var(--on-ink-body); }
+.legal-header .page-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
+.legal-header .back-link { color: var(--white); }
+.legal-header .back-link:focus-visible { outline-color: var(--focus-on-ink); }
+.not-found:not(.is-compact) .primary-button { background: var(--white); color: #04080E; }
+.not-found:not(.is-compact) .primary-button:focus-visible { outline-color: var(--focus-on-ink); }
+
+/* ── Quote modal: dark bar, brand capitals, steel/navy band ──────────────── */
+.quote-modal { border-top: 0; }
+.quote-modal-bar { position: relative; color: var(--white); background: #04080E; border-bottom: 0; }
+.quote-modal-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%);
+}
+[dir="rtl"] .quote-modal-bar::after { background: linear-gradient(270deg, var(--brand-steel) 0 28%, var(--brand-navy) 28% 100%); }
+.quote-modal-bar .modal-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
+.quote-modal-bar .modal-close { color: var(--white); background: transparent; }
+.quote-modal-bar .modal-close:hover, .quote-modal-bar .modal-close:focus-visible { color: var(--white); background: rgba(255, 255, 255, .1); }
+.quote-modal-bar .modal-close:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: -4px; }
+.quote-modal h2 { font-family: var(--font-statement); text-transform: uppercase; letter-spacing: .02em; line-height: 1.02; text-wrap: balance; }
+html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-height: 1.3; }
+
+/* ── Films: looping background video, brand film, process film ───────────── */
+.loop-video { position: relative; width: 100%; height: 100%; overflow: hidden; background: #04080E; }
+.loop-video-poster, .loop-video-poster img, .loop-video-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loop-video-film { opacity: 0; transition: opacity .9s ease; }
+.loop-video[data-playing="true"] .loop-video-film { opacity: 1; }
+.loop-video-toggle {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--white);
+  background: rgba(4, 8, 14, .55);
+  border: 1px solid rgba(255, 255, 255, .35);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.loop-video-toggle svg { width: 18px; height: 18px; }
+.loop-video-toggle:hover { background: rgba(14, 51, 92, .85); border-color: var(--white); }
+.loop-video-toggle:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: -5px; }
+
+/* Homepage: the operations film runs behind the signboard, held down by a
+   dark veil so the board stays the subject. */
+.sign-video { position: absolute; inset: 0; width: auto; height: auto; background: transparent; }
+.sign-video .loop-video-poster img, .sign-video .loop-video-film { filter: saturate(.8) contrast(1.05); }
+.sign-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, .74) 42%, rgba(4, 8, 14, .58) 100%),
+    linear-gradient(0deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, 0) 38%),
+    radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .3), transparent 60%);
+}
+.sign-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 20px; }
+@media (max-width: 760px) {
+  .sign-video::after {
+    background:
+      linear-gradient(180deg, rgba(4, 8, 14, .6) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .92) 100%);
+  }
+  .sign-video .loop-video-toggle { inset-block-start: 12px; inset-inline-end: 12px; }
+}
+
+/* Interior page hero with a film in place of the photograph */
+.page-hero-video { position: absolute; inset: 0; }
+.page-hero-video .loop-video-film, .page-hero-video .loop-video-poster img { filter: saturate(.85) contrast(1.06); }
+.page-hero-video .loop-video-toggle { inset-block-end: 28px; }
+
+/* About: the brand film */
+.film-feature { background: #04080E; color: var(--on-ink-body); }
+.film-feature .section-heading h2 { color: var(--white); }
+.film-feature .section-heading p { color: var(--on-ink-body); }
+.film-feature .section-heading > span { color: var(--on-ink-muted); }
+.film-stage {
+  position: relative;
+  margin-top: var(--s-7, 48px);
+  aspect-ratio: 16 / 9;
+  background: #04080E;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.film-cover { position: absolute; inset: 0; }
+.film-player { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.film-play {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: clamp(16px, 4vw, 48px);
+  inset-block-end: clamp(16px, 4vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px 10px 10px;
+  color: #04080E;
+  font: 600 .8rem/1 var(--font-body, inherit);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: var(--white);
+  border: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  cursor: pointer;
+}
+[dir="rtl"] .film-play { padding: 10px 10px 10px 22px; letter-spacing: 0; }
+.film-play-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--white); background: #0E335C; }
+.film-play-icon svg { width: 18px; height: 18px; }
+.film-play-time { color: #5c636a; letter-spacing: .08em; }
+.film-play:hover .film-play-icon { background: #1A4E86; }
+.film-play:focus-visible { outline: 2px solid var(--focus-on-ink); outline-offset: 4px; }
+
+/* Process: the enquiry-to-settlement film */
+.process-film-stage { margin: var(--s-7, 48px) 0 0; }
+.process-film-video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+.process-film-stage figcaption { margin-top: var(--s-4, 16px); font-size: .85rem; color: var(--on-ink-muted); max-width: 60ch; }
+@media (prefers-reduced-motion: reduce) { .loop-video-film { transition: none; } }
+@media (max-width: 1100px) {
+  .page-hero-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 12px; inset-inline-end: 12px; }
+}

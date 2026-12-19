@@ -26,19 +26,14 @@ export function CtaBand({ title = "Have an industrial requirement to discuss?", 
           )}
         </div>
         <ul className="closing-channels">
-          <li>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <span className="closing-key"><FaWhatsapp aria-hidden="true" />{t("WhatsApp")}</span>
-              <span className="closing-value" dir="ltr">{contactDetails.phoneLabel}</span>
-              <LuArrowUpRight className="closing-arrow" aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a href={contactDetails.phoneHref}>
-              <span className="closing-key"><LuPhone aria-hidden="true" />{t("Call")}</span>
-              <span className="closing-value" dir="ltr">{contactDetails.phoneLabel}</span>
-              <LuArrowUpRight className="closing-arrow" aria-hidden="true" />
-            </a>
+          {/* One row for the one number: call it, or open it in WhatsApp. */}
+          <li className="closing-phone">
+            <span className="closing-key"><LuPhone aria-hidden="true" />{t({ en: "Call or WhatsApp", ar: "اتصال أو واتساب" })}</span>
+            <a className="closing-value" href={contactDetails.phoneHref} dir="ltr" aria-label={t("Call AALKC")}>{contactDetails.phoneLabel}</a>
+            <span className="closing-actions">
+              <a href={contactDetails.phoneHref} aria-label={t("Call AALKC")}><LuPhone aria-hidden="true" />{t("Call")}</a>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={t("Chat with AALKC on WhatsApp")}><FaWhatsapp aria-hidden="true" />{t("WhatsApp")}</a>
+            </span>
           </li>
           <li>
             <a href={`mailto:${contactDetails.email}`}>

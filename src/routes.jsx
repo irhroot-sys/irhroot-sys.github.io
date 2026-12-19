@@ -1,5 +1,4 @@
 import { HomePage } from "./pages/HomePage.jsx";
-import { HERO_IMAGE as HOME_HERO_IMAGE } from "./components/Hero.jsx";
 import { AboutPage } from "./pages/AboutPage.jsx";
 import { ServicesPage } from "./pages/ServicesPage.jsx";
 import { MaterialsPage } from "./pages/MaterialsPage.jsx";
@@ -33,7 +32,6 @@ export const routes = [
     title: "Scrap Metal Buyer & Recycling in Dammam",
     description: "Amanat Al-Kalima Company is a licensed scrap metal dealer in Dammam providing recycling, trading, collection, sorting, and industrial logistics services.",
     image: DEFAULT_IMAGE,
-    heroImage: HOME_HERO_IMAGE,
     changefreq: "monthly",
     priority: "1.0",
   },

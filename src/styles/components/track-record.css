@@ -3,8 +3,9 @@
    Each organisation's own logo on a plate of the same size, captioned with
    its name and sector, the way a data plate carries a maker's mark. Marks are
    sized by area, not by width, so a square emblem and a long wordmark read
-   with the same weight. The brand's steel is the only accent; the logos keep
-   their own colours.
+   with the same weight. On the homepage the marks are set as one quiet row,
+   tinted to the brand's steel, so third-party colours never break the
+   palette; each takes its own colour back only under the pointer.
    ══════════════════════════════════════════════════════════════════════════ */
 
 .engagements-head {
@@ -16,7 +17,7 @@
   border-top: 2px solid var(--navy-800);
 }
 .engagements-head h3 { font-size: var(--fs-24); }
-.engagements-head p { max-width: 62ch; color: var(--text-muted); font-size: var(--fs-14); line-height: 1.6; }
+.engagements-head p { max-width: 62ch; color: var(--text-muted); font-size: var(--fs-15); line-height: 1.6; }
 
 /* ── The plate grid ─────────────────────────────────────────────────────── */
 .engagement-grid {
@@ -86,7 +87,7 @@ html[dir="rtl"] .engagement-plate::before { transform-origin: right center; }
   border-top: 1px solid var(--rule-strong);
 }
 .platforms-intro h3 { font-size: var(--fs-24); }
-.platforms-intro p { margin-top: var(--s-3); max-width: 42ch; color: var(--text-muted); font-size: var(--fs-15); line-height: 1.65; }
+.platforms-intro p { margin-top: var(--s-3); max-width: 42ch; color: var(--text-copy); font-size: var(--fs-17); line-height: 1.65; }
 .platforms-intro .inline-action { margin-top: var(--s-5); }
 .platform-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); list-style: none; }
 .platform {
@@ -102,19 +103,45 @@ html[dir="rtl"] .engagement-plate::before { transform-origin: right center; }
 .platform-copy h4 { font-size: var(--fs-20); }
 .platform-kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); margin-top: var(--s-2); color: var(--navy-800); font-size: var(--fs-13); font-weight: 600; }
 .platform-domain { color: var(--text-muted); font-weight: 500; }
-.platform-copy > p:last-child { margin-top: var(--s-3); color: var(--text); font-size: var(--fs-15); line-height: 1.65; }
+.platform-copy > p:last-child { margin-top: var(--s-3); color: var(--text); font-size: var(--fs-17); line-height: 1.65; }
+
+/* ── Monochrome logo row ────────────────────────────────────────────────
+   No plates: the marks stand on the section ground, desaturated and tinted
+   toward steel. No blend modes: they would force main-thread compositing
+   on scroll (see the e2e guard). */
+.engagement-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-top: var(--s-6); }
+.engagement-plate { aspect-ratio: 3 / 2; padding: var(--s-2); border: 0; background: transparent; }
+.engagement-plate::before { display: none; }
+.engagement-plate img,
+.platform-plate img {
+  height: calc(var(--logo-h, 3.7rem) * .78);
+  max-width: 92%;
+  filter: grayscale(1) contrast(1.15) brightness(.9);
+  opacity: .62;
+  transition: filter var(--t-mid) var(--ease-std), opacity var(--t-mid) var(--ease-std), scale var(--t-slow) var(--ease-out);
+}
+.platform-plate img { height: calc(var(--logo-h, 3.7rem) * 1.05); }
+@media (hover: hover) {
+  .engagement:hover .engagement-plate { box-shadow: none; }
+  .engagement:hover .engagement-plate img, .platform:hover .platform-plate img { filter: none; opacity: 1; scale: 1; }
+}
+.engagement figcaption { justify-items: center; padding-top: var(--s-2); text-align: center; }
+.engagement-name { color: var(--text-muted); font-size: var(--fs-13); font-weight: 500; }
+.engagement-sector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.platform-plate { background: var(--surface-plate); }
 
 @media (max-width: 1100px) {
+  .engagement-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .platforms { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .engagements-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
-  .engagement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engagement-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
-  .engagement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
-  .engagement-plate { padding: var(--s-4); }
-  .engagement-plate img { height: calc(var(--logo-h, 3.7rem) * .62); }
+  .engagement-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); }
+  .engagement-plate { padding: var(--s-1); }
+  .engagement-plate img { height: calc(var(--logo-h, 3.7rem) * .5); }
   .platform-list { grid-template-columns: minmax(0, 1fr); }
   .platform-plate { min-height: 7.5rem; }
 }

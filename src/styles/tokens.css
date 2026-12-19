@@ -87,10 +87,11 @@
   --heading: var(--navy-800);
   --text-strong: var(--steel-900);
   --text: var(--steel-800);
-  --text-muted: var(--steel-600);
+  --text-muted: var(--steel-700);   /* 8.1:1 on white, 7.5:1 on mist */
+  --text-copy: var(--steel-800);   /* supporting paragraphs: darker steel, 10.6:1 */
   --on-ink: #FFFFFF;
   --on-ink-body: #C5D2E0;      /* 8.3:1 on navy-800 */
-  --on-ink-muted: #A9BBCF;     /* 6.5:1 on navy-800, 7.6:1 on navy-900 */
+  --on-ink-muted: #B9C8D8;     /* 7.5:1 on navy-800, 8.7:1 on navy-900 */
 
   /* ── Roles: signal ───────────────────────────────────────────────────── */
   --signal: var(--navy-500);
@@ -144,19 +145,20 @@
          company's lettering. The homepage statement, page titles and the
          wordmark. Capitals only, so it is never used for chemical symbols
          (Cu, Fe) or running text.
-       · Declared — Sweet Square Pro Medium (Adobe Fonts): the same squared
-         construction with a lowercase, for section and card titles.
-       · Figures — Sweet Square Pro Extra Light: hairline numerals and
-         symbols, the graduations of a scale.
+       · Caps — Sweet Square Pro (Adobe Fonts): uppercase display lines
+         only. Its squared lowercase reads as techno in sentence case.
+       · Declared — Futura PT Demi (Adobe Fonts) for section, page and card
+         titles, which are sentence case; Futura PT Book for figures.
        · Measured — Futura PT Book / Medium / Demi (Adobe Fonts) for reading,
          interface and labels.
        · Arabic — Mawzoon (Adobe Fonts), a heavy square Kufic, for the
-         homepage statement and the footer signature only; AALKC Kufi
-         (office typeface, Noto Kufi Arabic) for every other title and for
-         reading, where legibility matters more than display character.
+         footer signature and the About page name only; AALKC Kufi
+         (office typeface, Noto Kufi Arabic) for the homepage statement,
+         every other title and reading, where legibility matters more than
+         display character.
      The AALKC capitals are reserved for brand moments (the homepage
      statement, the wordmark and the footer signature); page titles use
-     Sweet Square Pro like every other heading.
+     Futura PT like every other sentence-case heading.
      Weights are never synthesised (base.css): each face ships only the
      weights in use. Figures are lining and proportional. Labels are
      sentence case. */
@@ -164,13 +166,21 @@
      below, which switch script wherever lang="ar" is set. Later names in
      each stack are fallbacks, used only if a face cannot load. */
   --family-brand: "AALKC", "sweet-square-pro", "Cabinet Grotesk", system-ui, sans-serif;
-  --family-display: "sweet-square-pro", "Cabinet Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Sweet Square Pro is kept for uppercase display lines only (the
+     statement's fallback and --family-caps): in sentence case its squared
+     lowercase leans techno, so sentence-case titles use Futura PT Demi. */
+  --family-caps: "sweet-square-pro", "Cabinet Grotesk", system-ui, sans-serif;
+  --family-display: "futura-pt", "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --family-text: "futura-pt", "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* The Arabic stacks lead with the Latin face, which has no Arabic glyphs:
      Arabic letters fall through to the Arabic face, while digits, codes and
      Latin names inside Arabic text stay in the Latin face. */
   --family-arabic-display: "sweet-square-pro", "mawzoon", "AALKC Kufi", Tahoma, sans-serif;
-  --family-arabic-heading: "sweet-square-pro", "AALKC Kufi", Tahoma, sans-serif;
+  /* The Arabic homepage statement: AALKC Kufi Bold, the face of every other
+     Arabic title, so the headline and the page speak with one voice. Futura
+     leads only for the Latin full stop and spaces. */
+  --family-arabic-statement: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
+  --family-arabic-heading: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
   --family-arabic: "futura-pt", "General Sans", "AALKC Kufi", Tahoma, sans-serif;
 
   /* Roles. Statement = the homepage headline; brand = the wordmark and the
@@ -182,27 +192,31 @@
   --font-title: var(--family-display);
   --font-text: var(--family-text);
   --font-figures: var(--family-display);
+  --font-caps: var(--family-caps);
   /* The Arabic faces by name, for Arabic set inside the Latin interface
      (the wordmark, the footer signature, the name on the About page). */
   --font-arabic: var(--family-arabic);
   --font-arabic-display: var(--family-arabic-display);
 
   --w-statement: 700;          /* AALKC Bold */
-  --w-display: 700;            /* AALKC Bold / Sweet Square Pro Medium */
-  --w-heading: 700;
-  --w-title: 700;
-  --w-figures: 400;            /* Sweet Square Pro Extra Light */
+  --w-display: 600;            /* Futura PT Demi */
+  --w-heading: 600;
+  --w-title: 600;
+  --w-figures: 400;            /* Futura PT Book */
   --w-arabic-display: 700;     /* Mawzoon, AALKC Kufi Bold (never synthesised) */
   --w-arabic-title: 700;       /* AALKC Kufi Bold */
   --w-arabic-statement: 700;
   --track-brand: .015em;       /* wide capitals want a little air */
 
   --fs-11: .6875rem;
-  --fs-12: .75rem;
-  --fs-13: .8125rem;
+  /* Floor raised: the old 12/13 px steps read as fine print on phones. Meta
+     labels, footer and form markers now start at 13.5 / 14 px. */
+  --fs-12: .84375rem;
+  --fs-13: .875rem;
   --fs-14: .875rem;
   --fs-15: .9375rem;
   --fs-16: 1rem;
+  --fs-17: 1.0625rem;          /* body copy */
   --fs-18: 1.125rem;
   --fs-20: clamp(1.125rem, 1.06rem + .3vw, 1.25rem);
   --fs-24: clamp(1.3125rem, 1.16rem + .65vw, 1.625rem);
@@ -215,15 +229,15 @@
 
   /* Heavy grotesk display is set tight; Naskh needs room for its
      ascenders, descenders and dots. */
-  --lh-display: .96;
-  --lh-heading: 1.04;
+  --lh-display: 1;
+  --lh-heading: 1.06;
   --lh-snug: 1.2;
   --lh-text: 1.65;
   --lh-arabic-display: 1.3;   /* Mawzoon is compact vertically */
   --lh-arabic-heading: 1.5;   /* AALKC Kufi needs room for ascenders and dots */
   --lh-arabic-text: 1.9;
-  --track-display: -.012em;    /* a squared face needs little tightening */
-  --track-heading: -.006em;
+  --track-display: -.018em;    /* Futura's wide geometry takes a little tightening */
+  --track-heading: -.01em;
   --track-title: 0;
   --track-label: .08em;
 
@@ -252,7 +266,7 @@
   --gutter: clamp(16px, 2vw, 28px);
   --margin: clamp(20px, 5vw, 88px);
   --header-h: 84px;
-  --utility-h: 34px;
+  --utility-h: 0px;   /* the contact strip moved into the menu sheet */
 
   /* ── Surface ─────────────────────────────────────────────────────────────
      Square corners throughout: steel is cut, not moulded. Depth comes from
@@ -278,6 +292,7 @@
   --photo-grade: saturate(.66) contrast(1.07) brightness(.97);
   --photo-grade-hover: saturate(.84) contrast(1.06) brightness(1);
   --photo-grade-dark: saturate(.6) contrast(1.1) brightness(.84);
+  --photo-grade-day: saturate(.8) contrast(1.05) brightness(.96);   /* daylight, kept in the steel register */
 
   /* Aspect tokens shared by components and their tests. */
   --media-ratio: 4 / 3;
@@ -287,12 +302,12 @@
 
 /* ── Arabic ────────────────────────────────────────────────────────────────
    The same roles, calibrated for Arabic rather than copied from the Latin:
-   Mawzoon for the statement and titles, AALKC Kufi for card titles and
-   reading, taller leading for ascenders and dots, and no tracking, because
+   AALKC Kufi for the statement, titles and reading (Mawzoon only for the
+   footer signature), taller leading for ascenders and dots, and no tracking, because
    Arabic letters join. Set on any element with lang="ar", so a whole Arabic
    page and an Arabic phrase on an English page follow the same rules. */
 [lang="ar"] {
-  --font-statement: var(--family-arabic-display);
+  --font-statement: var(--family-arabic-statement);
   --font-brand: var(--family-arabic-display);
   --track-brand: 0;
   --font-display: var(--family-arabic-heading);
@@ -321,15 +336,15 @@
   --font-title: var(--family-display);
   --font-text: var(--family-text);
   --w-statement: 700;
-  --w-display: 700;
-  --w-heading: 700;
-  --w-title: 700;
-  --lh-display: .96;
-  --lh-heading: 1.04;
+  --w-display: 600;
+  --w-heading: 600;
+  --w-title: 600;
+  --lh-display: 1;
+  --lh-heading: 1.06;
   --lh-snug: 1.2;
   --lh-text: 1.65;
-  --track-display: -.012em;
-  --track-heading: -.006em;
+  --track-display: -.018em;
+  --track-heading: -.01em;
   --track-title: 0;
   --track-label: .08em;
 }

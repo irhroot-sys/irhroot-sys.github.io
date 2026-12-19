@@ -9,10 +9,12 @@ export function LegalPage({ documentKey }) {
 
   return (
     <article className="legal-page content-width">
-      <Link className="back-link" to="/"><LuArrowLeft className="directional-icon" /> {t("Back to home")}</Link>
-      <span className="page-kicker">{t("AALKC legal")}</span>
-      <h1>{t(content.title)}</h1>
-      <p className="legal-intro">{t(content.intro)}</p>
+      <header className="legal-header">
+        <Link className="back-link" to="/"><LuArrowLeft className="directional-icon" /> {t("Back to home")}</Link>
+        <span className="page-kicker">{t("AALKC legal")}</span>
+        <h1>{t(content.title)}</h1>
+        <p className="legal-intro">{t(content.intro)}</p>
+      </header>
       <div className="legal-sections">
         {content.sections.map((section, index) => (
           <section key={section.title}>

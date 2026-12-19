@@ -11,7 +11,7 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
-const logo = path.join(publicDir, "assets", "aalkc-logo-official-9233f531.svg");
+const logo = path.join(publicDir, "assets", "aalkc-symbol-2026.svg");
 
 const WHITE = { r: 255, g: 255, b: 255, alpha: 1 };
 const trimmedMark = await sharp(logo, { density: 1200 }).trim().png().toBuffer();

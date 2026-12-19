@@ -14,12 +14,13 @@ export function ProcessSection({
   copy,
   surface = "surface-mist",
   more = true,
+  headingAlign = "left",
 }) {
   const { t } = useLanguage();
   return (
     <section className={`method content-section ${surface}`} aria-labelledby="method-title">
       <div className="container">
-        <SectionHeading id="method-title" eyebrow={eyebrow} title={title} copy={copy} />
+        <SectionHeading id="method-title" eyebrow={eyebrow} title={title} copy={copy} align={headingAlign} />
         <div className="method-track">
           <span className="scale-rule" aria-hidden="true" />
           <ol className="process-grid">
