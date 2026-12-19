@@ -580,4 +580,9 @@ export const arabicTranslations = {
   "Stacked stainless steel tubes": "أنابيب فولاذ مقاوم للصدأ مرصوصة",
   "Bundles of brass bar stock": "حزم من قضبان النحاس الأصفر",
   "Main sections": "الأقسام الرئيسية",
+  "Turn sound on": "تشغيل الصوت",
+  "Turn sound off": "إيقاف الصوت",
+  "Sound on": "تشغيل الصوت",
+  "Sound off": "كتم الصوت",
+  "AALKC official film": "الفيلم الرسمي لأمانة الكلمة",
 };

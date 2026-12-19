@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { LuPause, LuPlay } from "react-icons/lu";
+import { LuPause, LuPlay, LuVolume2, LuVolumeX } from "react-icons/lu";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 // A silent, looping background film. The page is rendered with the poster
@@ -12,12 +12,13 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 //
 // sources: [{ src, poster, media? }] — the first whose media matches wins;
 // the entry without media is the default.
-export function LoopVideo({ sources, className = "", eager = false, controlLabel }) {
+export function LoopVideo({ sources, className = "", eager = false, controlLabel, soundControl = false }) {
   const { t } = useLanguage();
   const frameRef = useRef(null);
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
   const userPausedRef = useRef(false);
   const fallback = sources.find((source) => !source.media) || sources[0];
 
@@ -126,6 +127,24 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
       >
         {paused ? <LuPlay aria-hidden="true" /> : <LuPause aria-hidden="true" />}
       </button>
+      {soundControl && (
+        <button
+          type="button"
+          className="loop-video-sound"
+          aria-label={t(muted ? "Turn sound on" : "Turn sound off")}
+          onClick={() => {
+            const video = videoRef.current;
+            if (!video) return;
+            const next = !video.muted;
+            video.muted = next;
+            setMuted(next);
+            if (!next && video.paused && frameRef.current && frameRef.current.toggle) frameRef.current.toggle();
+          }}
+        >
+          {muted ? <LuVolumeX aria-hidden="true" /> : <LuVolume2 aria-hidden="true" />}
+          <span>{t(muted ? "Sound on" : "Sound off")}</span>
+        </button>
+      )}
     </div>
   );
 }
