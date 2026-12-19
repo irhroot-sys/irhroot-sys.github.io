@@ -8,9 +8,6 @@ import { L } from "../lib/i18n.js";
 const photo = (name, alt, focus = "center") => ({ src: `/assets/yard/${name}.webp`, alt, focus });
 
 export const photos = {
-  yardEntrance: photo("aalkc-yard-entrance-night", L("The AALKC yard entrance at night, with the company sign on the gate wall", "مدخل ساحة أمانة الكلمة ليلًا، ولوحة الشركة على جدار البوابة"), "96% 50%"),
-  yardEntranceDay: photo("aalkc-yard-entrance-day", L("The AALKC yard entrance by day: the open gate, the weighbridge and the company sign", "مدخل ساحة أمانة الكلمة نهارًا: البوابة المفتوحة والميزان الأرضي ولوحة الشركة"), "100% 50%"),
-  yardEntranceFloodlit: photo("aalkc-yard-entrance-floodlit", L("The floodlit AALKC company sign at the yard entrance at night", "لوحة شركة أمانة الكلمة المضاءة عند مدخل الساحة ليلًا"), "94% 50%"),
   cableReelLoading: photo("cable-reel-loading", L("Cable reels being loaded at an industrial yard", "تحميل بكرات الكابلات في ساحة صناعية")),
   castMetal: photo("cast-metal-components", L("A worker beside large cast metal components", "عامل بجوار مكوّنات معدنية مصبوبة كبيرة")),
   weighbridge: photo("yard-weighbridge", L("The weighbridge at the recycling yard", "الميزان الأرضي في ساحة إعادة التدوير")),

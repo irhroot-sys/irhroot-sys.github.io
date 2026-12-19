@@ -4,9 +4,6 @@
 
 Supplied by AALKC (October 2026) from the company's own photograph library ("WEBSITE IMAGES"): its yard, fleet, equipment and handled material. Used throughout the site — the homepage hero, page heroes, services, material families, sector guides and "The yard" gallery — with captions and alt text that describe only what is visible. Resized to at most 1920 px and re-encoded as WebP; no other alterations. The table of where each is used is `src/data/photos.js`.
 
-- `aalkc-yard-entrance-day.webp` — the AALKC yard entrance by day: gate, weighbridge and company sign (homepage hero). Supplied by AALKC, December 2026.
-- `aalkc-yard-entrance-night.webp` — the AALKC yard entrance at night, company sign on the gate wall (homepage hero, Contact).
-- `aalkc-yard-entrance-floodlit.webp` — the daylight entrance photo above, regraded to night (dark sky, floodlit sign and weighbridge) with the new AALKC signboard design (3:1 print artwork, December 2026) set onto the sign plate, and cropped to the sign (upscaled 1.7x), for the homepage hero. Derived from the AALKC-supplied photo, December 2026.
 - `cable-reel-loading`, `cable-reel-trucks`, `crane-cable-reels`, `flatbed-cable-loops`, `cable-drums-grapple` — cable reels and cable handling and transport.
 - `cast-metal-components`, `structural-scrap-yard`, `ferrous-scrap-yard`, `grapple-steel-piles`, `steel-channels-pipes`, `steel-plates`, `steel-beams-containers`, `galvanized-cable-trays` — ferrous and structural material.
 - `used-transformers`, `transformers-safety-gates`, `switchgear-dismantling`, `generator-stator`, `stator-interior` — electrical equipment recovery and dismantling.
@@ -50,3 +47,7 @@ Frames taken in December 2026 from the AALKC video kits, cropped to remove the b
 - `stainless-tubes.webp` — Every Tonne web cut, 38 s. Stainless steel card.
 - `rebar-mesh.webp` — Every Tonne web cut, 40.5 s. Rebar card.
 - `brass-bar-stock.webp` — AALKC-Web cut, 13.2 s (copper bar stock), caption removed and colour graded to brass. Brass card.
+
+## Page films (`public/assets/video/pages/`)
+
+Short loops cut from `AALKC-Cinematic.mp4` (AALKC-Kit, made by AALKC with ChatGPT), cropped out of the letterbox, played forward then back, with a dark veil on the text side. One per page hero (see `pageFilms` in `src/data/videos.js`); the brass loop is the copper shot graded to brass.

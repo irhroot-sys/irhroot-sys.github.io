@@ -579,4 +579,5 @@ export const arabicTranslations = {
   "Deformed steel reinforcement bars tied into a mesh": "حديد تسليح مضلّع مربوط على شكل شبكة",
   "Stacked stainless steel tubes": "أنابيب فولاذ مقاوم للصدأ مرصوصة",
   "Bundles of brass bar stock": "حزم من قضبان النحاس الأصفر",
+  "Main sections": "الأقسام الرئيسية",
 };

@@ -24,7 +24,7 @@ export const engagements = [
   { id: "sadara", name: L("Sadara Chemical Company", "شركة صدارة للكيميائيات"), sector: L("Petrochemicals", "البتروكيماويات"), logo: sadara, ratio: 2.85 },
   { id: "saudi-water-authority", name: L("Saudi Water Authority", "الهيئة السعودية للمياه"), sector: L("Water utility", "مرافق المياه"), logo: saudiWaterAuthority, ratio: 1.26, optical: 1.1 },
   { id: "military-industries-corporation", name: L("Military Industries Corporation", "المؤسسة العامة للصناعات العسكرية"), sector: L("Defence manufacturing", "الصناعات العسكرية"), logo: militaryIndustries, ratio: 1.69, optical: 1.05 },
-  { id: "abdulla-fouad-group", name: L("Abdulla Fouad Group", "مجموعة عبدالله فؤاد"), sector: L("Diversified industrial group", "مجموعة صناعية متنوعة"), logo: abdullaFouad, ratio: 9.42, optical: 1.1 },
+  { id: "abdulla-fouad-group", name: L("Abdulla Fouad Group", "مجموعة عبدالله فؤاد"), sector: L("Diversified industrial group", "مجموعة صناعية متنوعة"), logo: abdullaFouad, ratio: 9.42, optical: 1.9 },
   { id: "al-qahtani-auctions", name: L("Al-Qahtani Auctions Company", "شركة القحطاني للمزادات"), sector: L("Industrial auctions", "المزادات الصناعية"), logo: alQahtani, ratio: 1, width: 214, height: 214, optical: 0.85 },
 ];
 

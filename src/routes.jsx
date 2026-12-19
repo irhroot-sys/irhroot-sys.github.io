@@ -20,7 +20,7 @@ import { splitLocalePath } from "./lib/i18n.js";
 import { HOME_HERO_SIZES, PAGE_HERO_SIZES } from "./data/imageSizes.js";
 import { photos } from "./data/photos.js";
 
-const DEFAULT_IMAGE = photos.yardEntrance.src;
+const DEFAULT_IMAGE = photos.ferrousYard.src;
 
 // The single list of pages. The client router, the document head, the sitemap
 // and the build-time prerender all read from here, so a page added once is
@@ -211,7 +211,7 @@ export const routes = [
     element: () => <ContactPage />,
     title: "Contact",
     description: "Contact Amanat Al-Kalima Company at 3508 Al Qatif 1 in Dammam for scrap-metal purchasing, collection, sorting, and industrial recycling enquiries.",
-    image: photos.yardEntrance.src,
+    image: photos.truckGrapple.src,
     heroImage: photos.truckGrapple.src,
     changefreq: "yearly",
     priority: "0.8",

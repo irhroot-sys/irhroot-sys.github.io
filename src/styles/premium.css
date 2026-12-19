@@ -360,7 +360,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, .74) 42%, rgba(4, 8, 14, .58) 100%),
+    linear-gradient(90deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, .8) 40%, rgba(4, 8, 14, .84) 100%),
     linear-gradient(0deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, 0) 38%),
     radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .3), transparent 60%);
 }
@@ -368,7 +368,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 @media (max-width: 760px) {
   .sign-video::after {
     background:
-      linear-gradient(180deg, rgba(4, 8, 14, .6) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .92) 100%);
+      linear-gradient(180deg, rgba(4, 8, 14, .7) 0%, rgba(4, 8, 14, .88) 40%, rgba(4, 8, 14, .94) 100%);
   }
   .sign-video .loop-video-toggle { inset-block-start: 12px; inset-inline-end: 12px; }
 }
@@ -429,3 +429,16 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 @media (max-width: 1100px) {
   .page-hero-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 12px; inset-inline-end: 12px; }
 }
+
+/* Corrections, December 2026 ─────────────────────────────────────────────── */
+/* Hero copy: larger and brighter so it reads over the film */
+.sign-lede { color: #E3E9F0; font-size: clamp(15px, .9rem + .25vw, 17px); text-shadow: 0 1px 14px rgba(4, 8, 14, .8); }
+.sign-tagline { text-shadow: 0 1px 14px rgba(4, 8, 14, .8); }
+/* Capabilities: inactive rows read as white text, not a pale "disabled" blue */
+.home-lux .capability-title { color: rgba(255, 255, 255, .78); }
+/* Closing band: contact list beside the heading, not sunk to the bottom */
+.closing-layout { align-items: center; }
+/* Page films carry their dark veil on the left; in Arabic the text sits on
+   the right, so the film is mirrored to keep the veil behind the text. */
+[dir="rtl"] .page-hero-video .loop-video-film,
+[dir="rtl"] .page-hero-video .loop-video-poster img { transform: scaleX(-1); }

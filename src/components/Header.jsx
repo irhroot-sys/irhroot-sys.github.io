@@ -60,10 +60,17 @@ export function Header() {
   }, [menuOpen]);
 
   const number = (index) => String(index + 1).padStart(2, "0");
+  const QUICK_LINKS = [
+    { label: "Sell scrap", to: "/sell" },
+    { label: "Buy materials", to: "/buy" },
+    { label: "Services", to: "/services" },
+    { label: "About us", to: "/about" },
+  ];
 
   return (
     <header className={`site-header${menuOpen ? " is-menu-open" : ""}`} aria-label={t("AALKC website header")}>
       <div className="primary-header">
+        <div className="header-start">
         <button
           type="button"
           className="menu-button"
@@ -76,6 +83,14 @@ export function Header() {
           <span className="menu-burger" aria-hidden="true"><i /><i /></span>
           <span className="menu-label" aria-hidden="true">{menuOpen ? t({ en: "Close", ar: "إغلاق" }) : t({ en: "Menu", ar: "القائمة" })}</span>
         </button>
+        {/* The main sections stay visible on wide screens; the full site map
+            is still one click away under Menu. */}
+        <nav className="header-links" aria-label={t("Main sections")}>
+          {QUICK_LINKS.map(({ label, to }) => (
+            <NavLink key={to} to={to}>{t(label)}</NavLink>
+          ))}
+        </nav>
+        </div>
 
         <Link className="brand" to="/" aria-label={t("AALKC home")}>
           <BrandMark className="brand-mark" tone="reverse" animate />
