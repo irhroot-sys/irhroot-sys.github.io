@@ -207,15 +207,6 @@ html[lang="ar"] .yard-block-kicker { letter-spacing: 0; text-transform: none; fo
 
 /* ── Scrap knowledge rail ───────────────────────────────────────────────── */
 .knowledge-rail { background: #05090F; }
-.knowledge-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--s-5) var(--s-6);
-}
-.knowledge-head .section-heading { margin-bottom: 0; max-width: 46rem; }
-.knowledge-all { flex: none; }
 .knowledge-list {
   list-style: none;
   margin: var(--s-7, 48px) 0 0;

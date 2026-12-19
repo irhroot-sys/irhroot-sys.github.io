@@ -14,12 +14,18 @@ export function KnowledgeRail({ limit = 6 }) {
   return (
     <section className="knowledge-rail content-section" aria-labelledby="knowledge-title">
       <div className="container">
-        <div className="knowledge-head">
-          <SectionHeading id="knowledge-title" eyebrow="Scrap knowledge" title="Know your scrap before you sell it" copy="Cited guides on identifying metals, grades, pricing, preparation and safety — written for the people who sell and manage scrap." />
-          <Link className="secondary-button knowledge-all" to="/insights">
-            {t("All guides")} <LuArrowRight className="directional-icon" aria-hidden="true" />
-          </Link>
-        </div>
+        <SectionHeading
+          id="knowledge-title"
+          variant="stacked"
+          eyebrow="Scrap knowledge"
+          title="Know your scrap before you sell it"
+          copy="Cited guides on identifying metals, grades, pricing, preparation and safety — written for the people who sell and manage scrap."
+          action={(
+            <Link className="secondary-button knowledge-all" to="/insights">
+              {t("All guides")} <LuArrowRight className="directional-icon" aria-hidden="true" />
+            </Link>
+          )}
+        />
         <ol className="knowledge-list">
           {guides.map(({ slug, category, title }, index) => (
             <li key={slug} data-motion="reveal">
