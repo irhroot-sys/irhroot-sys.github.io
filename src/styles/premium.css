@@ -425,9 +425,6 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
 }
 .process-film-stage figcaption { margin-top: var(--s-4, 16px); font-size: .85rem; color: var(--on-ink-muted); max-width: 60ch; }
-@media (max-width: 760px) and (orientation: portrait) {
-  .process-film-video { aspect-ratio: 9 / 16; width: min(100%, calc(78svh * 9 / 16)); margin-inline: auto; }
-}
 @media (prefers-reduced-motion: reduce) { .loop-video-film { transition: none; } }
 @media (max-width: 1100px) {
   .page-hero-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 12px; inset-inline-end: 12px; }

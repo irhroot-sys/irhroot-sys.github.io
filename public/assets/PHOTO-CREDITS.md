@@ -37,7 +37,7 @@ Made by AALKC with ChatGPT from the AALKC logo and supplied in December 2026 as 
 
 - `aalkc-operations-*` — Industrial Hero kit, trimmed to 0–12.6 s (before its logo reveal). Homepage hero and Services hero. Built from Pexels stock footage (Pexels licence, https://www.pexels.com/license/), cropped, retimed and graded; the kit's `Footage.txt` lists every clip. Illustrative: it does not show an AALKC site, vehicle or employee.
 - `aalkc-mark-*` — Hero kit: rendered 3D AALKC mark. Cover of the brand film on the About page.
-- `aalkc-every-tonne-*` — Eastern Province kit, "Every Tonne" cut. Process page. Pexels and Pixabay stock, AALKC photographs, Al Khobar aerial by Saahil Shabbir Ahammed (Pexels). Its XRF, scale, spectrum and grade graphics are illustrations, not records of a real load.
+- `aalkc-process-steps-1280` — brand film, 29–47.6 s (the four steps, English and Arabic captions), silent loop. Process page.
 - `aalkc-brand-film-*` — Eastern Province kit, bilingual brand film with sound (from `AALKC-Brand-Web.mp4`). About page, plays on request.
 
 The full-length and presentation masters (`AALKC-Cinematic`, `AALKC-Eastern-Province`, `AALKC-Every-Tonne`, `AALKC-Brand-Film`, the bilingual hero preview) are not used on the site and stay in Dropbox.

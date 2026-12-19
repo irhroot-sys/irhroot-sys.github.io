@@ -9,7 +9,7 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
 import { photos } from "../data/photos.js";
 import { LoopVideo } from "../components/LoopVideo.jsx";
-import { everyTonneFilm } from "../data/videos.js";
+import { processStepsFilm } from "../data/videos.js";
 
 // The stages are a true sequence — each depends on the one before — so this is
 // the one place on the site where they are numbered.
@@ -37,8 +37,8 @@ export function ProcessPage() {
         <div className="container">
           <SectionHeading id="process-film-title" eyebrow="In motion" title="From enquiry to settlement" copy="Inspection, grading, certified weighing and documented settlement, in one continuous film." />
           <figure className="process-film-stage" data-motion="reveal">
-            <LoopVideo sources={everyTonneFilm} className="process-film-video" />
-            <figcaption>{t("Illustrative footage; the captions in the film are in English. The weights and grades shown are graphics, not records of a real load.")}</figcaption>
+            <LoopVideo sources={processStepsFilm} className="process-film-video" />
+            <figcaption>{t("The four steps from the AALKC brand film, captioned in English and Arabic.")}</figcaption>
           </figure>
         </div>
       </section>

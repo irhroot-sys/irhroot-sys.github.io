@@ -16,10 +16,10 @@ export const markFilm = [
   { src: `${V}aalkc-mark-1280.mp4`, poster: `${V}aalkc-mark-1280.webp` },
 ];
 
-// Eastern Province kit, "Every Tonne" cut: enquiry to settlement, 68 s loop.
-export const everyTonneFilm = [
-  { media: "(max-width: 760px) and (orientation: portrait)", src: `${V}aalkc-every-tonne-720x1280.mp4`, poster: `${V}aalkc-every-tonne-720x1280.webp` },
-  { src: `${V}aalkc-every-tonne-1280.mp4`, poster: `${V}aalkc-every-tonne-1280.webp` },
+// Brand film, 29–47.6 s: the four steps with English and Arabic captions,
+// silent 18.6 s loop.
+export const processStepsFilm = [
+  { src: `${V}aalkc-process-steps-1280.mp4`, poster: `${V}aalkc-process-steps-1280.webp` },
 ];
 
 // Eastern Province kit, bilingual brand film with sound, 67 s.
