@@ -28,28 +28,30 @@ export function Hero() {
   return (
     <section ref={heroRef} className="hero sign-hero" aria-labelledby="hero-title">
       <div className="sign-board">
-        {/* The official AALKC film is the hero: shown whole, with nothing laid
-            over it, muted until the visitor turns the sound on. */}
+        {/* The hero is a silent, looping cut of the official AALKC film:
+            full-bleed, with the company's line laid over its lower edge. */}
         <div className="hero-film-stage">
-          <LoopVideo sources={officialFilm} className="official-film" eager soundControl />
-        </div>
-        <div className="film-title container" dir={isArabic ? "rtl" : "ltr"}>
-          <div className="film-title-main">
-            <h1 id="hero-title" className="sign-tagline">
-              <span>{t("Integrity,")}</span> <span>{t("weighed in every tonne.")}</span>
-            </h1>
-            <p className="sign-lede">
-              {t("A licensed scrap metal buyer in Dammam since 2017. We collect ferrous and non-ferrous scrap, grade it at source, and weigh and document every load from enquiry to payment.")}
-            </p>
-          </div>
-          <div className="film-title-side">
-            <p className="sign-name">
-              <span className="sign-ar" lang="ar" dir="rtl">شركة أمانة الكلمة</span>
-              <span className="sign-en" lang="en">Amanat Al-Kalima Company</span>
-            </p>
-            <button type="button" className="inline-action" onClick={() => openQuote()}>
-              {t({ en: "Or request a general quote", ar: "أو اطلب عرض سعر عام" })} <LuArrowRight className="directional-icon" />
-            </button>
+          <LoopVideo sources={officialFilm} className="official-film" eager />
+          <div className="hero-film-veil" aria-hidden="true" />
+          <div className="film-title container" dir={isArabic ? "rtl" : "ltr"}>
+            <div className="film-title-main">
+              <p className="film-kicker">{t({ en: "Dammam · Eastern Province · Since 2017", ar: "الدمام · المنطقة الشرقية · منذ 2017" })}</p>
+              <h1 id="hero-title" className="sign-tagline">
+                <span>{t("Integrity,")}</span> <span>{t("weighed in every tonne.")}</span>
+              </h1>
+              <p className="sign-lede">
+                {t("A licensed scrap metal buyer in Dammam since 2017. We collect ferrous and non-ferrous scrap, grade it at source, and weigh and document every load from enquiry to payment.")}
+              </p>
+            </div>
+            <div className="film-title-side">
+              <p className="sign-name">
+                <span className="sign-ar" lang="ar" dir="rtl">شركة أمانة الكلمة</span>
+                <span className="sign-en" lang="en">Amanat Al-Kalima Company</span>
+              </p>
+              <button type="button" className="inline-action" onClick={() => openQuote()}>
+                {t({ en: "Or request a general quote", ar: "أو اطلب عرض سعر عام" })} <LuArrowRight className="directional-icon" />
+              </button>
+            </div>
           </div>
         </div>
         <div className="sign-band">

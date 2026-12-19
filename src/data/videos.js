@@ -64,6 +64,6 @@ export const pageFilms = {
 // The official AALKC brand film (1080p, 82 s, with its own titles and score):
 // the homepage hero. It plays muted until the visitor turns the sound on.
 export const officialFilm = [
-  { media: "(max-width: 900px)", src: `${V}aalkc-official-film-720.mp4`, poster: `${V}aalkc-official-film-720.webp` },
-  { src: `${V}aalkc-official-film-1080.mp4`, poster: `${V}aalkc-official-film-1080.webp` },
+  { media: "(max-width: 900px)", src: `${V}aalkc-hero-loop-720.mp4`, poster: `${V}aalkc-hero-loop-720.webp` },
+  { src: `${V}aalkc-hero-loop-1080.mp4`, poster: `${V}aalkc-hero-loop-1080.webp` },
 ];
