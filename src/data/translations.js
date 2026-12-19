@@ -582,6 +582,7 @@ export const arabicTranslations = {
   "Main sections": "الأقسام الرئيسية",
   "Turn sound on": "تشغيل الصوت",
   "Turn sound off": "إيقاف الصوت",
+  "Sound": "الصوت",
   "Sound on": "تشغيل الصوت",
   "Sound off": "كتم الصوت",
   "AALKC official film": "الفيلم الرسمي لأمانة الكلمة",

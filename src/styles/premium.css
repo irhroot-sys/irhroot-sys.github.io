@@ -453,7 +453,8 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   background: #000;
 }
 .official-film { position: absolute; inset: 0; background: #000; }
-.official-film .loop-video-film, .official-film .loop-video-poster img { object-fit: cover; }
+/* contain: the film carries its own titles, so it is never cropped */
+.official-film .loop-video-film, .official-film .loop-video-poster img { object-fit: contain; }
 .official-film .loop-video-toggle { inset-block-end: 20px; inset-inline-end: 20px; }
 .loop-video-sound {
   position: absolute;

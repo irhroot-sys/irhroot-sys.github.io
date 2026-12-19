@@ -117,7 +117,19 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
         ))}
         <img src={fallback.poster} alt="" decoding="async" loading={eager ? "eager" : "lazy"} />
       </picture>
-      <video ref={videoRef} className="loop-video-film" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} disablePictureInPicture />
+      <video
+        ref={videoRef}
+        className="loop-video-film"
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden={soundControl ? undefined : "true"}
+        aria-label={soundControl ? t("AALKC official film") : undefined}
+        tabIndex={-1}
+        disablePictureInPicture
+        onVolumeChange={soundControl ? (event) => setMuted(event.currentTarget.muted) : undefined}
+      />
       <button
         type="button"
         className="loop-video-toggle"
@@ -131,7 +143,8 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
         <button
           type="button"
           className="loop-video-sound"
-          aria-label={t(muted ? "Turn sound on" : "Turn sound off")}
+          aria-label={t("Sound")}
+          aria-pressed={!muted}
           onClick={() => {
             const video = videoRef.current;
             if (!video) return;
@@ -142,7 +155,7 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
           }}
         >
           {muted ? <LuVolumeX aria-hidden="true" /> : <LuVolume2 aria-hidden="true" />}
-          <span>{t(muted ? "Sound on" : "Sound off")}</span>
+          <span>{t("Sound")}</span>
         </button>
       )}
     </div>

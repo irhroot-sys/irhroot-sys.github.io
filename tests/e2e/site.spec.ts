@@ -611,7 +611,7 @@ test('loads one hero film for the screen, after the page, with sound and pause c
   const sound = page.locator('.official-film .loop-video-sound');
   await sound.click();
   expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
-  await expect(sound).toHaveAttribute('aria-label', 'Turn sound off');
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await toggle.click();
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await expect(toggle).toHaveAttribute('aria-label', 'Play background video');
