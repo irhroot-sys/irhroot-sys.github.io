@@ -19,6 +19,7 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
   const [playing, setPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [muted, setMuted] = useState(true);
+  const progressRef = useRef(null);
   const userPausedRef = useRef(false);
   const fallback = sources.find((source) => !source.media) || sources[0];
 
@@ -129,7 +130,12 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
         tabIndex={-1}
         disablePictureInPicture
         onVolumeChange={soundControl ? (event) => setMuted(event.currentTarget.muted) : undefined}
+        onTimeUpdate={soundControl ? (event) => {
+          const { currentTime, duration } = event.currentTarget;
+          if (progressRef.current && duration) progressRef.current.style.transform = `scaleX(${currentTime / duration})`;
+        } : undefined}
       />
+      {soundControl && <span className="loop-video-progress" aria-hidden="true"><span ref={progressRef} /></span>}
       <button
         type="button"
         className="loop-video-toggle"
@@ -155,7 +161,6 @@ export function LoopVideo({ sources, className = "", eager = false, controlLabel
           }}
         >
           {muted ? <LuVolumeX aria-hidden="true" /> : <LuVolume2 aria-hidden="true" />}
-          <span>{t("Sound")}</span>
         </button>
       )}
     </div>

@@ -592,26 +592,23 @@ test('moves the hero image with scroll when motion is allowed', async ({ page })
   expect(await readParallax(), 'parallax should track scroll').not.toBe(atTop);
 });
 
-test('loads one hero film for the screen, after the page, with sound and pause controls', async ({ page, isMobile }) => {
+test('loads one hero film for the screen, after the page, with a pause control', async ({ page, isMobile }) => {
   const requested: string[] = [];
   page.on('request', (request) => { if (request.url().endsWith('.mp4')) requested.push(request.url().split('/').pop()!); });
   await page.goto('/');
   const video = page.locator('.official-film video');
   await expect(video).toHaveAttribute('preload', 'none');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc.split('/').pop()), { timeout: 8000 })
-    .toBe(isMobile ? 'aalkc-official-film-720.mp4' : 'aalkc-official-film-1080.mp4');
+    .toBe(isMobile ? 'aalkc-hero-loop-720.mp4' : 'aalkc-hero-loop-1080.mp4');
   expect(new Set(requested).size).toBe(1);
   // Open-source Chromium builds ship without H.264; there the poster stays.
   const canPlay = await video.evaluate((v: HTMLVideoElement) => v.canPlayType('video/mp4; codecs="avc1.640028"'));
   test.skip(!canPlay, 'this browser build cannot decode H.264');
   const toggle = page.locator('.official-film .loop-video-toggle');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 8000 }).toBe(true);
-  // Muted until the visitor asks for sound.
+  // A silent ambient loop: muted, no sound control.
   expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
-  const sound = page.locator('.official-film .loop-video-sound');
-  await sound.click();
-  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.official-film .loop-video-sound')).toHaveCount(0);
   await toggle.click();
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await expect(toggle).toHaveAttribute('aria-label', 'Play background video');
