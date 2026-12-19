@@ -274,11 +274,9 @@ test('keeps the premium bilingual layout contained at every supported breakpoint
     await expect(page.getByRole('region', { name: 'Company register' }).getByText('Eastern Province', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     expect(await page.getByRole('region', { name: 'Company register' }).evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-    if (width <= 620) {
-      await expect(page.locator('.brand-wordmark')).toBeHidden();
-    } else {
-      await expect(page.locator('.brand-wordmark')).toBeVisible();
-    }
+    // The AALKC name stays beside the mark at every width; phones drop only
+    // the Arabic line under it.
+    await expect(page.locator('.brand-wordmark')).toBeVisible();
   }
 
   await page.setViewportSize({ width: 375, height: 900 });
