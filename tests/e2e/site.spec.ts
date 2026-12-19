@@ -22,18 +22,19 @@ test('renders critical content in the new industrial design', async ({ page }) =
   expect(runtimeErrors).toEqual([]);
 });
 
-test('opens on the signboard hero with both routes and the registration in view', async ({ page }) => {
+test('opens on the official film with both routes and the registration in view', async ({ page }) => {
   await page.goto('/');
 
   const hero = page.locator('.hero');
   const heading = hero.getByRole('heading', { level: 1 });
   await expect(heading).toBeVisible();
-  await expect(hero.locator('.hero-actions')).toBeVisible();
+  await expect(hero.locator('.official-film')).toBeVisible();
+  await expect(hero.locator('.film-title .inline-action')).toBeVisible();
   await expect(hero.locator('.hero-path')).toHaveCount(2);
   // The board carries the company's name in both scripts and its registration.
   await expect(hero.locator('.sign-ar')).toHaveText('شركة أمانة الكلمة');
   await expect(hero.locator('.sign-id')).toContainText('7050308233');
-  // The signboard is drawn live (SVG and text): no photograph to preload.
+  // The film's poster is a responsive <picture>; no photograph is preloaded.
   await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(0);
 
   const entranceState = await heading.evaluate((element) => {
@@ -47,47 +48,6 @@ test('opens on the signboard hero with both routes and the registration in view'
     iterations: animation.effect?.getTiming().iterations,
   })));
   expect(heroAnimations.every(({ iterations }) => iterations === 1)).toBe(true);
-});
-
-test('scopes cinematic depth to the desktop hero and resets it on exit', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-chromium', 'Fine-pointer depth is validated once in desktop Chromium.');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-
-  const hero = page.locator('.hero');
-  const bounds = await hero.boundingBox();
-  expect(bounds).not.toBeNull();
-
-  // Clear of the floating contact dock, which sits over the hero's lower
-  // trailing corner on short viewports.
-  // Kept on screen: the full-picture hero is taller than a 720px-high window.
-  await page.mouse.move(bounds!.x + bounds!.width * 0.8, bounds!.y + Math.min(bounds!.height * 0.55, 480));
-  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).not.toBe('0px');
-
-  await page.mouse.move(8, 8);
-  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).toBe('0px');
-  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-y').trim())).toBe('0px');
-});
-
-test('responds immediately to reduced motion and keeps touch depth static', async ({ page }, testInfo) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const hero = page.locator('.hero');
-
-  if (testInfo.project.name === 'desktop-chromium') {
-    const bounds = await hero.boundingBox();
-    expect(bounds).not.toBeNull();
-    // Kept on screen: the hero can be taller than a 720px-high window.
-    await page.mouse.move(bounds!.x + bounds!.width * 0.82, bounds!.y + Math.min(bounds!.height * 0.68, 560));
-    await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).not.toBe('0px');
-  } else {
-    await hero.dispatchEvent('pointermove', { clientX: 330, clientY: 240, pointerType: 'touch' });
-  }
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-x').trim())).toBe('0px');
-  await expect.poll(() => hero.evaluate((element) => getComputedStyle(element).getPropertyValue('--hero-depth-y').trim())).toBe('0px');
-  await expect(hero.locator('.sign-logo .logo-a')).toHaveCSS('animation-name', 'none');
 });
 
 test('has no serious or critical axe findings', async ({ page }) => {
@@ -632,20 +592,26 @@ test('moves the hero image with scroll when motion is allowed', async ({ page })
   expect(await readParallax(), 'parallax should track scroll').not.toBe(atTop);
 });
 
-test('loads one hero film for the screen, after the page, with a pause control', async ({ page, isMobile }) => {
+test('loads one hero film for the screen, after the page, with sound and pause controls', async ({ page, isMobile }) => {
   const requested: string[] = [];
   page.on('request', (request) => { if (request.url().endsWith('.mp4')) requested.push(request.url().split('/').pop()!); });
   await page.goto('/');
-  const video = page.locator('.sign-video video');
+  const video = page.locator('.official-film video');
   await expect(video).toHaveAttribute('preload', 'none');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc.split('/').pop()), { timeout: 8000 })
-    .toBe(isMobile ? 'aalkc-operations-720x1280.mp4' : 'aalkc-operations-1600.mp4');
+    .toBe(isMobile ? 'aalkc-official-film-720.mp4' : 'aalkc-official-film-1080.mp4');
   expect(new Set(requested).size).toBe(1);
   // Open-source Chromium builds ship without H.264; there the poster stays.
   const canPlay = await video.evaluate((v: HTMLVideoElement) => v.canPlayType('video/mp4; codecs="avc1.640028"'));
   test.skip(!canPlay, 'this browser build cannot decode H.264');
-  const toggle = page.locator('.sign-video .loop-video-toggle');
+  const toggle = page.locator('.official-film .loop-video-toggle');
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 8000 }).toBe(true);
+  // Muted until the visitor asks for sound.
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  const sound = page.locator('.official-film .loop-video-sound');
+  await sound.click();
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await toggle.click();
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await expect(toggle).toHaveAttribute('aria-label', 'Play background video');
@@ -656,9 +622,9 @@ test('keeps the hero film on its poster when the visitor prefers reduced motion'
   const page = await context.newPage();
   await page.goto('/');
   await page.waitForTimeout(1500);
-  const state = await page.locator('.sign-video video').evaluate((v: HTMLVideoElement) => ({ src: v.currentSrc, paused: v.paused }));
+  const state = await page.locator('.official-film video').evaluate((v: HTMLVideoElement) => ({ src: v.currentSrc, paused: v.paused }));
   expect(state).toEqual({ src: '', paused: true });
-  await expect(page.locator('.sign-video .loop-video-poster img')).toBeVisible();
+  await expect(page.locator('.official-film .loop-video-poster img')).toBeVisible();
   await context.close();
 });
 
