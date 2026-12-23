@@ -24,7 +24,7 @@
   background:
     radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .28), transparent 60%),
     radial-gradient(50% 70% at 0% 100%, rgba(14, 51, 92, .35), transparent 60%),
-    #04080E;
+    var(--navy-950);
 }
 .sign-board {
   position: relative;
@@ -307,7 +307,7 @@ html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-al
   .sign-band .hero-paths { max-width: none; }
   .hero-path { min-width: 0; }
   .sign-id { flex-wrap: wrap; row-gap: var(--s-2); font-size: var(--fs-12); gap: var(--s-3); }
-  .sign-id-sep { display: none; }
+  .sign-id .sign-id-sep { display: none; }
   .hero-ledger dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-ledger dl > div:nth-child(n) { padding-inline: 0 var(--s-4); border-inline-start: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
   .hero-ledger dl > div:nth-child(even) { padding-inline: var(--s-4) 0; border-inline-start: 1px solid rgba(255, 255, 255, .14); }

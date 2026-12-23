@@ -49,7 +49,7 @@ export function Hero() {
                 <span className="sign-en" lang="en">Amanat Al-Kalima Company</span>
               </p>
               <button type="button" className="inline-action" onClick={() => openQuote()}>
-                {t({ en: "Or request a general quote", ar: "أو اطلب عرض سعر عام" })} <LuArrowRight className="directional-icon" />
+                {t({ en: "Request a general quote", ar: "اطلب عرض سعر عام" })} <LuArrowRight className="directional-icon" />
               </button>
             </div>
           </div>
