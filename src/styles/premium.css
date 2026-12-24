@@ -107,25 +107,25 @@ html[lang="ar"] .page-breadcrumb { letter-spacing: 0; text-transform: none; font
 /* The photograph runs full bleed behind the title, as flagship sites open
    their pages: dark from the reading edge and from the foot, so the title
    always sits on a quiet ground. */
-.page-hero { background-color: #04080E; }
+.page-hero { background-color: var(--navy-950); }
 .page-hero-grid { min-height: clamp(520px, 74vh, 780px); align-items: end; }
 .page-hero-copy { position: relative; z-index: 1; padding-bottom: var(--s-4); }
 .page-hero-plate { inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); z-index: 0; }
-.page-hero-media { background: #04080E; }
+.page-hero-media { background: var(--navy-950); }
 .page-hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
-    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
-    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+    linear-gradient(90deg, rgba(8, 31, 58, .94) 0%, rgba(8, 31, 58, .7) 34%, rgba(8, 31, 58, .15) 68%, rgba(8, 31, 58, .05) 100%),
+    linear-gradient(0deg, rgba(8, 31, 58, .8) 0%, rgba(8, 31, 58, 0) 45%),
+    linear-gradient(180deg, rgba(8, 31, 58, .5) 0%, rgba(8, 31, 58, 0) 20%);
 }
 [dir="rtl"] .page-hero-media::after {
   background:
-    linear-gradient(270deg, rgba(4, 8, 14, .94) 0%, rgba(4, 8, 14, .7) 34%, rgba(4, 8, 14, .15) 68%, rgba(4, 8, 14, .05) 100%),
-    linear-gradient(0deg, rgba(4, 8, 14, .8) 0%, rgba(4, 8, 14, 0) 45%),
-    linear-gradient(180deg, rgba(4, 8, 14, .5) 0%, rgba(4, 8, 14, 0) 20%);
+    linear-gradient(270deg, rgba(8, 31, 58, .94) 0%, rgba(8, 31, 58, .7) 34%, rgba(8, 31, 58, .15) 68%, rgba(8, 31, 58, .05) 100%),
+    linear-gradient(0deg, rgba(8, 31, 58, .8) 0%, rgba(8, 31, 58, 0) 45%),
+    linear-gradient(180deg, rgba(8, 31, 58, .5) 0%, rgba(8, 31, 58, 0) 20%);
 }
 .page-hero-media img { filter: saturate(.85) contrast(1.06); }
 @media (prefers-reduced-motion: no-preference) {
@@ -143,7 +143,7 @@ html[lang="ar"] .page-breadcrumb { letter-spacing: 0; text-transform: none; font
   .page-hero-grid { min-height: clamp(560px, 82svh, 760px); padding-block: var(--s-8) var(--s-6); }
   .page-hero-plate { position: absolute; inset-block: 0; inset-inline: calc(-1 * var(--page-bleed)); aspect-ratio: auto; margin-inline: 0; }
   .page-hero-media::after, [dir="rtl"] .page-hero-media::after {
-    background: linear-gradient(0deg, rgba(4, 8, 14, .96) 0%, rgba(4, 8, 14, .82) 45%, rgba(4, 8, 14, .25) 80%, rgba(4, 8, 14, .45) 100%);
+    background: linear-gradient(0deg, rgba(8, 31, 58, .96) 0%, rgba(8, 31, 58, .82) 45%, rgba(8, 31, 58, .25) 80%, rgba(8, 31, 58, .45) 100%);
   }
 }
 
@@ -242,14 +242,14 @@ html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none
     linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
     linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
     radial-gradient(70% 90% at 0% 100%, rgba(26, 78, 134, .45), transparent 60%),
-    #04080E;
+    var(--navy-950);
 }
 [dir="rtl"] .article-header {
   background:
     linear-gradient(var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
     linear-gradient(90deg, var(--grid-line-ink) 1px, transparent 1px) 0 0 / 60px 60px,
     radial-gradient(70% 90% at 100% 100%, rgba(26, 78, 134, .45), transparent 60%),
-    #04080E;
+    var(--navy-950);
 }
 .article-header::after {
   content: "";
@@ -280,8 +280,8 @@ html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none
 .not-found:not(.is-compact), .legal-header {
   position: relative;
   color: var(--white);
-  background: #04080E;
-  box-shadow: 0 0 0 100vmax #04080E;
+  background: var(--navy-950);
+  box-shadow: 0 0 0 100vmax var(--navy-950);
   clip-path: inset(0 -100vmax);
 }
 .not-found:not(.is-compact) { padding-block: var(--s-9) calc(var(--section) * .8); }
@@ -296,12 +296,12 @@ html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none
 .legal-header .page-kicker { --kicker-tall: var(--brand-steel-light); color: var(--on-ink-muted); }
 .legal-header .back-link { color: var(--white); }
 .legal-header .back-link:focus-visible { outline-color: var(--focus-on-ink); }
-.not-found:not(.is-compact) .primary-button { background: var(--white); color: #04080E; }
+.not-found:not(.is-compact) .primary-button { background: var(--white); color: var(--navy-950); }
 .not-found:not(.is-compact) .primary-button:focus-visible { outline-color: var(--focus-on-ink); }
 
 /* ── Quote modal: dark bar, brand capitals, steel/navy band ──────────────── */
 .quote-modal { border-top: 0; }
-.quote-modal-bar { position: relative; color: var(--white); background: #04080E; border-bottom: 0; }
+.quote-modal-bar { position: relative; color: var(--white); background: var(--navy-950); border-bottom: 0; }
 .quote-modal-bar::after {
   content: "";
   position: absolute;
@@ -319,7 +319,7 @@ html[lang="ar"] .footer-contact button { letter-spacing: 0; text-transform: none
 html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-height: 1.3; }
 
 /* ── Films: looping background video, brand film, process film ───────────── */
-.loop-video { position: relative; width: 100%; height: 100%; overflow: hidden; background: #04080E; }
+.loop-video { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--navy-950); }
 .loop-video-poster, .loop-video-poster img, .loop-video-film {
   position: absolute;
   inset: 0;
@@ -340,7 +340,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   height: 44px;
   padding: 0;
   color: var(--white);
-  background: rgba(4, 8, 14, .55);
+  background: rgba(8, 31, 58, .55);
   border: 1px solid rgba(255, 255, 255, .35);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   cursor: pointer;
@@ -360,15 +360,15 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, .8) 40%, rgba(4, 8, 14, .84) 100%),
-    linear-gradient(0deg, rgba(4, 8, 14, .9) 0%, rgba(4, 8, 14, 0) 38%),
+    linear-gradient(90deg, rgba(8, 31, 58, .9) 0%, rgba(8, 31, 58, .8) 40%, rgba(8, 31, 58, .84) 100%),
+    linear-gradient(0deg, rgba(8, 31, 58, .9) 0%, rgba(8, 31, 58, 0) 38%),
     radial-gradient(60% 80% at 100% 0%, rgba(26, 78, 134, .3), transparent 60%);
 }
 .sign-video .loop-video-toggle { inset-block-end: auto; inset-block-start: 20px; }
 @media (max-width: 760px) {
   .sign-video::after {
     background:
-      linear-gradient(180deg, rgba(4, 8, 14, .7) 0%, rgba(4, 8, 14, .88) 40%, rgba(4, 8, 14, .94) 100%);
+      linear-gradient(180deg, rgba(8, 31, 58, .7) 0%, rgba(8, 31, 58, .88) 40%, rgba(8, 31, 58, .94) 100%);
   }
   .sign-video .loop-video-toggle { inset-block-start: 12px; inset-inline-end: 12px; }
 }
@@ -379,7 +379,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 .page-hero-video .loop-video-toggle { inset-block-end: 28px; }
 
 /* About: the brand film */
-.film-feature { background: #04080E; color: var(--on-ink-body); }
+.film-feature { background: var(--navy-950); color: var(--on-ink-body); }
 .film-feature .section-heading h2 { color: var(--white); }
 .film-feature .section-heading p { color: var(--on-ink-body); }
 .film-feature .section-heading > span { color: var(--on-ink-muted); }
@@ -387,7 +387,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   position: relative;
   margin-top: var(--s-7, 48px);
   aspect-ratio: 16 / 9;
-  background: #04080E;
+  background: var(--navy-950);
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
 }
 .film-cover { position: absolute; inset: 0; }
@@ -401,7 +401,7 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   align-items: center;
   gap: 14px;
   padding: 10px 22px 10px 10px;
-  color: #04080E;
+  color: var(--navy-950);
   font: 600 .8rem/1 var(--font-body, inherit);
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -432,8 +432,8 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 
 /* Corrections, December 2026 ─────────────────────────────────────────────── */
 /* Hero copy: larger and brighter so it reads over the film */
-.sign-lede { color: #E3E9F0; font-size: clamp(15px, .9rem + .25vw, 17px); text-shadow: 0 1px 14px rgba(4, 8, 14, .8); }
-.sign-tagline { text-shadow: 0 1px 14px rgba(4, 8, 14, .8); }
+.sign-lede { color: #E3E9F0; font-size: clamp(15px, .9rem + .25vw, 17px); text-shadow: 0 1px 14px rgba(8, 31, 58, .8); }
+.sign-tagline { text-shadow: 0 1px 14px rgba(8, 31, 58, .8); }
 /* Capabilities: inactive rows read as white text, not a pale "disabled" blue */
 .home-lux .capability-title { color: rgba(255, 255, 255, .78); }
 /* Closing band: contact list beside the heading, not sunk to the bottom */
@@ -447,28 +447,34 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
 /* A silent ambient cut of the official film fills the first screen, edge to
    edge. The company's line sits over its lower edge, the way a car maker's
    site sits its headline over the film. */
-.sign-hero .sign-board { display: block; min-height: 0; align-items: initial; background: #04070C; }
+.sign-hero .sign-board { display: block; min-height: 0; align-items: initial; background: var(--navy-950); }
 .hero-film-stage {
   position: relative;
   width: 100%;
-  height: calc(100svh - var(--header-h));
-  min-height: 560px;
-  max-height: 1100px;
+  /* Leaves room for the band, so both routes are on the first screen. */
+  height: calc(100svh - var(--header-h) - var(--sign-band-h));
+  min-height: 520px;
+  max-height: 1040px;
   overflow: hidden;
-  background: #04070C;
+  background: var(--navy-950);
 }
 .official-film { position: absolute; inset: 0; }
 .official-film .loop-video-film, .official-film .loop-video-poster img { object-fit: cover; object-position: 50% 45%; }
-/* Veil: dark at the foot for the type, a breath under the header, and the
-   bottom edge melting into the page. */
+/* Veil: navy, and only where type sits (the reading corner and the foot);
+   the sky and the yard keep their daylight. */
 .hero-film-veil {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(4, 7, 12, .55) 0%, rgba(4, 7, 12, 0) 16%),
-    linear-gradient(0deg, #04070C 0%, rgba(4, 7, 12, .92) 14%, rgba(4, 7, 12, .45) 38%, rgba(4, 7, 12, 0) 62%);
+    radial-gradient(90% 95% at 0% 100%, rgba(8, 31, 58, .86) 0%, rgba(8, 31, 58, .6) 42%, rgba(8, 31, 58, 0) 74%),
+    linear-gradient(0deg, rgba(8, 31, 58, .84) 0%, rgba(8, 31, 58, .54) 26%, rgba(8, 31, 58, 0) 54%);
+}
+[dir="rtl"] .hero-film-veil {
+  background:
+    radial-gradient(90% 95% at 100% 100%, rgba(8, 31, 58, .86) 0%, rgba(8, 31, 58, .6) 42%, rgba(8, 31, 58, 0) 74%),
+    linear-gradient(0deg, rgba(8, 31, 58, .84) 0%, rgba(8, 31, 58, .54) 26%, rgba(8, 31, 58, 0) 54%);
 }
 /* The only control: a quiet pause, as the motion rules require. */
 .official-film .loop-video-toggle {
@@ -480,12 +486,12 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   height: 44px;
   clip-path: none;
   border-radius: 50%;
-  background: rgba(4, 7, 12, .28);
+  background: rgba(8, 31, 58, .28);
   border-color: rgba(255, 255, 255, .28);
   opacity: .7;
   transition: opacity .2s ease, background-color .2s ease;
 }
-.official-film .loop-video-toggle:hover, .official-film .loop-video-toggle:focus-visible { opacity: 1; background: rgba(4, 7, 12, .6); }
+.official-film .loop-video-toggle:hover, .official-film .loop-video-toggle:focus-visible { opacity: 1; background: rgba(8, 31, 58, .6); }
 .official-film .loop-video-toggle svg { width: 14px; height: 14px; }
 
 /* Title over the foot of the film */
@@ -508,7 +514,8 @@ html[lang="ar"] .quote-modal h2 { text-transform: none; letter-spacing: 0; line-
   display: flex;
   align-items: center;
   gap: 14px;
-  color: rgba(255, 255, 255, .72);
+  color: var(--white);
+  text-shadow: 0 1px 12px rgba(8, 31, 58, .7);
   font-size: var(--fs-12, 12px);
   font-weight: 600;
   letter-spacing: .22em;
@@ -551,14 +558,28 @@ html[lang="ar"] .film-title .sign-tagline { font-size: clamp(2.2rem, 1.2rem + 3.
 /* The band follows the title row instead of sitting over the board */
 .sign-hero .sign-band { position: relative; bottom: auto; }
 @media (prefers-reduced-motion: reduce) { .film-title { animation: none; } }
-/* Phones: the film keeps its 16:9 frame at full width; the line follows it. */
+/* Phones: a taller frame, its foot melting into the navy under the line.
+   The header already carries the company name, so it is not repeated here
+   and both routes stay on the first screen. */
 @media (max-width: 760px) {
   .hero-film-stage { height: auto; min-height: 0; max-height: none; overflow: visible; }
-  .official-film { position: relative; aspect-ratio: 16 / 9; }
-  .hero-film-veil { inset-block-end: auto; aspect-ratio: 16 / 9; background: linear-gradient(0deg, #04070C 0%, rgba(4, 7, 12, 0) 40%); }
-  .film-title { position: relative; padding-block: var(--s-4) var(--s-6); animation: none; }
+  .official-film { position: relative; aspect-ratio: 5 / 4; }
+  .hero-film-veil, [dir="rtl"] .hero-film-veil { inset-block-end: auto; aspect-ratio: 5 / 4; background: linear-gradient(0deg, var(--navy-950) 0%, rgba(8, 31, 58, .7) 22%, rgba(8, 31, 58, 0) 52%); }
+  .film-title { position: relative; margin-top: -56px; padding-block: 0 var(--s-5); gap: var(--s-4); animation: none; }
+  .film-kicker { letter-spacing: .07em; gap: 10px; white-space: nowrap; }
+  .film-kicker::before { width: 24px; }
   .film-title .sign-tagline { font-size: clamp(1.9rem, 1rem + 4vw, 2.6rem); }
-  .film-title-side, .film-title .sign-name { justify-items: start; }
+  .film-title .sign-name { display: none; }
+  .film-title-side { justify-items: start; }
   .official-film .loop-video-toggle { inset-block-start: 10px; inset-inline-end: 10px; }
+  .sign-hero .sign-band-inner { padding-block: var(--s-5); }
 }
 
+/* Long button labels wrap inside the screen instead of running off it. */
+@media (max-width: 620px) {
+  :is(.primary-button, .secondary-button, .explore-button) { max-width: 100%; padding-inline: var(--s-4); gap: var(--s-3); letter-spacing: .06em; }
+  .sign-hero .sign-band-inner { padding-inline: 0; }
+  .hero-path { padding-inline: var(--s-3); letter-spacing: .04em; }
+  /* The strip kept free for the action bar takes the footer's navy. */
+  body { background: var(--brand-deep); }
+}

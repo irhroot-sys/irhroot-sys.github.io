@@ -14,6 +14,8 @@
   background: var(--rule-strong);
   list-style: none;
 }
+/* Tiles fill their row, so the ground never shows under a shorter one. */
+.assay-grid > li { display: grid; }
 .assay-tile {
   position: relative;
   aspect-ratio: 5 / 4;
