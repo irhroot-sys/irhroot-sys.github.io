@@ -126,6 +126,10 @@ export const moreInsightBodies = {
         { term: L("Location and logistics", "الموقع والنقل"), text: L("Distance, access, loading and the final destination — a local mill or an export port — all carry cost.", "المسافة وسهولة الوصول والتحميل والوجهة النهائية — مصنع محلي أو ميناء تصدير — كلها لها تكلفة.") },
         { term: L("Timing", "التوقيت"), text: L("Reference prices move every trading day, so a price is tied to a date and is confirmed against the weighed, graded load.", "تتحرك الأسعار المرجعية في كل يوم تداول، لذا يرتبط السعر بتاريخ ويُؤكَّد مقابل الحمولة الموزونة والمصنَّفة.") },
       ] },
+      { type: "figures", items: [
+        { ...photos.ferrousYard, caption: L("Mixed steel: more sorting before it can be melted", "فولاذ مختلط: يحتاج إلى فرز أكثر قبل صهره") },
+        { ...photos.steelPlates, caption: L("Steel plates stacked together: less handling", "ألواح فولاذية مكدّسة معًا: مناولة أقل") },
+      ] },
       { type: "h2", id: "saudi", text: L("In Saudi Arabia", "في المملكة العربية السعودية") },
       { type: "p", text: L(
         "Trade rules also shape local prices. A long-standing ban on exporting scrap metal was lifted in March 2006, and trade reports in February 2024 described a 5% export duty on certain non-ferrous scrap, including copper scrap. Rules change, so exporters should confirm the current position with the customs authority. More on the market in [Saudi Arabia's scrap metal industry](/insights/saudi-arabia-scrap-metal-industry).",
@@ -165,6 +169,10 @@ export const moreInsightBodies = {
         [L("Switchgear and panels", "لوحات المفاتيح واللوحات الكهربائية"), L("Copper busbar; steel enclosures; some silver-plated contacts", "قضبان توصيل نحاسية؛ أغلفة فولاذية؛ بعض الملامسات المطلية بالفضة"), L("SF₆ gas in some breakers; capacitors", "غاز SF₆ في بعض القواطع؛ المكثفات")],
         [L("[Cable and wire](/materials/copper)", "[الكابلات والأسلاك](/materials/copper)"), L("Copper or aluminium conductor", "موصل من النحاس أو الألمنيوم"), L("Insulation and sheathing to be stripped or granulated", "العوازل والأغلفة التي تُقشَّر أو تُحبَّب")],
       ] },
+      { type: "figures", items: [
+        { ...photos.transformers, caption: L("Used transformers in rows", "محوّلات مستعملة في صفوف") },
+        { ...photos.switchgear, caption: L("Switchgear cabinets, with a circuit breaker taken out", "خزائن مفاتيح كهربائية وقد أُخرج منها قاطع دائرة") },
+      ] },
       { type: "h2", id: "pcbs", text: L("PCBs and the Stockholm Convention", "مركبات PCBs واتفاقية ستوكهولم") },
       { type: "p", text: L(
         "Polychlorinated biphenyls were used for decades as cooling and insulating fluids in transformers and capacitors. They are among the original persistent organic pollutants listed under the Stockholm Convention, which has controlled them since 2004 and prohibits any new production and use. Each party must eliminate the use of equipment containing more than 50 ppm of PCBs by 2025, and manage liquids containing PCBs and contaminated equipment in an environmentally sound way as soon as possible and no later than 2028.",
@@ -191,6 +199,10 @@ export const moreInsightBodies = {
         "Once fluids are removed, equipment is dismantled by metal. Copper windings and busbar go to copper grades; aluminium windings and conductor to aluminium; electrical steel cores, tanks and frames to ferrous. Cable is stripped or chopped and granulated so the conductor separates cleanly from the insulation. Copper can be recycled repeatedly without losing its properties, which is why clean, well-separated electrical scrap is so sought after.",
         "بعد إزالة السوائل، تُفكَّك المعدات بحسب المعدن: فتذهب اللفائف النحاسية وقضبان التوصيل إلى درجات النحاس، ولفائف الألمنيوم وموصلاته إلى الألمنيوم، وقلوب الفولاذ الكهربائي والخزانات والهياكل إلى الحديد. وتُقشَّر الكابلات أو تُقطَّع وتُحبَّب لينفصل الموصل عن العازل بنظافة. ويمكن إعادة تدوير النحاس مرارًا دون أن يفقد خصائصه، ولهذا تُطلب الخردة الكهربائية النظيفة والمفصولة جيدًا بشدة.",
       ) },
+      { type: "figures", items: [
+        { ...photos.generatorStator, caption: L("A generator stator after dismantling", "جزء ثابت لمولّد بعد تفكيكه") },
+        { ...photos.statorInterior, caption: L("The windings inside a stator", "اللفائف داخل الجزء الثابت") },
+      ] },
       { type: "note", title: L("At AALKC", "لدى أمانة الكلمة"), text: L(
         "AALKC works with the electrical and cabling sector and handles industrial dismantling. Share the equipment list, nameplates and any oil test results when you [request a quote](/contact#quote).",
         "تعمل أمانة الكلمة مع قطاع الكهرباء والكابلات وتتولى أعمال التفكيك الصناعي. شارك قائمة المعدات وبيانات لوحات التعريف وأي نتائج لاختبار الزيت عند [طلب عرض سعر](/contact#quote).",
@@ -236,6 +248,10 @@ export const moreInsightBodies = {
         "The pairs \"Berry/Candy\" (No. 1 copper) and \"Birch/Cliff\" (No. 2 copper) combine wire and solids of the same purity, and, with bare bright, are among the most traded copper scrap grades.",
         "يجمع الزوجان «بيري/كاندي» (نحاس رقم 1) و«بيرش/كليف» (نحاس رقم 2) بين الأسلاك والقطع الصلبة بالنقاء نفسه، وهما مع النحاس اللامع المكشوف من أكثر درجات خردة النحاس تداولًا.",
       ) },
+      { type: "figures", items: [
+        { ...photos.sortedCopper, caption: L("Copper scrap, sorted into a container", "خردة نحاس مفروزة داخل حاوية") },
+        { ...photos.flatbedCable, caption: L("Cable still in its insulation", "كابلات لا تزال في عازلها") },
+      ] },
       { type: "h2", id: "brass", text: L("Brass and bronze", "النحاس الأصفر والبرونز") },
       { type: "definitions", items: [
         { term: L("Honey", "هوني (Honey)"), text: L("Yellow brass scrap: plumbing fittings, valves and similar mixed yellow brass.", "خردة النحاس الأصفر: وصلات السباكة والصمامات وما يشبهها من النحاس الأصفر المختلط.") },
