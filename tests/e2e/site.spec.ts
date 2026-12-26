@@ -1060,6 +1060,15 @@ test('stacks wide tables into cards on phones, with nothing cut off', async ({ p
   }
 });
 
+test('keeps page text from showing through the phone action bar', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the bar replaces the contact launcher on phones only');
+  await page.goto('/materials/copper');
+  const bar = page.locator('.mobile-action-bar');
+  await expect(bar).toBeVisible();
+  // An opaque colour computes to rgb(); a see-through one keeps its alpha.
+  expect(await bar.evaluate((element) => getComputedStyle(element).backgroundColor)).toMatch(/^rgb\(/);
+});
+
 test('tells the process in the same four steps on every page', async ({ page }) => {
   for (const [path, steps] of [['/', '.process-grid > li'], ['/sell', '.pathway-steps li'], ['/process', '.process-stage'], ['/services/global-export', '.process-grid > li']]) {
     await page.goto(path);
