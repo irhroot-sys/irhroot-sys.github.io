@@ -18,9 +18,7 @@
   z-index: -1;
   background: var(--bar-bg);
   border-bottom: 1px solid rgba(255, 255, 255, .08);
-  transition: background var(--t-mid) var(--ease-std);
 }
-.site-header.is-scrolled::before { background: rgba(8, 31, 58, .96); }
 
 .primary-header {
   position: relative;
@@ -71,7 +69,7 @@ html[lang="ar"] .menu-button { letter-spacing: 0; text-transform: none; font-siz
 .brand-mark { width: 58px; height: 41px; flex: 0 0 auto; }
 .brand-wordmark { display: grid; gap: 4px; padding-inline-start: var(--s-3); border-inline-start: 1px solid rgba(255, 255, 255, .25); line-height: 1; }
 .brand-wordmark strong { color: var(--white); font-family: var(--font-brand); font-size: 18px; font-weight: 700; letter-spacing: .18em; }
-.brand-wordmark span[lang="ar"] { color: #C9D1D9; font-family: var(--family-arabic-heading); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.brand-wordmark span[lang="ar"] { color: #C9D1D9; font-family: "AALKC Kufi", var(--family-arabic); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .brand:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; }
 
 /* The mark assembles once on load: the A rises, the skyline grows, a band

@@ -8,6 +8,7 @@ import { useQuote } from "../context/QuoteContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
 import { photos } from "../data/photos.js";
+import { materialQuote } from "../lib/quoteContexts.js";
 
 // The three detail lines every material carries, in order.
 const SPEC_LABELS = ["Grade / form", "Specification", "Typical use"];
@@ -102,7 +103,7 @@ export function MaterialsPage() {
                   </dl>
                   <div className="product-actions">
                   <Link className="inline-action" to={`/materials/${id}`}>{t("Read the material guide")} <LuArrowRight className="directional-icon" /></Link>
-                  <button type="button" className="inline-action" onClick={() => openQuote({ kind: "material", contextId: id, service: name, title: "Request a spot quote", prompt: "Share the estimated quantity, condition, site location, and collection requirements." })}>
+                  <button type="button" className="inline-action" onClick={() => openQuote(materialQuote({ id, name }))}>
                     {t("Request a spot quote")} <LuArrowRight className="directional-icon" />
                   </button>
                   </div>

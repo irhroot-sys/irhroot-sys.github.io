@@ -10,6 +10,7 @@ import { QuoteContext } from "./context/QuoteContext.jsx";
 import { LanguageProvider, readLanguagePreference, useLanguage } from "./context/LanguageContext.jsx";
 import { findRoute, notFoundRoute, redirects } from "./routes.jsx";
 import { localizePath } from "./lib/i18n.js";
+import { pageQuote } from "./lib/quoteContexts.js";
 import { Redirect, RouterProvider, useLocation } from "./lib/router.jsx";
 
 function ScrollManager() {
@@ -60,8 +61,10 @@ function SiteApp() {
   const [quoteContext, setQuoteContext] = useState({ kind: "quote" });
   const returnFocusRef = useRef(null);
   const { t } = useLanguage();
+  const { route } = useLocation();
 
-  const openQuote = (context = {}) => {
+  // A button that names no subject takes the one of the page it is on.
+  const openQuote = (context = pageQuote(route)) => {
     returnFocusRef.current = document.activeElement;
     setQuoteContext({ kind: "quote", ...context });
     setQuoteOpen(true);
@@ -87,7 +90,8 @@ function SiteApp() {
         <Header />
         <main id="main-content"><PageRoutes /></main>
         <Footer />
-        <ContactDock />
+        {/* The Contact page is itself every channel and the form. */}
+        {route !== "/contact" && <ContactDock />}
         <MobileActionBar />
         {quoteOpen && <QuoteModal />}
       </div>

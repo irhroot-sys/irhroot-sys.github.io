@@ -1,5 +1,6 @@
 import { collectionTimings, materials } from "../data/siteContent.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { FormField } from "./FormField.jsx";
 
 export const MIXED_MATERIAL = "Mixed or other metals";
 
@@ -9,33 +10,33 @@ export const MIXED_MATERIAL = "Mixed or other metals";
 // A buyer's enquiry asks for the material only; quantity, destination and
 // timing go in the requirement text, because supply lots can exceed the
 // 1,000-tonne field and collection site and timing do not apply.
-export function QuoteDetailsFields({ defaultMaterial, variant = "supply" }) {
+export function QuoteDetailsFields({ defaultMaterial, variant = "supply", errors = {} }) {
   const { t } = useLanguage();
   const buying = variant === "buy";
   return (
     <>
       <div className="form-row">
-        <label>{t("Material")} <span className="field-status">{t("Optional")}</span>
+        <FormField label="Material">
           <select name="material" defaultValue={defaultMaterial || ""}>
             <option value="">{t("Select a material")}</option>
             {materials.map(({ id, name }) => <option key={id} value={name}>{t(name)}</option>)}
             <option value={MIXED_MATERIAL}>{t(MIXED_MATERIAL)}</option>
           </select>
-        </label>
-        {!buying && <label>{t("Estimated weight (tonnes)")} <span className="field-status">{t("Optional")}</span>
+        </FormField>
+        {!buying && <FormField label="Estimated weight (tonnes)" error={errors.weightTons}>
           <input name="weightTons" type="number" inputMode="decimal" min="0.1" max="1000" step="0.1" dir="ltr" />
-        </label>}
+        </FormField>}
       </div>
       {!buying && <div className="form-row">
-        <label>{t("Site location")} <span className="field-status">{t("Optional")}</span>
+        <FormField label="Site location">
           <input name="location" autoComplete="address-level2" maxLength="80" placeholder={t("e.g. Dammam 2nd Industrial City")} />
-        </label>
-        <label>{t("Collection timing")} <span className="field-status">{t("Optional")}</span>
+        </FormField>
+        <FormField label="Collection timing">
           <select name="timing" defaultValue="">
             <option value="">{t("Select timing")}</option>
             {collectionTimings.map((timing) => <option key={timing} value={timing}>{t(timing)}</option>)}
           </select>
-        </label>
+        </FormField>
       </div>}
     </>
   );

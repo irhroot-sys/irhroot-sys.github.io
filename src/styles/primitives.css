@@ -305,8 +305,14 @@ html[dir="ltr"] .register dd small[dir="rtl"] { text-align: left; }
 :is(.quote-modal, .contact-form) label > :is(input, select, textarea) { flex: 1 0 100%; }
 :is(.quote-modal, .contact-form) textarea { resize: vertical; min-height: 120px; }
 :is(.quote-modal, .contact-form) :is(input, select, textarea):hover { border-color: var(--field-border-hover); }
-/* A field the visitor has left invalid (not one they have not reached yet). */
-:is(.quote-modal, .contact-form) :is(input, select, textarea):user-invalid { border-color: var(--danger); }
+/* A field and its message. The message sits outside the label, so it is not
+   read as part of the field's name. */
+:is(.quote-modal, .contact-form) .field { margin: 0 0 var(--s-5); min-width: 0; }
+:is(.quote-modal, .contact-form) .field > label { margin: 0; }
+:is(.quote-modal, .contact-form) .field-error { display: flex; align-items: flex-start; gap: var(--s-2); margin: var(--s-2) 0 0; color: var(--danger-text); font-size: var(--fs-14); font-weight: 500; line-height: 1.5; }
+.field-error svg { flex: none; margin-top: 3px; font-size: 15px; }
+:is(.quote-modal, .contact-form) :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--danger); }
+.turnstile-area:focus { outline: none; }
 :is(.quote-modal, .contact-form) :is(input, select, textarea):disabled { color: var(--state-disabled-text); background: var(--state-disabled); cursor: not-allowed; }
 :is(.quote-modal, .contact-form) :is(input, select, textarea):focus {
   outline: none;

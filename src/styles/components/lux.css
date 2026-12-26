@@ -9,9 +9,9 @@
    ══════════════════════════════════════════════════════════════════════════ */
 .home-lux {
   --surface: var(--navy-950);
-  --surface-alt: #0A2646;
-  --surface-sunk: #0B2A4C;
-  --surface-plate: #0E335C;
+  --surface-alt: #0E335C;
+  --surface-sunk: #103862;
+  --surface-plate: #123E6E;
   --heading: #FFFFFF;
   --text-strong: #FFFFFF;
   --text: #C5D2E0;
@@ -126,13 +126,13 @@ html[lang="ar"] .showcase-tab { letter-spacing: 0; text-transform: none; font-si
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 31, 58, .92) 0%, rgba(8, 31, 58, .74) 40%, rgba(8, 31, 58, 0) 72%),
-    linear-gradient(0deg, rgba(8, 31, 58, .85) 0%, rgba(8, 31, 58, 0) 46%);
+    linear-gradient(90deg, rgba(11, 43, 78, .92) 0%, rgba(11, 43, 78, .74) 40%, rgba(11, 43, 78, 0) 72%),
+    linear-gradient(0deg, rgba(11, 43, 78, .85) 0%, rgba(11, 43, 78, 0) 46%);
 }
 [dir="rtl"] .showcase-media::after {
   background:
-    linear-gradient(270deg, rgba(8, 31, 58, .92) 0%, rgba(8, 31, 58, .74) 40%, rgba(8, 31, 58, 0) 72%),
-    linear-gradient(0deg, rgba(8, 31, 58, .85) 0%, rgba(8, 31, 58, 0) 46%);
+    linear-gradient(270deg, rgba(11, 43, 78, .92) 0%, rgba(11, 43, 78, .74) 40%, rgba(11, 43, 78, 0) 72%),
+    linear-gradient(0deg, rgba(11, 43, 78, .85) 0%, rgba(11, 43, 78, 0) 46%);
 }
 .showcase-copy { align-self: end; padding-block: var(--s-8) clamp(48px, 7vh, 88px); }
 .showcase-line { color: #A9C3DE; font-size: var(--fs-13); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
@@ -176,9 +176,9 @@ html[lang="ar"] .showcase-facts dt { letter-spacing: 0; text-transform: none; fo
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8, 31, 58, .92) 0%, rgba(8, 31, 58, .6) 35%, rgba(8, 31, 58, .1) 65%), linear-gradient(0deg, rgba(8, 31, 58, .6), rgba(8, 31, 58, 0) 40%);
+  background: linear-gradient(90deg, rgba(11, 43, 78, .92) 0%, rgba(11, 43, 78, .6) 35%, rgba(11, 43, 78, .1) 65%), linear-gradient(0deg, rgba(11, 43, 78, .6), rgba(11, 43, 78, 0) 40%);
 }
-[dir="rtl"] .yard-block-media::after { background: linear-gradient(270deg, rgba(8, 31, 58, .92) 0%, rgba(8, 31, 58, .6) 35%, rgba(8, 31, 58, .1) 65%), linear-gradient(0deg, rgba(8, 31, 58, .6), rgba(8, 31, 58, 0) 40%); }
+[dir="rtl"] .yard-block-media::after { background: linear-gradient(270deg, rgba(11, 43, 78, .92) 0%, rgba(11, 43, 78, .6) 35%, rgba(11, 43, 78, .1) 65%), linear-gradient(0deg, rgba(11, 43, 78, .6), rgba(11, 43, 78, 0) 40%); }
 .yard-block-copy { align-self: center; display: grid; justify-items: start; gap: var(--s-4); padding-block: var(--s-9); }
 .yard-block-kicker { color: #A9C3DE; font-size: var(--fs-13); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
 .yard-block h2 { max-width: 12ch; color: var(--white); font-family: var(--font-statement); font-size: clamp(2.6rem, 1rem + 4.6vw, 6rem); font-weight: 700; line-height: .92; text-transform: uppercase; }
@@ -193,9 +193,9 @@ html[lang="ar"] .yard-block-kicker { letter-spacing: 0; text-transform: none; fo
   .showcase-tab { font-size: var(--fs-13); letter-spacing: .08em; }
   .showcase-arrows { display: none; }
   .showcase-panel { min-height: 620px; }
-  .showcase-media::after, [dir="rtl"] .showcase-media::after { background: linear-gradient(0deg, rgba(8, 31, 58, .96) 0%, rgba(8, 31, 58, .82) 62%, rgba(8, 31, 58, .3) 100%); }
+  .showcase-media::after, [dir="rtl"] .showcase-media::after { background: linear-gradient(0deg, rgba(11, 43, 78, .96) 0%, rgba(11, 43, 78, .82) 62%, rgba(11, 43, 78, .3) 100%); }
   .showcase-facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
-  .yard-block-media::after, [dir="rtl"] .yard-block-media::after { background: linear-gradient(0deg, rgba(8, 31, 58, .95) 0%, rgba(8, 31, 58, .6) 55%, rgba(8, 31, 58, .2) 100%); }
+  .yard-block-media::after, [dir="rtl"] .yard-block-media::after { background: linear-gradient(0deg, rgba(11, 43, 78, .95) 0%, rgba(11, 43, 78, .6) 55%, rgba(11, 43, 78, .2) 100%); }
   .yard-block-copy { align-self: end; }
 }
 
@@ -227,7 +227,7 @@ html[lang="ar"] .yard-block-kicker { letter-spacing: 0; text-transform: none; fo
   padding: var(--s-6);
   color: #fff;
   text-decoration: none;
-  background: linear-gradient(160deg, rgba(14,51,92,.28), rgba(8, 31, 58,0) 60%);
+  background: linear-gradient(160deg, rgba(14,51,92,.28), rgba(11, 43, 78,0) 60%);
   transition: background-color .35s ease;
 }
 .knowledge-card::before {

@@ -7,6 +7,7 @@ import { ServiceCard } from "../components/Services.jsx";
 import { CtaBand } from "../components/CtaBand.jsx";
 import { PhoneNumber } from "../components/PhoneNumber.jsx";
 import { contactDetails, industries, services } from "../data/siteContent.jsx";
+import { serviceSteps } from "../data/serviceSteps.js";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
@@ -60,7 +61,9 @@ export function ServiceDetailPage({ slug }) {
         </aside>
       </section>
 
-      <ProcessSection />
+      {/* "Every stage in detail" follows a load we buy, so an export enquiry
+          does not link to it. */}
+      <ProcessSection steps={serviceSteps[slug]} more={slug !== "global-export"} />
 
       <section className="content-section container related-services" aria-labelledby="related-services-title">
         <SectionHeading id="related-services-title" eyebrow="Related services" title="Often combined with" compact />

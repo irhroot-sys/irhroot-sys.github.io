@@ -1,4 +1,5 @@
 import { L } from "../../lib/i18n.js";
+import { photos } from "../photos.js";
 
 // Three further guides (December 2026): identifying scrap metals, how scrap
 // is priced, and electrical equipment and transformer scrap. Same rules as
@@ -36,6 +37,12 @@ export const moreInsightBodies = {
         [L("[Brass](/materials/brass)", "[النحاس الأصفر](/materials/brass)"), L("None", "لا شيء"), L("Yellow to gold, heavy for its size; valves, fittings, plumbing.", "أصفر إلى ذهبي وثقيل بالنسبة لحجمه؛ صمامات ووصلات وتمديدات.")],
         [L("[Aluminium](/materials/aluminum)", "[الألمنيوم](/materials/aluminum)"), L("None", "لا شيء"), L("Light silver-grey and very light in the hand; white oxide; profiles, sheet, castings.", "رمادي فضي فاتح وخفيف جدًا في اليد؛ أكسيد أبيض؛ مقاطع وصفائح ومسبوكات.")],
         [L("Lead", "الرصاص"), L("None", "لا شيء"), L("Dull grey, very heavy and soft enough to mark; handle with gloves.", "رمادي باهت وثقيل جدًا وطري يمكن خدشه؛ يُتعامل معه بالقفازات.")],
+      ] },
+      { type: "figures", items: [
+        { ...photos.sortedCopper, caption: L("Copper: red-brown wherever the surface is clean", "النحاس: بني محمر حيثما كان السطح نظيفًا") },
+        { src: "/assets/materials/brass-bar-stock.webp", alt: L("Bundles of brass bar stock", "حزم من قضبان النحاس الأصفر"), caption: L("Brass: yellow to gold", "النحاس الأصفر: من الأصفر إلى الذهبي") },
+        { src: "/assets/materials/aluminium-profiles.webp", alt: L("Aluminium box-section profiles", "مقاطع ألمنيوم صندوقية"), caption: L("Aluminium: light silver-grey", "الألمنيوم: رمادي فضي فاتح") },
+        { ...photos.castMetal, caption: L("Cast metal: heavy, with a rough surface", "المعدن المصبوب: ثقيل وسطحه خشن") },
       ] },
       { type: "h2", id: "weight-and-surface", text: L("Weight, surface and fracture", "الوزن والسطح وشكل الكسر") },
       { type: "p", text: L(
@@ -125,8 +132,8 @@ export const moreInsightBodies = {
         "تؤثر قواعد التجارة أيضًا في الأسعار المحلية. فقد رُفع حظر قديم على تصدير الخردة المعدنية في مارس 2006، وتحدثت تقارير تجارية في فبراير 2024 عن رسم تصدير بنسبة 5% على بعض الخردة غير الحديدية، ومنها خردة النحاس. والقواعد تتغير، لذا ينبغي للمصدّرين التحقق من الوضع الحالي لدى هيئة الجمارك. والمزيد عن السوق في [صناعة الخردة المعدنية في المملكة العربية السعودية](/insights/saudi-arabia-scrap-metal-industry).",
       ) },
       { type: "note", title: L("At AALKC", "لدى أمانة الكلمة"), text: L(
-        "Estimates are non-binding until the material is inspected, graded and weighed; value is then confirmed from the grade and the certified weight. [Request a quote](/contact) with photos and an estimated quantity.",
-        "التقديرات غير ملزمة حتى تُفحص المادة وتُصنَّف وتُوزن، ثم تُؤكَّد القيمة بناءً على الدرجة والوزن المعتمد. [اطلب عرض سعر](/contact) مع صور وكمية تقديرية.",
+        "Estimates are non-binding until the material is inspected, graded and weighed; value is then confirmed from the grade and the certified weight. [Request a quote](/contact#quote) with photos and an estimated quantity.",
+        "التقديرات غير ملزمة حتى تُفحص المادة وتُصنَّف وتُوزن، ثم تُؤكَّد القيمة بناءً على الدرجة والوزن المعتمد. [اطلب عرض سعر](/contact#quote) مع صور وكمية تقديرية.",
       ) },
     ],
     faq: [
@@ -185,8 +192,8 @@ export const moreInsightBodies = {
         "بعد إزالة السوائل، تُفكَّك المعدات بحسب المعدن: فتذهب اللفائف النحاسية وقضبان التوصيل إلى درجات النحاس، ولفائف الألمنيوم وموصلاته إلى الألمنيوم، وقلوب الفولاذ الكهربائي والخزانات والهياكل إلى الحديد. وتُقشَّر الكابلات أو تُقطَّع وتُحبَّب لينفصل الموصل عن العازل بنظافة. ويمكن إعادة تدوير النحاس مرارًا دون أن يفقد خصائصه، ولهذا تُطلب الخردة الكهربائية النظيفة والمفصولة جيدًا بشدة.",
       ) },
       { type: "note", title: L("At AALKC", "لدى أمانة الكلمة"), text: L(
-        "AALKC works with the electrical and cabling sector and handles industrial dismantling. Share the equipment list, nameplates and any oil test results when you [request a quote](/contact).",
-        "تعمل أمانة الكلمة مع قطاع الكهرباء والكابلات وتتولى أعمال التفكيك الصناعي. شارك قائمة المعدات وبيانات لوحات التعريف وأي نتائج لاختبار الزيت عند [طلب عرض سعر](/contact).",
+        "AALKC works with the electrical and cabling sector and handles industrial dismantling. Share the equipment list, nameplates and any oil test results when you [request a quote](/contact#quote).",
+        "تعمل أمانة الكلمة مع قطاع الكهرباء والكابلات وتتولى أعمال التفكيك الصناعي. شارك قائمة المعدات وبيانات لوحات التعريف وأي نتائج لاختبار الزيت عند [طلب عرض سعر](/contact#quote).",
       ) },
     ],
     faq: [
@@ -201,11 +208,11 @@ export const moreInsightBodies = {
   "scrap-trade-names-glossary": {
     standfirst: L(
       "Barley, Berry, Candy, Honey, Zorba: scrap is bought and sold by one-word trade names. Most come from the specifications circular first published by the US Institute of Scrap Recycling Industries (now the Recycled Materials Association, ReMA), and they are used in contracts around the world. This glossary explains the names you are most likely to meet.",
-      "باركلي وبيري وكاندي وهوني وزوربا: تُباع الخردة وتُشترى بأسماء تجارية من كلمة واحدة. ومعظمها مأخوذ من نشرة المواصفات التي أصدرها معهد صناعات إعادة تدوير الخردة في الولايات المتحدة (جمعية المواد المعاد تدويرها ReMA حاليًا)، وتُستخدم في العقود حول العالم. يشرح هذا المسرد الأسماء التي يُرجَّح أن تصادفها.",
+      "بارلي وبيري وكاندي وهوني وزوربا: تُباع الخردة وتُشترى بأسماء تجارية من كلمة واحدة. ومعظمها مأخوذ من نشرة المواصفات التي أصدرها معهد صناعات إعادة تدوير الخردة في الولايات المتحدة (جمعية المواد المعاد تدويرها ReMA حاليًا)، وتُستخدم في العقود حول العالم. يشرح هذا المسرد الأسماء التي يُرجَّح أن تصادفها.",
     ),
     brief: [
       L("The specifications are internationally recognised guidelines; India, Australia and the United States require scrap shipments to align with them.", "المواصفات إرشادات معترف بها دوليًا، وتشترط الهند وأستراليا والولايات المتحدة أن تتوافق شحنات الخردة معها."),
-      L("Each name is shorthand for a product: Barley is bare bright copper wire, Honey is yellow brass, Zorba is shredded non-ferrous scrap that is mainly aluminium.", "كل اسم اختصار لمنتج: باركلي سلك نحاس لامع مكشوف، وهوني نحاس أصفر، وزوربا خردة غير حديدية مفرومة معظمها ألمنيوم."),
+      L("Each name is shorthand for a product: Barley is bare bright copper wire, Honey is yellow brass, Zorba is shredded non-ferrous scrap that is mainly aluminium.", "كل اسم اختصار لمنتج: بارلي سلك نحاس لامع مكشوف، وهوني نحاس أصفر، وزوربا خردة غير حديدية مفرومة معظمها ألمنيوم."),
       L("No. 1 and No. 2 copper differ in purity: No. 2 copper has a nominal 96% copper content, minimum 94%.", "يختلف النحاس رقم 1 عن رقم 2 في النقاء: إذ يحتوي النحاس رقم 2 على 96% نحاس اسميًا وبحد أدنى 94%."),
       L("A trade name is a starting point: buyer and seller still agree details such as wire gauge, attachments and moisture.", "الاسم التجاري نقطة بداية: إذ يتفق البائع والمشتري بعده على التفاصيل مثل مقاس السلك والملحقات والرطوبة."),
     ],
@@ -217,13 +224,13 @@ export const moreInsightBodies = {
       ) },
       { type: "h2", id: "copper", text: L("Copper", "النحاس") },
       { type: "table", caption: L("Common copper trade names", "الأسماء التجارية الشائعة للنحاس"), head: [L("Name", "الاسم"), L("Grade", "الدرجة"), L("In short", "باختصار")], rows: [
-        [L("Barley", "باركلي"), L("No. 1 copper wire (bare bright)", "سلك نحاس رقم 1 (لامع مكشوف)"), L("Bare, uncoated, unalloyed wire; the cleanest wire grade.", "سلك مكشوف غير مطلي وغير مخلوط؛ أنظف درجات الأسلاك.")],
-        [L("Berry", "بيري"), L("No. 1 copper wire", "سلك نحاس رقم 1"), L("Clean unalloyed wire and cable with no tin coating and no brittle, burnt wire.", "أسلاك وكابلات نظيفة غير مقصدرة وغير مخلوطة، خالية من الأسلاك المحترقة الهشة.")],
-        [L("Birch", "بيرش"), L("No. 2 copper wire", "سلك نحاس رقم 2"), L("Miscellaneous unalloyed wire, nominal 96% copper (minimum 94%).", "أسلاك متنوعة غير مخلوطة، 96% نحاس اسميًا (94% حدًا أدنى).")],
-        [L("Candy", "كاندي"), L("No. 1 heavy copper solids and tubing", "نحاس رقم 1 ثقيل صلب وأنابيب"), L("Clean unalloyed clippings, punchings, busbar and clean tubing.", "قصاصات ومخلفات ثقب وقضبان توصيل وأنابيب نظيفة غير مخلوطة.")],
-        [L("Cliff", "كليف"), L("No. 2 copper solids and tubing", "نحاس رقم 2 صلب وأنابيب"), L("Miscellaneous unalloyed copper, nominal 96% copper (minimum 94%).", "نحاس متنوع غير مخلوط، 96% نحاس اسميًا (94% حدًا أدنى).")],
-        [L("Clove / Cobra", "كلوف / كوبرا"), L("No. 1 / No. 2 copper wire nodules", "حبيبات أسلاك نحاس رقم 1 / رقم 2"), L("Chopped, granulated wire after the insulation is removed.", "أسلاك مقطعة ومحببة بعد إزالة العازل.")],
-        [L("Druid", "درويد"), L("Insulated copper wire scrap", "خردة أسلاك نحاس معزولة"), L("Wire still in its insulation; valued on its recoverable copper.", "أسلاك لا تزال في عازلها؛ تُقيَّم بالنحاس القابل للاسترداد منها.")],
+        [L("Barley", "بارلي (Barley)"), L("No. 1 copper wire (bare bright)", "سلك نحاس رقم 1 (لامع مكشوف)"), L("Bare, uncoated, unalloyed wire; the cleanest wire grade.", "سلك مكشوف غير مطلي وغير مخلوط؛ أنظف درجات الأسلاك.")],
+        [L("Berry", "بيري (Berry)"), L("No. 1 copper wire", "سلك نحاس رقم 1"), L("Clean unalloyed wire and cable with no tin coating and no brittle, burnt wire.", "أسلاك وكابلات نظيفة غير مقصدرة وغير مخلوطة، خالية من الأسلاك المحترقة الهشة.")],
+        [L("Birch", "بيرش (Birch)"), L("No. 2 copper wire", "سلك نحاس رقم 2"), L("Miscellaneous unalloyed wire, nominal 96% copper (minimum 94%).", "أسلاك متنوعة غير مخلوطة، 96% نحاس اسميًا (94% حدًا أدنى).")],
+        [L("Candy", "كاندي (Candy)"), L("No. 1 heavy copper solids and tubing", "نحاس رقم 1 ثقيل صلب وأنابيب"), L("Clean unalloyed clippings, punchings, busbar and clean tubing.", "قصاصات ومخلفات ثقب وقضبان توصيل وأنابيب نظيفة غير مخلوطة.")],
+        [L("Cliff", "كليف (Cliff)"), L("No. 2 copper solids and tubing", "نحاس رقم 2 صلب وأنابيب"), L("Miscellaneous unalloyed copper, nominal 96% copper (minimum 94%).", "نحاس متنوع غير مخلوط، 96% نحاس اسميًا (94% حدًا أدنى).")],
+        [L("Clove / Cobra", "كلوف / كوبرا (Clove / Cobra)"), L("No. 1 / No. 2 copper wire nodules", "حبيبات أسلاك نحاس رقم 1 / رقم 2"), L("Chopped, granulated wire after the insulation is removed.", "أسلاك مقطعة ومحببة بعد إزالة العازل.")],
+        [L("Druid", "درويد (Druid)"), L("Insulated copper wire scrap", "خردة أسلاك نحاس معزولة"), L("Wire still in its insulation; valued on its recoverable copper.", "أسلاك لا تزال في عازلها؛ تُقيَّم بالنحاس القابل للاسترداد منها.")],
       ] },
       { type: "p", text: L(
         "The pairs \"Berry/Candy\" (No. 1 copper) and \"Birch/Cliff\" (No. 2 copper) combine wire and solids of the same purity, and, with bare bright, are among the most traded copper scrap grades.",
@@ -231,21 +238,21 @@ export const moreInsightBodies = {
       ) },
       { type: "h2", id: "brass", text: L("Brass and bronze", "النحاس الأصفر والبرونز") },
       { type: "definitions", items: [
-        { term: L("Honey", "هوني"), text: L("Yellow brass scrap: plumbing fittings, valves and similar mixed yellow brass.", "خردة النحاس الأصفر: وصلات السباكة والصمامات وما يشبهها من النحاس الأصفر المختلط.") },
-        { term: L("Ebony", "إيبوني"), text: L("Composition or red brass, such as some valves and pipe fittings.", "النحاس الأحمر أو المركّب، مثل بعض الصمامات ووصلات الأنابيب.") },
-        { term: L("Ocean", "أوشن"), text: L("Mixed unsweated car radiators, with brass and copper.", "مشعّات سيارات مختلطة غير مذابة اللحام، تحتوي على النحاس الأصفر والنحاس.") },
+        { term: L("Honey", "هوني (Honey)"), text: L("Yellow brass scrap: plumbing fittings, valves and similar mixed yellow brass.", "خردة النحاس الأصفر: وصلات السباكة والصمامات وما يشبهها من النحاس الأصفر المختلط.") },
+        { term: L("Ebony", "إيبوني (Ebony)"), text: L("Composition or red brass, such as some valves and pipe fittings.", "النحاس الأحمر أو المركّب، مثل بعض الصمامات ووصلات الأنابيب.") },
+        { term: L("Ocean", "أوشن (Ocean)"), text: L("Mixed unsweated car radiators, with brass and copper.", "مشعّات سيارات مختلطة غير مذابة اللحام، تحتوي على النحاس الأصفر والنحاس.") },
       ] },
       { type: "h2", id: "aluminium", text: L("Aluminium", "الألمنيوم") },
       { type: "definitions", items: [
-        { term: L("Taint/Tabor", "تينت/تابور"), text: L("Clean mixed old alloy aluminium sheet of two or more alloys, free of foil, castings, screen wire and food or beverage containers.", "صفائح ألمنيوم قديمة نظيفة من سبيكتين أو أكثر، خالية من الرقائق والمسبوكات وأسلاك الشبك وعبوات الأطعمة والمشروبات.") },
-        { term: L("Tense", "تنس"), text: L("Mixed aluminium castings: clean cast parts, free of iron, brass, dirt and non-metallics, with limited oil and grease.", "مسبوكات ألمنيوم مختلطة: قطع مسبوكة نظيفة خالية من الحديد والنحاس الأصفر والأتربة والمواد غير المعدنية، مع حد للزيوت والشحوم.") },
-        { term: L("Zorba", "زوربا"), text: L("Shredded non-ferrous scrap, predominantly aluminium, mixed with other non-ferrous metals such as copper, zinc, lead and stainless steel. It comes from shredding cars and other mixed scrap.", "خردة غير حديدية مفرومة معظمها ألمنيوم، مختلطة بمعادن غير حديدية أخرى مثل النحاس والزنك والرصاص والفولاذ المقاوم للصدأ، وتأتي من فرم السيارات وخردة مختلطة أخرى.") },
-        { term: L("Twitch", "تويتش"), text: L("A cleaner aluminium product separated from shredded material, traded alongside Zorba and Tense.", "منتج ألمنيوم أنظف يُفصل من المواد المفرومة، ويُتداول إلى جانب زوربا وتنس.") },
+        { term: L("Taint/Tabor", "تينت/تابور (Taint/Tabor)"), text: L("Clean mixed old alloy aluminium sheet of two or more alloys, free of foil, castings, screen wire and food or beverage containers.", "صفائح ألمنيوم قديمة نظيفة من سبيكتين أو أكثر، خالية من الرقائق والمسبوكات وأسلاك الشبك وعبوات الأطعمة والمشروبات.") },
+        { term: L("Tense", "تنس (Tense)"), text: L("Mixed aluminium castings: clean cast parts, free of iron, brass, dirt and non-metallics, with limited oil and grease.", "مسبوكات ألمنيوم مختلطة: قطع مسبوكة نظيفة خالية من الحديد والنحاس الأصفر والأتربة والمواد غير المعدنية، مع حد للزيوت والشحوم.") },
+        { term: L("Zorba", "زوربا (Zorba)"), text: L("Shredded non-ferrous scrap, predominantly aluminium, mixed with other non-ferrous metals such as copper, zinc, lead and stainless steel. It comes from shredding cars and other mixed scrap.", "خردة غير حديدية مفرومة معظمها ألمنيوم، مختلطة بمعادن غير حديدية أخرى مثل النحاس والزنك والرصاص والفولاذ المقاوم للصدأ، وتأتي من فرم السيارات وخردة مختلطة أخرى.") },
+        { term: L("Twitch", "تويتش (Twitch)"), text: L("A cleaner aluminium product separated from shredded material, traded alongside Zorba and Tense.", "منتج ألمنيوم أنظف يُفصل من المواد المفرومة، ويُتداول إلى جانب زوربا وتنس.") },
       ] },
       { type: "h2", id: "other", text: L("Motors and mixed items", "المحركات والقطع المختلطة") },
       { type: "p", text: L(
         "Some names cover whole items rather than a single metal. Elmo, for example, is mixed electric motors, valued for their copper windings and steel. For what is inside electrical equipment, see [electrical equipment and transformer scrap](/insights/electrical-equipment-and-transformer-scrap).",
-        "تشمل بعض الأسماء قطعًا كاملة لا معدنًا واحدًا؛ فـ«إلمو» مثلًا تعني محركات كهربائية مختلطة تُقيَّم بلفائفها النحاسية وفولاذها. ولمعرفة ما بداخل المعدات الكهربائية، اطّلع على [خردة المعدات الكهربائية والمحولات](/insights/electrical-equipment-and-transformer-scrap).",
+        "تشمل بعض الأسماء قطعًا كاملة لا معدنًا واحدًا؛ فـ«إلمو» (Elmo) مثلًا تعني محركات كهربائية مختلطة تُقيَّم بلفائفها النحاسية وفولاذها. ولمعرفة ما بداخل المعدات الكهربائية، اطّلع على [خردة المعدات الكهربائية والمحولات](/insights/electrical-equipment-and-transformer-scrap).",
       ) },
       { type: "h2", id: "ferrous", text: L("Ferrous names", "أسماء الخردة الحديدية") },
       { type: "p", text: L(
@@ -253,12 +260,12 @@ export const moreInsightBodies = {
         "تُوصف الخردة الحديدية عادةً بالدرجة لا بالكلمة الرمزية: [فولاذ الصهر الثقيل](/materials/heavy-melt-steel) (HMS 1 وHMS 2، ويُتداول غالبًا خليطًا بنسبة 80:20)، والمفروم، والصفائح والهياكل، والرايش، و[حديد الزهر](/materials/cast-iron). والفروق مشروحة في [شرح درجات الخردة المعدنية](/insights/scrap-metal-grades-explained).",
       ) },
       { type: "note", title: L("At AALKC", "لدى أمانة الكلمة"), text: L(
-        "You do not need to know the trade name to sell. Send photos and a description and the grade is confirmed at inspection, before certified weighing. [Request a quote](/contact).",
-        "لا تحتاج إلى معرفة الاسم التجاري لتبيع. أرسل صورًا ووصفًا وستُؤكَّد الدرجة عند الفحص، قبل الوزن المعتمد. [اطلب عرض سعر](/contact).",
+        "You do not need to know the trade name to sell. Send photos and a description and the grade is confirmed at inspection, before certified weighing. [Request a quote](/contact#quote).",
+        "لا تحتاج إلى معرفة الاسم التجاري لتبيع. أرسل صورًا ووصفًا وستُؤكَّد الدرجة عند الفحص، قبل الوزن المعتمد. [اطلب عرض سعر](/contact#quote).",
       ) },
     ],
     faq: [
-      { question: L("What is the difference between Barley and Berry?", "ما الفرق بين باركلي وبيري؟"), answer: L("Both are No. 1 copper wire. Barley is bare bright: bare, uncoated and unalloyed. Berry is clean, untinned No. 1 wire and cable, with gauge agreed between buyer and seller.", "كلاهما سلك نحاس رقم 1. باركلي لامع مكشوف وغير مطلي وغير مخلوط، وبيري سلك وكابل رقم 1 نظيف غير مقصدر، ويُتفق على مقاسه بين البائع والمشتري.") },
+      { question: L("What is the difference between Barley and Berry?", "ما الفرق بين بارلي وبيري؟"), answer: L("Both are No. 1 copper wire. Barley is bare bright: bare, uncoated and unalloyed. Berry is clean, untinned No. 1 wire and cable, with gauge agreed between buyer and seller.", "كلاهما سلك نحاس رقم 1. بارلي لامع مكشوف وغير مطلي وغير مخلوط، وبيري سلك وكابل رقم 1 نظيف غير مقصدر، ويُتفق على مقاسه بين البائع والمشتري.") },
       { question: L("Is ISRI the same as ReMA?", "هل ISRI هو نفسه ReMA؟"), answer: L("Yes. The Institute of Scrap Recycling Industries now operates as the Recycled Materials Association, which publishes the circular.", "نعم. يعمل معهد صناعات إعادة تدوير الخردة الآن باسم جمعية المواد المعاد تدويرها، وهي التي تصدر النشرة.") },
     ],
     related: [

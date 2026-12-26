@@ -2,11 +2,12 @@ import { LuArrowRight } from "react-icons/lu";
 import { PageHero } from "../components/PageHero.jsx";
 import { SectionHeading } from "../components/SectionHeading.jsx";
 import { CtaBand } from "../components/CtaBand.jsx";
-import { industries, services } from "../data/siteContent.jsx";
+import { industries, materials as materialFamilies, services } from "../data/siteContent.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
 import { photos } from "../data/photos.js";
 
+const materialIds = Object.fromEntries(materialFamilies.map(({ name, id }) => [name, id]));
 const serviceTitles = Object.fromEntries(services.map((service) => [service.slug, service.title]));
 
 export function IndustriesPage() {
@@ -38,7 +39,7 @@ export function IndustriesPage() {
               <div className="industry-row-meta">
                 <div>
                   <h3>{t("Typical materials")}</h3>
-                  <ul className="chip-list">{materials.map((material) => <li key={material}><span>{t(material)}</span></li>)}</ul>
+                  <ul className="chip-list">{materials.map((material) => <li key={material}><Link to={`/materials/${materialIds[material]}`}>{t(material)}</Link></li>)}</ul>
                 </div>
                 <div>
                   <h3>{t("Relevant services")}</h3>

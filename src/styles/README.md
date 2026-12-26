@@ -12,7 +12,7 @@ The palette is the official logo, extended. Both scales sit on the mark's own hu
 | White / mist / frost | `--white`, `--mist`, `--frost` | `#FFFFFF`, `#F5F7FA`, `#E8EDF2` | Light grounds; sections alternate white and mist |
 | Signal on light | `--signal` (`--navy-500`) | `#2F5F91` | Links, active states, focus — 6.6:1 on white |
 | Ice / platinum (signal on navy) | `--signal-on-ink` (`--navy-300`), `--platinum` | `#A9C3DE`, `#D3DCE6` | Indices, hovers and highlights on navy |
-| Footer | `--navy-900`, `--navy-950` | `#0A2848`, `#081F3A` | Deepest surfaces — still navy, never near-black |
+| Footer | `--navy-900`, `--navy-950` | `#0C2F55`, `#0B2B4E` | Deepest surfaces — still navy, never near-black |
 
 - **No gold, copper or orange.** The yard's photographs already carry the warm metals; the interface stays in the logo's cool register and lets the material be the warmth.
 - **Primary action:** solid brand navy with white type on light ground; inverted (white, navy type) on navy. Hover lifts to `--navy-600` / `--navy-100`.

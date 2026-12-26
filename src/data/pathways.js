@@ -36,6 +36,13 @@ export const intents = [
   },
 ];
 
+// The quote each route opens, on its own page and in the homepage showcase.
+// Services has none: the visitor chooses the service in the form.
+export const ROUTE_QUOTES = {
+  sell: { service: "Scrap Purchasing", title: "Get a quote for your scrap", prompt: "Share the material, estimated quantity, condition and site location." },
+  buy: { kind: "buy", service: "Buy materials from AALKC", title: "Request supply", prompt: "Tell us the grade, quantity, destination and timing you need." },
+};
+
 export const sellGuide = {
   title: L("Sell your scrap", "بِع خردتك"),
   description: L(
@@ -60,13 +67,12 @@ export const sellGuide = {
     L("Explosive or radioactive items", "المواد المتفجرة أو المشعة"),
     L("Material whose ownership cannot be confirmed", "المواد التي لا يمكن تأكيد ملكيتها"),
   ],
+  // The same four steps as the homepage, the brand film and How we work.
   steps: [
-    { title: L("Send the details", "أرسل التفاصيل"), copy: L("Use the form, WhatsApp or a call. Photos speed up the first assessment.", "عبر النموذج أو واتساب أو اتصال، والصور تسرّع التقييم الأولي.") },
-    { title: L("First assessment", "التقييم الأولي"), copy: L("We reply with the next step and, where possible, an estimate based on current market conditions. Estimates are non-binding until the material is inspected and weighed.", "نرد بالخطوة التالية، ومع تقدير مبني على ظروف السوق الحالية متى أمكن. وتبقى التقديرات غير ملزمة حتى تُفحص المادة وتوزن.") },
-    { title: L("Collection or delivery", "الجمع أو التسليم"), copy: L("Roll-off containers from 10 to 40 yards or flatbed transport, placed and swapped on a schedule agreed with your site.", "حاويات سحب من 10 إلى 40 ياردة أو نقل مسطح، توضع وتُستبدل وفق جدول يُتفق عليه مع موقعك.") },
+    { title: L("Share the material", "شارك تفاصيل المادة"), copy: L("Use the form, WhatsApp or a call; photos speed up the first assessment. We reply with the next step and, where possible, an estimate, then agree collection in roll-off containers from 10 to 40 yards, flatbed transport, or your own delivery.", "عبر النموذج أو واتساب أو اتصال، والصور تسرّع التقييم الأولي. نرد بالخطوة التالية ومع تقدير متى أمكن، ثم نتفق على الجمع بحاويات سحب من 10 إلى 40 ياردة أو النقل المسطح أو التسليم من جهتك.") },
     { title: L("Inspection and grading", "الفحص والتصنيف"), copy: L("Every load is inspected for safety and graded, with laser and XRF-supported identification where alloys need confirming.", "تُفحص كل حمولة للسلامة وتُصنَّف، مع التعرّف المدعوم بالليزر وتقنية XRF عند الحاجة إلى التحقق من السبائك.") },
     { title: L("Certified weighing", "الوزن المعتمد"), copy: L("Accepted material is weighed on certified industrial scales through a documented process.", "توزن المواد المقبولة على موازين صناعية معتمدة ضمن إجراء موثّق.") },
-    { title: L("Value and payment", "القيمة والدفع"), copy: L("Value is confirmed from the grade and the certified weight, and the payment process agreed with you follows.", "تتأكد القيمة من الدرجة والوزن المعتمد، ثم تُستكمل إجراءات الدفع المتفق عليها معك.") },
+    { title: L("Commercial close-out", "إتمام المعاملة"), copy: L("Value is confirmed from the grade and the certified weight, and the payment process agreed with you follows. Until then, any estimate is non-binding.", "تتأكد القيمة من الدرجة والوزن المعتمد، ثم تُستكمل إجراءات الدفع المتفق عليها معك. وحتى ذلك الحين يبقى أي تقدير غير ملزم.") },
   ],
   faq: [
     { question: L("Is the estimate I receive final?", "هل التقدير الذي أتلقاه نهائي؟"), answer: L("No. Estimates are based on current market conditions and are non-binding until the material has been physically inspected and weighed.", "لا. التقديرات مبنية على ظروف السوق الحالية، وتبقى غير ملزمة حتى تُفحص المادة فعليًا وتوزن.") },
@@ -109,3 +115,11 @@ export const buyGuide = {
     { question: L("Do you supply buyers outside Saudi Arabia?", "هل تورّدون لمشترين خارج المملكة؟"), answer: L("Yes. Where a grade finds its best value abroad, AALKC coordinates supply to international foundries and mills — see [global export](/services/global-export). Trade reports in 2024 described a Saudi export duty on some non-ferrous scrap, so current export rules are confirmed for each grade.", "نعم. حين تجد الدرجة قيمتها الأفضل في الخارج، تنسّق أمانة الكلمة التوريد إلى المسابك والمصانع الدولية — اطّلع على [التصدير العالمي](/services/global-export). وقد تحدثت تقارير تجارية عام 2024 عن رسم تصدير سعودي على بعض الخردة غير الحديدية، لذا تُؤكَّد قواعد التصدير السارية لكل درجة.") },
   ],
 };
+
+// Questions from mills, foundries and traders, for the FAQ page: the two from
+// the Buy page, then what a buyer sends and how the material is checked.
+export const buyerQuestions = [
+  ...buyGuide.faq,
+  { question: L("What should a supply enquiry include?", "ماذا يتضمن طلب التوريد؟"), answer: L("The grade or specification, the quantity and whether it recurs, the destination, the timing, and your inspection, loading and documentation requirements. [Buy from AALKC](/buy) lists them.", "الدرجة أو المواصفة، والكمية وهل تتكرر، والوجهة، والتوقيت، ومتطلباتك للفحص والتحميل والمستندات. تجدها في صفحة [اشترِ من أمانة الكلمة](/buy).") },
+  { question: L("How is the quality confirmed before supply?", "كيف تُؤكَّد الجودة قبل التوريد؟"), answer: L("Every load is inspected and graded, with laser and XRF-supported identification for alloys, and weighed on certified industrial scales. The acceptance review is documented.", "تُفحص كل حمولة وتُصنَّف، مع التعرّف المدعوم بالليزر وتقنية XRF للسبائك، وتوزن على موازين صناعية معتمدة، وتُوثَّق مراجعة القبول.") },
+];

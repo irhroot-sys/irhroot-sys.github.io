@@ -95,6 +95,7 @@ html[dir="rtl"] .toc a { padding: 7px var(--s-4) 7px 0; }
 .guide-action { display: grid; gap: var(--s-4); padding-top: var(--s-5); border-top: 3px solid var(--metal); }
 .guide-action p { color: var(--text-muted); font-size: var(--fs-14); line-height: 1.55; }
 .guide-action .primary-button { width: 100%; }
+.guide-action-buy a { color: var(--navy-800); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Long-form body ──────────────────────────────────────────────────────
    17–19px General Sans at 1.72 on a 66-character measure. Headings are set a
@@ -178,6 +179,26 @@ html[dir="rtl"] .toc a { padding: 7px var(--s-4) 7px 0; }
 html[dir="rtl"] .longform-table :is(th, td) { padding: var(--s-4) 0 var(--s-4) var(--s-5); }
 .longform-table thead th { padding-block: var(--s-3); border-bottom-color: var(--rule-strong); color: var(--text-muted); font-size: var(--fs-13); font-weight: 600; white-space: nowrap; }
 .longform-table tbody th { min-width: 9rem; color: var(--text-strong); font-weight: 600; }
+
+/* Phones: a table of three or more columns does not fit, so each row becomes
+   a card headed by its first cell, every other cell under its column's name. */
+@media (max-width: 620px) {
+  .longform-table:has(thead th:nth-child(3)) table { min-width: 0; }
+  .longform-table:has(thead th:nth-child(3)) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .longform-table:has(thead th:nth-child(3)) :is(table, tbody, tr, th, td, caption) { display: block; width: auto; }
+  .longform-table:has(thead th:nth-child(3)) tbody tr { padding: var(--s-4) 0; border-bottom: 1px solid var(--rule-strong); }
+  .longform-table:has(thead th:nth-child(3)) tbody :is(th, td) { min-width: 0; padding: 0; border: 0; }
+  html[dir="rtl"] .longform-table:has(thead th:nth-child(3)) tbody :is(th, td) { padding: 0; }
+  .longform-table:has(thead th:nth-child(3)) tbody th { font-size: var(--fs-18); }
+  .longform-table:has(thead th:nth-child(3)) tbody td { margin-top: var(--s-3); }
+  .longform-table:has(thead th:nth-child(3)) td::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 600; }
+}
+
+/* Photographs inside an article, two to a row. */
+.longform-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+.longform-figures figure { margin: 0; }
+.longform-figures img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.longform-figures figcaption { margin-top: var(--s-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 1.5; }
 
 .longform-note {
   padding: var(--s-5) clamp(20px, 2.5vw, 32px);
@@ -358,7 +379,10 @@ html[dir="rtl"] .article-index-link:hover .directional-icon { translate: -4px 0;
 }
 .process-stage h3 { grid-column: 3 / span 4; font-size: var(--fs-32); }
 .process-stage-body { grid-column: 7 / span 6; display: grid; gap: var(--s-4); }
-.process-stage-body > p { color: var(--text); font-size: var(--fs-16); line-height: 1.7; }
+.process-part { display: grid; gap: var(--s-4); scroll-margin-top: calc(var(--header-h) + var(--s-5)); }
+.process-part + .process-part { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--rule); }
+.process-part h4 { font-size: var(--fs-18); }
+.process-part > p:first-of-type { color: var(--text); font-size: var(--fs-16); line-height: 1.7; }
 .process-stage-points { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); list-style: none; }
 .process-stage-points li { position: relative; padding-inline-start: 18px; color: var(--text-muted); font-size: var(--fs-14); }
 .process-stage-points li::before { content: ""; position: absolute; inset-inline-start: 0; top: .78em; width: 8px; height: 1px; background: var(--steel-700); }

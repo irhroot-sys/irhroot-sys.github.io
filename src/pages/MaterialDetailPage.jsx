@@ -7,6 +7,8 @@ import { findMaterial, guideLinks, materialMeta, resolveSources } from "../data/
 import { materialGuides } from "../data/knowledge/materials.js";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { materialQuote } from "../lib/quoteContexts.js";
+import { Link } from "../lib/router.jsx";
 
 // One page per material family: how it is graded, what lowers the grade and
 // where it goes next, with the material's register in the margin and a quote
@@ -17,13 +19,7 @@ export function MaterialDetailPage({ id }) {
   const { openQuote } = useQuote();
   const { t } = useLanguage();
 
-  const requestQuote = () => openQuote({
-    kind: "material",
-    contextId: id,
-    service: material.name,
-    title: "Request a spot quote",
-    prompt: "Share the estimated quantity, condition, site location, and collection requirements.",
-  });
+  const requestQuote = () => openQuote(materialQuote(material));
 
   return (
     <>
@@ -49,6 +45,11 @@ export function MaterialDetailPage({ id }) {
               <button type="button" className="primary-button" onClick={requestQuote}>
                 {t("Request a spot quote")} <LuArrowRight className="directional-icon" />
               </button>
+              {/* Mills and foundries read these guides too. */}
+              <p className="guide-action-buy">
+                {t({ en: "Need this material instead?", ar: "تحتاج إلى هذه المادة؟" })}{" "}
+                <Link to="/buy">{t({ en: "Buy it from AALKC", ar: "اشترِها من أمانة الكلمة" })}</Link>
+              </p>
             </div>
           )}
         />

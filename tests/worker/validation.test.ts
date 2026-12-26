@@ -37,6 +37,11 @@ describe('parseQuoteInput', () => {
     }
   });
 
+  it('accepts a request without an email, and still rejects a malformed one', () => {
+    for (const email of [undefined, '']) expect(parseQuoteInput({ ...validQuote, email }).email).toBeUndefined();
+    expect(() => parseQuoteInput({ ...validQuote, email: 'name@' })).toThrow(ValidationError);
+  });
+
   it('rejects unbounded quote weights and messages', () => {
     expect(() => parseQuoteInput({ ...validQuote, weightTons: 1001, message: 'short' })).toThrow(ValidationError);
   });

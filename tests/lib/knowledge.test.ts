@@ -59,7 +59,7 @@ describe('knowledge base', () => {
       const enLinks = [...en.matchAll(linkPattern)].map((match) => match[1]);
       const arLinks = [...ar.matchAll(linkPattern)].map((match) => match[1]);
       expect(arLinks, en).toEqual(enLinks);
-      for (const link of enLinks) expect(pages.has(link), `${link} in: ${en.slice(0, 60)}`).toBe(true);
+      for (const link of enLinks) expect(pages.has(link.split('#')[0]), `${link} in: ${en.slice(0, 60)}`).toBe(true);
     }
     const listed = [
       ...Object.values(materialGuides).flatMap((guide) => [

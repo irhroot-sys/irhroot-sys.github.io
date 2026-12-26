@@ -1,22 +1,45 @@
-import { useEffect, useRef, useState } from "react";
-import { LuArrowRight, LuCircleCheck, LuX } from "react-icons/lu";
+import { useEffect, useRef } from "react";
+import { FaWhatsapp } from "react-icons/fa";
+import { LuCircleCheck, LuX } from "react-icons/lu";
 import { services } from "../data/siteContent.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
-import { readQuoteDetails, submitEnquiry } from "../lib/enquiries.js";
+import { readQuoteDetails } from "../lib/enquiries.js";
+import { useEnquiryForm } from "../lib/useEnquiryForm.js";
 import { QuoteDetailsFields } from "./QuoteDetailsFields.jsx";
-import { Link } from "../lib/router.jsx";
-import { TurnstileWidget } from "./TurnstileWidget.jsx";
+import { FormField } from "./FormField.jsx";
+import { EnquiryFormEnd, PhotoHint, PhotoLink } from "./EnquiryFormParts.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 export function QuoteModal() {
   const { closeQuote, quoteContext } = useQuote();
-  const [status, setStatus] = useState("idle");
-  const [error, setError] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
   const modalRef = useRef(null);
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   const { t } = useLanguage();
   const buying = quoteContext.kind === "buy";
+  const material = quoteContext.kind === "material" ? quoteContext.service : undefined;
+  const preselected = material ?? quoteContext.defaultMaterial;
+  // The service is asked for only when the page that opened the dialog has
+  // not already set it.
+  const fields = ["name", "phone", "email", ...(quoteContext.service ? [] : ["service"]), "message", "weightTons", "consent"];
+  const enquiry = useEnquiryForm({
+    fields: buying ? fields.filter((name) => name !== "weightTons") : fields,
+    siteKey: turnstileSiteKey,
+    buildPayload: (formData) => ({
+      kind: quoteContext.kind || "quote",
+      contextId: quoteContext.contextId || "",
+      subject: quoteContext.title || "Website quote request",
+      name: formData.get("name"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      service: quoteContext.service || formData.get("service"),
+      message: formData.get("message"),
+      ...readQuoteDetails(formData),
+      consent: formData.get("consent") === "yes",
+      website: formData.get("website"),
+    }),
+  });
+  const { status, errors, reference } = enquiry;
 
   useEffect(() => {
     const modal = modalRef.current;
@@ -54,39 +77,7 @@ export function QuoteModal() {
 
     modal.addEventListener("keydown", trapFocus);
     return () => modal.removeEventListener("keydown", trapFocus);
-  }, [closeQuote, status]);
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setStatus("loading");
-    setError("");
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      await submitEnquiry({
-        kind: quoteContext.kind || "quote",
-        contextId: quoteContext.contextId || "",
-        subject: quoteContext.title || "Website quote request",
-        name: formData.get("name"),
-        company: formData.get("company"),
-        email: formData.get("email"),
-        phone: formData.get("phone"),
-        service: quoteContext.service || formData.get("service"),
-        message: formData.get("message"),
-        ...readQuoteDetails(formData),
-        consent: formData.get("consent") === "yes",
-        website: formData.get("website"),
-        turnstileToken,
-      });
-      form.reset();
-      setTurnstileToken("");
-      setStatus("success");
-    } catch (submissionError) {
-      setError(submissionError.message);
-      setStatus("error");
-    }
-  }
+  }, [closeQuote, status === "success"]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // quoteContext.title is an explicit static heading (e.g. the Materials
   // page's "Request a spot quote") and always wins when present. Otherwise,
@@ -123,10 +114,17 @@ export function QuoteModal() {
             <LuCircleCheck />
             <h2 id="quote-title">{t("Request received")}</h2>
             <p>{t("Thank you. Your reference has been saved and our team will contact you shortly.")}</p>
+            <div className="success-actions">
+            {!buying && (
+              <PhotoLink className="secondary-button" material={material} reference={reference}>
+                <FaWhatsapp aria-hidden="true" /> {t({ en: "Send photos on WhatsApp", ar: "أرسل الصور عبر واتساب" })}
+              </PhotoLink>
+            )}
             <button type="button" className="primary-button" onClick={closeQuote}>{t("Close")}</button>
+            </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form {...enquiry.formProps}>
             <h2 id="quote-title">{title}</h2>
             <p>{prompt}</p>
             {quoteContext.service && <div className="selected-context">{t("Regarding")} <strong>{t(quoteContext.service)}</strong></div>}
@@ -134,44 +132,32 @@ export function QuoteModal() {
                 folds away, so the dialog fits one screen. A material chosen
                 on the page that opened the dialog keeps the details open. */}
             <div className="form-row">
-              <label>{t("Full name")} <span className="field-status">{t("Required")}</span><input name="name" autoComplete="name" minLength="2" required /></label>
-              <label>{t("Phone")} <span className="field-status">{t("Required")}</span><input name="phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" required /></label>
+              <FormField label="Full name" required error={errors.name}><input name="name" autoComplete="name" /></FormField>
+              <FormField label="Phone" required error={errors.phone}><input name="phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" /></FormField>
             </div>
             <div className="form-row">
-              <label>{t("Email")} <span className="field-status">{t("Required")}</span><input name="email" type="email" autoComplete="email" required /></label>
+              <FormField label="Email" error={errors.email}><input name="email" type="email" dir="ltr" autoComplete="email" /></FormField>
               {!quoteContext.service && (
                 // No service is preselected: the visitor chooses one, so an
                 // enquiry is never filed under a service they did not pick.
-                <label>{t("Service")} <span className="field-status">{t("Required")}</span>
-                  <select name="service" defaultValue="" required>
+                <FormField label="Service" required error={errors.service}>
+                  <select name="service" defaultValue="">
                     <option value="" disabled>{t({ en: "Choose a service", ar: "اختر الخدمة" })}</option>
                     {services.map((service) => <option key={service.slug} value={service.title}>{t(service.title)}</option>)}
                   </select>
-                </label>
+                </FormField>
               )}
             </div>
-            <label>{t(buying ? "Requirement details" : "Material details")} <span className="field-status">{t("Required")}</span><textarea name="message" rows="3" minLength="10" maxLength="1800" required placeholder={t(buying ? "Grade or specification, quantity, destination, timing and inspection requirements" : "Material type, estimated quantity, condition, and site location")} /></label>
-            <details className="optional-details" open={quoteContext.kind === "material"}>
+            <FormField label={buying ? "Requirement details" : "Material details"} required error={errors.message}>
+              <textarea name="message" rows="3" maxLength="1800" placeholder={t(buying ? "Grade or specification, quantity, destination, timing and inspection requirements" : "Material type, estimated quantity, condition, and site location")} />
+            </FormField>
+            {!buying && <PhotoHint material={material} />}
+            <details className="optional-details" open={Boolean(preselected)}>
               <summary>{t("Add details (optional)")}</summary>
-              <label>{t("Company")} <span className="field-status">{t("Optional")}</span><input name="company" autoComplete="organization" /></label>
-              <QuoteDetailsFields defaultMaterial={quoteContext.kind === "material" ? quoteContext.service : undefined} variant={buying ? "buy" : "supply"} />
+              <FormField label="Company"><input name="company" autoComplete="organization" /></FormField>
+              <QuoteDetailsFields defaultMaterial={preselected} variant={buying ? "buy" : "supply"} errors={errors} />
             </details>
-            <label className="consent-field">
-              <input type="checkbox" name="consent" value="yes" required />
-              <span>{t("I consent to AALKC storing and using these details to respond to my request, as described in the")} <Link to="/privacy" onClick={closeQuote}>{t("Privacy Policy")}</Link>.</span>
-            </label>
-            <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex="-1" autoComplete="off" /></label>
-            {turnstileSiteKey ? (
-              <div className="turnstile-area">
-                <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} />
-              </div>
-            ) : (
-              <p className="form-notice">{t("Online submission is temporarily unavailable. Please email contact@aalkc.com.")}</p>
-            )}
-            {error && <div className="form-alert" role="alert">{error}</div>}
-            <button type="submit" className="primary-button submit-button" disabled={status === "loading" || !turnstileToken}>
-              {status === "loading" ? t("Sending…") : t("Send request")} <LuArrowRight className="directional-icon" />
-            </button>
+            <EnquiryFormEnd form={enquiry} siteKey={turnstileSiteKey} onPrivacy={closeQuote} />
           </form>
         )}
         </div>

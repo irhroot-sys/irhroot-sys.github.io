@@ -21,7 +21,7 @@ export interface MarketSnapshot {
 export interface QuoteInput {
   name: string;
   company?: string;
-  email: string;
+  email?: string;
   phone: string;
   message: string;
   material?: string;

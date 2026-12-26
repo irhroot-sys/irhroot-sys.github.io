@@ -23,6 +23,15 @@ describe('quote retention and notifications', () => {
     expect(JSON.stringify(email)).not.toContain('turnstile');
   });
 
+  it('notifies without a reply address when the visitor gave no email', () => {
+    const email = buildQuoteEmail({
+      id: 'quote-124', createdAt: '2026-01-01T00:00:00.000Z',
+      quote: { name: 'Seller', phone: '0551234567', message: 'Ten tonnes of rebar', consent: true },
+    });
+    expect(email.replyTo).toBeUndefined();
+    expect(email.text).toContain('Email: -');
+  });
+
   it('accepts only the quote action from an AALKC hostname', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ success: true, hostname: 'aalkc.com', action: 'quote_request' })));
     await expect(verifyTurnstile('token', 'secret')).resolves.toBe(true);

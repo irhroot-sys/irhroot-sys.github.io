@@ -42,8 +42,9 @@ export function parseQuoteInput(value: unknown): QuoteInput {
   const name = capture('name', () => text(input.name, 'name', 2, 100));
   const company = capture('company', () => text(input.company, 'company', 1, 120, false));
   const email = capture('email', () => {
-    const result = text(input.email, 'email', 3, 254)!;
-    if (!emailPattern.test(result)) throw new ValidationError({ email: 'Enter a valid email address' });
+    // Optional: the phone number is what the team replies to.
+    const result = text(input.email, 'email', 3, 254, false);
+    if (result !== undefined && !emailPattern.test(result)) throw new ValidationError({ email: 'Enter a valid email address' });
     return result;
   });
   const phone = capture('phone', () => {
@@ -73,7 +74,7 @@ export function parseQuoteInput(value: unknown): QuoteInput {
   if (Object.keys(fields).length) throw new ValidationError(fields);
 
   return {
-    name: name!, company, email: email!, phone: phone!, message: message!, material,
+    name: name!, company, email, phone: phone!, message: message!, material,
     weightTons, currency, marketSnapshotId, consent: true, turnstileToken: turnstileToken!,
   };
 }

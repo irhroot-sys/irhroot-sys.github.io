@@ -3,6 +3,10 @@ import { LuArrowUpRight } from "react-icons/lu";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { Link } from "../lib/router.jsx";
 import { LINK_PATTERN, plainText } from "../lib/i18n.js";
+import { QUOTE_LINK } from "../lib/quoteContexts.js";
+import { useQuote } from "../context/QuoteContext.jsx";
+import { ResponsiveImage } from "./ResponsiveImage.jsx";
+import { FIGURE_SIZES } from "../data/imageSizes.js";
 
 export { plainText };
 
@@ -16,14 +20,18 @@ export { plainText };
 
 export function RichText({ text }) {
   const { t } = useLanguage();
+  const { openQuote } = useQuote();
   const value = t(text) ?? "";
   const parts = [];
   let last = 0;
   for (const match of value.matchAll(LINK_PATTERN)) {
     if (match.index > last) parts.push(value.slice(last, match.index));
     const [, label, href] = match;
+    const opensQuote = href === QUOTE_LINK
+      ? { "aria-haspopup": "dialog", onClick: (event) => { event.preventDefault(); openQuote(); } }
+      : undefined;
     parts.push(href.startsWith("/")
-      ? <Link key={match.index} to={href}>{label}</Link>
+      ? <Link {...opensQuote} key={match.index} to={href}>{label}</Link>
       : <a key={match.index} href={href} target="_blank" rel="noopener noreferrer">{label}</a>);
     last = match.index + match[0].length;
   }
@@ -72,11 +80,22 @@ export function Blocks({ blocks }) {
                   <tr key={rowIndex}>
                     {row.map((cell, cellIndex) => cellIndex === 0
                       ? <th key={cellIndex} scope="row"><RichText text={cell} /></th>
-                      : <td key={cellIndex}><RichText text={cell} /></td>)}
+                      : <td key={cellIndex} data-label={t(block.head[cellIndex])}><RichText text={cell} /></td>)}
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        );
+      case "figures":
+        return (
+          <div key={index} className="longform-figures">
+            {block.items.map(({ src, alt, focus, caption }) => (
+              <figure key={src}>
+                <ResponsiveImage src={src} sizes={FIGURE_SIZES} alt={t(alt)} loading="lazy" decoding="async" style={focus ? { objectPosition: focus } : undefined} />
+                <figcaption>{t(caption)}</figcaption>
+              </figure>
+            ))}
           </div>
         );
       case "note":

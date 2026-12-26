@@ -4,4 +4,5 @@
 export const HOME_HERO_SIZES = "100vw";
 export const PAGE_HERO_SIZES = "(max-width: 900px) 100vw, 42vw";
 export const PLATE_SIZES = "(max-width: 900px) 100vw, 45vw";
+export const FIGURE_SIZES = "(max-width: 620px) 50vw, 340px";
 export const CARD_SIZES = "(max-width: 620px) 100vw, (max-width: 1020px) 50vw, 420px";

@@ -15,6 +15,7 @@ export function ProcessSection({
   surface = "surface-mist",
   more = true,
   headingAlign = "left",
+  steps = processSteps,
 }) {
   const { t } = useLanguage();
   return (
@@ -24,10 +25,10 @@ export function ProcessSection({
         <div className="method-track">
           <span className="scale-rule" aria-hidden="true" />
           <ol className="process-grid">
-            {processSteps.map((step) => (
-              <li key={step.number}>
+            {steps.map((step, index) => (
+              <li key={index}>
                 <span className="method-station" aria-hidden="true" />
-                <strong>{t("Step")} {step.number}</strong>
+                <strong>{t("Step")} {String(index + 1).padStart(2, "0")}</strong>
                 <h3>{t(step.title)}</h3>
                 <p>{t(step.copy)}</p>
               </li>

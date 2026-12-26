@@ -17,7 +17,7 @@ export function RecyclingFacts({ withLink = false }) {
           {recyclingFacts.map(({ figure, metal, copy, source }) => (
             <figure key={metal}>
               <span className="facts-metal">{t(metal)}</span>
-              <strong dir="auto">{t(figure)}</strong>
+              <strong><bdi>{t(figure)}</bdi></strong>
               <figcaption>
                 <p>{t(copy)}</p>
                 <small>{t("Source:")} {source}</small>

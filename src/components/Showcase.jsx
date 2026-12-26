@@ -3,7 +3,7 @@ import { LuArrowLeft, LuArrowRight, LuMapPin } from "react-icons/lu";
 import { Link } from "../lib/router.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useQuote } from "../context/QuoteContext.jsx";
-import { intents } from "../data/pathways.js";
+import { intents, ROUTE_QUOTES } from "../data/pathways.js";
 import { photos } from "../data/photos.js";
 import { contactDetails } from "../data/siteContent.jsx";
 import { ResponsiveImage } from "./ResponsiveImage.jsx";
@@ -99,8 +99,8 @@ export function RouteShowcase() {
             <div><dt>{t("You send")}</dt><dd>{t(route.send)}</dd></div>
           </dl>
           <div className="showcase-actions">
-            <Link className="primary-button" to={route.to}>{t({ en: "Discover more", ar: "اكتشف المزيد" })} <LuArrowRight className="directional-icon" /></Link>
-            <button type="button" className="inline-action" onClick={() => openQuote()}>{t("Request a quote")} <LuArrowRight className="directional-icon" /></button>
+            <button type="button" className="primary-button" onClick={() => openQuote(ROUTE_QUOTES[route.id])}>{t("Request a quote")} <LuArrowRight className="directional-icon" /></button>
+            <Link className="inline-action" to={route.to}>{t({ en: "Discover more", ar: "اكتشف المزيد" })} <LuArrowRight className="directional-icon" /></Link>
           </div>
         </div>
       </div>

@@ -36,7 +36,11 @@ export function AuctionsPage() {
 
   return (
     <>
-      <PageHero eyebrow="Auctions & tenders" title={auctionsGuide.heading} copy={auctionsGuide.standfirst} image={photo.src} alt={photo.alt} focus={photo.focus} trail={auctionsGuide.title} />
+      <PageHero eyebrow="Auctions & tenders" title={auctionsGuide.heading} copy={auctionsGuide.standfirst} image={photo.src} alt={photo.alt} focus={photo.focus} trail={auctionsGuide.title}>
+        <button type="button" className="primary-button" onClick={() => openQuote(INVITE)}>
+          {t(INVITE.title)} <LuArrowRight className="directional-icon" />
+        </button>
+      </PageHero>
 
       <section className="content-section container auction-scale-section" aria-labelledby="scale-title">
         <SectionHeading

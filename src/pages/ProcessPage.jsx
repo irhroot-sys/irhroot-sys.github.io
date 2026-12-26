@@ -11,12 +11,34 @@ import { photos } from "../data/photos.js";
 import { LoopVideo } from "../components/LoopVideo.jsx";
 import { processStepsFilm } from "../data/videos.js";
 
-// The stages are a true sequence — each depends on the one before — so this is
+// One part of a step: what happens, its points and where to read more. Its
+// title is dropped when it is the whole step and would only repeat it.
+function Stage({ stage: { id, title, copy, points, links }, titled }) {
+  const { t } = useLanguage();
+  return (
+    <div className="process-part" id={id}>
+      {titled && <h4>{t(title)}</h4>}
+      <p>{t(copy)}</p>
+      <ul className="process-stage-points">
+        {points.map((point, pointIndex) => <li key={pointIndex}>{t(point)}</li>)}
+      </ul>
+      {links?.length > 0 && (
+        <p className="process-stage-links">
+          {links.map(([to, label]) => (
+            <Link key={to} className="inline-action" to={to}>{t(label)} <LuArrowRight className="directional-icon" /></Link>
+          ))}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// The steps are a true sequence — each depends on the one before — so this is
 // the one place on the site where they are numbered.
 export function ProcessPage() {
   const { t } = useLanguage();
   const { title } = processMeta;
-  const { standfirst, brief, stages, downstream, faq } = processGuide;
+  const { standfirst, brief, steps, stages, downstream, faq } = processGuide;
   return (
     <>
       <PageHero
@@ -45,24 +67,14 @@ export function ProcessPage() {
 
       <section className="content-section surface-mist process-stages-section" aria-labelledby="stages-title">
         <div className="container">
-          <SectionHeading id="stages-title" eyebrow="The sequence" title="Seven stages, one documented record" copy="Every load follows the same order, so the value is set on what was actually delivered." />
+          <SectionHeading id="stages-title" eyebrow="The sequence" title="Four steps, one documented record" copy="Every load follows the same order, so the value is set on what was actually delivered." />
           <ol className="process-stages">
-            {stages.map(({ id, title: stageTitle, copy, points, links }, index) => (
-              <li className="process-stage" id={id} key={id}>
+            {steps.map(({ title: stepTitle, stages: stageIds }, index) => (
+              <li className="process-stage" key={index}>
                 <span className="process-stage-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{t(stageTitle)}</h3>
+                <h3>{t(stepTitle)}</h3>
                 <div className="process-stage-body">
-                  <p>{t(copy)}</p>
-                  <ul className="process-stage-points">
-                    {points.map((point, pointIndex) => <li key={pointIndex}>{t(point)}</li>)}
-                  </ul>
-                  {links?.length > 0 && (
-                    <p className="process-stage-links">
-                      {links.map(([to, label]) => (
-                        <Link key={to} className="inline-action" to={to}>{t(label)} <LuArrowRight className="directional-icon" /></Link>
-                      ))}
-                    </p>
-                  )}
+                  {stageIds.map((id) => <Stage key={id} stage={stages.find((stage) => stage.id === id)} titled={stageIds.length > 1} />)}
                 </div>
               </li>
             ))}
