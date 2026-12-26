@@ -366,10 +366,10 @@ export const frequentlyAskedQuestions = [
 ];
 
 export const processSteps = [
-  { number: "01", title: "Share the material", copy: "Provide the material type, estimated quantity, site location, and collection needs." },
-  { number: "02", title: "Inspection and grading", copy: "Our team reviews quality, safety, grade, logistics, and current market conditions." },
-  { number: "03", title: "Certified weighing", copy: "Accepted material is weighed through the documented industrial-scale process." },
-  { number: "04", title: "Commercial close-out", copy: "Final value and the agreed payment or collection process are completed." },
+  { title: "Share the material", copy: "Provide the material type, estimated quantity, site location, and collection needs." },
+  { title: "Inspection and grading", copy: "Our team reviews quality, safety, grade, logistics, and current market conditions." },
+  { title: "Certified weighing", copy: "Accepted material is weighed through the documented industrial-scale process." },
+  { title: "Commercial close-out", copy: "Final value and the agreed payment or collection process are completed." },
 ];
 
 export const companyServices = [
@@ -415,5 +415,5 @@ export const contactDetails = {
   addressLine2: "Dammam 32517, Eastern Province",
   addressCountry: "Kingdom of Saudi Arabia",
   address: "3508 Al Qatif 1, Unit 7260, Dammam 32517, Eastern Province, Kingdom of Saudi Arabia",
-  addressArabic: "القطيف ٣٥٠٨ ١، وحدة ٧٢٦٠، الدمام ٣٢٥١٧، المنطقة الشرقية، المملكة العربية السعودية",
+  addressArabic: "٣٥٠٨ القطيف ١، وحدة ٧٢٦٠، الدمام ٣٢٥١٧، المنطقة الشرقية، المملكة العربية السعودية",
 };

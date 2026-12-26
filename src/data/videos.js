@@ -13,7 +13,7 @@ export const operationsFilm = [
 
 // Hero kit: the metallic AALKC mark, 12 s loop.
 export const markFilm = [
-  { src: `${V}aalkc-mark-1280.mp4`, poster: `${V}aalkc-mark-1280.webp` },
+  { src: `${V}aalkc-mark-steel-1280.mp4`, poster: `${V}aalkc-mark-steel-1280.webp` },
 ];
 
 // Brand film, 29–47.6 s: the four steps with English and Arabic captions,

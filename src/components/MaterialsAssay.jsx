@@ -30,7 +30,6 @@ export function MaterialsAssay() {
             <li key={id}>
               <Link className="assay-tile" to={`/materials/${id}`} data-alloy={atomicNumber ? undefined : ""} data-code={code ? "" : undefined}>
                 <span className="assay-meta">
-                  <span dir="ltr">{atomicNumber ?? t("Alloy")}</span>
                   <span>{t(category)}</span>
                 </span>
                 <span className="assay-symbol" dir="ltr" aria-hidden="true">{code ?? symbol}</span>

@@ -9,7 +9,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 .sign-hero {
   --sign-navy: #0E335C;
-  --sign-deep: #0A2948;
+  --sign-deep: #0C2F55;
   --sign-steel: #7D8389;
   --sign-steel-light: #A3A9AF;
   --sign-pale: #F5F6F7;
@@ -290,9 +290,6 @@ html[dir="rtl"] .hero-ledger dd, html[dir="rtl"] .hero-ledger dd small { text-al
 }
 @media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
   .sign-band::before { animation: sign-drop 1s var(--ease-machine) .25s both; }
-}
-@media (max-width: 620px) and (max-height: 760px) {
-  .sign-lede { display: none; }
 }
 @media (max-width: 620px) {
   .sign-body { padding-block: var(--s-6) var(--s-5); row-gap: var(--s-4); }

@@ -60,7 +60,8 @@ async function createQuote(request: Request, env: Env) {
   await env.DB.prepare(`INSERT INTO quote_requests
     (id, name, company, email, phone, message, material, weight_tons, currency, market_snapshot_id, consent_at, created_at, expires_at, notification_status)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'queued')`)
-    .bind(id, input.name, input.company ?? null, input.email, input.phone, input.message,
+    // The email column is NOT NULL, so a request without one stores ''.
+    .bind(id, input.name, input.company ?? null, input.email ?? '', input.phone, input.message,
       input.material ?? null, input.weightTons ?? null, input.currency ?? null,
       input.marketSnapshotId ?? null, createdAt.toISOString(), createdAt.toISOString(), expiresAt.toISOString())
     .run();
@@ -86,7 +87,7 @@ export function buildQuoteEmail(message: QuoteNotification, to = 'contact@aalkc.
   const quote = message.quote;
   const text = [
     `Quote reference: ${message.id}`, `Name: ${quote.name}`, `Company: ${quote.company || '-'}`,
-    `Email: ${quote.email}`, `Phone: ${quote.phone}`, `Material: ${quote.material || '-'}`,
+    `Email: ${quote.email || '-'}`, `Phone: ${quote.phone}`, `Material: ${quote.material || '-'}`,
     `Weight: ${quote.weightTons ? `${quote.weightTons} tons` : '-'}`, `Currency: ${quote.currency || '-'}`,
     '', quote.message,
   ].join('\n');
@@ -162,7 +163,8 @@ export function notificationFromRow(row: StoredQuoteRow): QuoteNotification {
   return {
     id: row.id, createdAt: row.created_at,
     quote: {
-      name: row.name, email: row.email, phone: row.phone, message: row.message, consent: true,
+      name: row.name, phone: row.phone, message: row.message, consent: true,
+      ...(row.email ? { email: row.email } : {}),
       ...(row.company ? { company: row.company } : {}),
       ...(row.material ? { material: row.material } : {}),
       ...(row.weight_tons != null ? { weightTons: row.weight_tons } : {}),

@@ -179,10 +179,10 @@ test('uses the premium bilingual body fonts and interactive link states', async 
   }));
   // Arabic stacks lead with the Latin face (no Arabic glyphs), so Arabic
   // letters fall through to the Arabic face and digits stay Latin. Mawzoon
-  // sets only the footer signature; AALKC Kufi the statement, every other
-  // title and the reading.
-  expect(arabicFonts.statement).toMatch(/^"?futura-pt"?, "?AALKC Kufi/);
-  expect(arabicFonts.heading).toMatch(/^"?futura-pt"?, "?AALKC Kufi/);
+  // sets the statement and section titles; AALKC Kufi every smaller title
+  // and the reading.
+  expect(arabicFonts.statement).toMatch(/^"?futura-pt"?, "?mawzoon/);
+  expect(arabicFonts.heading).toMatch(/^"?futura-pt"?, "?mawzoon/);
   expect(arabicFonts.title).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);
   expect(arabicFonts.body).toMatch(/^"?futura-pt"?, "?General Sans"?, "?AALKC Kufi/);
   await page.evaluate(() => document.fonts.ready);
@@ -267,7 +267,7 @@ test('isolates phone numerals and flips only directional icons in RTL', async ({
     expect(phone.text).toBe('+966 55 181 1700');
   }
 
-  const arabicAddress = 'القطيف ٣٥٠٨ ١، وحدة ٧٢٦٠، الدمام ٣٢٥١٧، المنطقة الشرقية، المملكة العربية السعودية';
+  const arabicAddress = '٣٥٠٨ القطيف ١، وحدة ٧٢٦٠، الدمام ٣٢٥١٧، المنطقة الشرقية، المملكة العربية السعودية';
   await expect(page.getByText(arabicAddress, { exact: true })).toHaveCount(0);
 
   const englishTransforms = await page.locator('.directional-icon').evaluateAll((elements) => elements
@@ -319,7 +319,7 @@ test('routes each kind of visitor from the homepage to their own page', async ({
   await expect(page.getByRole('heading', { level: 1, name: 'Sell your scrap to AALKC.' })).toBeVisible();
   await expect(page.locator('.material-index a')).toHaveCount(8);
   await expect(page.locator('.pathway-checklist.is-excluded li')).toHaveCount(3);
-  await expect(page.locator('.pathway-steps li')).toHaveCount(6);
+  await expect(page.locator('.pathway-steps li')).toHaveCount(4);
   // The other two routes are offered at the foot of the page, not this one.
   await expect(page.locator('.pathways .pathway')).toHaveCount(2);
   await expect(page.locator('.pathways')).not.toContainText('Sell scrap');
@@ -982,12 +982,88 @@ test('folds optional enquiry details so the quote dialog fits one screen', async
   await expect(details).not.toHaveAttribute('open', /.*/);
   await expect(dialog.locator('input[name="company"]')).toBeHidden();
   for (const name of ['name', 'phone', 'email', 'message']) await expect(dialog.locator(`[name="${name}"]`), name).toBeVisible();
-  // Keyboard users move from the message to the summary, never to hidden fields.
+  // Keyboard users move from the message to the photo link and the summary,
+  // never to hidden fields.
   await dialog.locator('textarea[name="message"]').focus();
+  await page.keyboard.press('Tab');
+  await expect(dialog.locator('.form-photo-hint a')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(details.locator('summary')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(dialog.locator('input[name="consent"]')).toBeFocused();
   await details.locator('summary').click();
   await expect(dialog.locator('input[name="company"]')).toBeVisible();
+});
+
+test('says what is missing under each field instead of greying out Send', async ({ page }) => {
+  await page.goto('/sell');
+  await page.locator('.pathway-actions').getByRole('button', { name: 'Get a quote' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Send them on WhatsApp');
+  const send = dialog.getByRole('button', { name: 'Send request' });
+  await expect(send).toBeEnabled();
+  await send.click();
+  for (const name of ['name', 'phone', 'message', 'consent']) {
+    const field = dialog.locator(`[name="${name}"]`);
+    await expect(field, name).toHaveAttribute('aria-invalid', 'true');
+    const message = await field.getAttribute('aria-describedby');
+    await expect(dialog.locator(`[id="${message}"]`), name).toBeVisible();
+  }
+  await expect(dialog.locator('[name="name"]')).toBeFocused();
+  // The email is optional, but a wrong one is explained in words.
+  const email = dialog.locator('[name="email"]');
+  await expect(email).not.toHaveAttribute('aria-invalid', 'true');
+  await email.fill('name@');
+  await email.blur();
+  await expect(dialog.locator('.field', { has: page.locator('[name="email"]') }).locator('.field-error')).toContainText('name@company.com');
+  await email.fill('');
+  await expect(email).not.toHaveAttribute('aria-invalid', 'true');
+});
+
+test('opens the quote form already knowing the page\'s material', async ({ page, isMobile }) => {
+  await page.goto('/materials/copper');
+  if (isMobile) {
+    await page.locator('.guide-main').scrollIntoViewIfNeeded();
+    await page.locator('.mobile-action.is-primary').click();
+  } else {
+    await page.locator('.header-quote').click();
+  }
+  await expect(page.getByRole('dialog').locator('[name="material"]')).toHaveValue('Copper');
+
+  // A quote link inside an article opens the form in place.
+  await page.goto('/insights/electrical-equipment-and-transformer-scrap');
+  await page.locator('.longform-note a[aria-haspopup="dialog"]').click();
+  await expect(page).toHaveURL(/transformer-scrap$/);
+  await expect(page.getByRole('dialog').locator('[name="material"]')).toHaveValue('Mixed or other metals');
+});
+
+test('keeps the message and both routes on a short phone\'s first screen', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 375, height: 600 });
+  for (const path of ['/', '/ar']) {
+    await page.goto(path);
+    for (const selector of ['.sign-lede', '.hero-path.is-sell', '.hero-path.is-buy']) {
+      const box = await page.locator(selector).boundingBox();
+      expect(box!.y + box!.height, `${path} ${selector}`).toBeLessThanOrEqual(600);
+    }
+  }
+});
+
+test('stacks wide tables into cards on phones, with nothing cut off', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout');
+  for (const path of ['/materials/copper', '/ar/insights/scrap-trade-names-glossary']) {
+    await page.goto(path);
+    const table = page.locator('.longform-table').first();
+    expect(await table.evaluate((element) => element.scrollWidth - element.clientWidth), path).toBeLessThanOrEqual(0);
+    await expect(table.locator('tbody tr').first().locator('td').last()).toBeVisible();
+  }
+});
+
+test('tells the process in the same four steps on every page', async ({ page }) => {
+  for (const [path, steps] of [['/', '.process-grid > li'], ['/sell', '.pathway-steps li'], ['/process', '.process-stage'], ['/services/global-export', '.process-grid > li']]) {
+    await page.goto(path);
+    await expect(page.locator(steps), path).toHaveCount(4);
+  }
+  await expect(page.locator('.process-grid')).toContainText('Confirm availability');
 });

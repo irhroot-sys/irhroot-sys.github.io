@@ -1,48 +1,36 @@
-import { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import { LuArrowRight, LuCircleCheck } from "react-icons/lu";
-import { readQuoteDetails, submitEnquiry } from "../lib/enquiries.js";
+import { readQuoteDetails } from "../lib/enquiries.js";
+import { useEnquiryForm } from "../lib/useEnquiryForm.js";
 import { QuoteDetailsFields } from "./QuoteDetailsFields.jsx";
-import { Link } from "../lib/router.jsx";
-import { TurnstileWidget } from "./TurnstileWidget.jsx";
+import { FormField } from "./FormField.jsx";
+import { EnquiryFormEnd, PhotoLink } from "./EnquiryFormParts.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
+const FIELDS = ["name", "phone", "email", "message", "weightTons", "consent"];
+const SUBJECTS = ["General enquiry", "Scrap metal trading", "Construction materials", "Machinery and equipment", "Container service", "Industrial demolition", "Heavy logistics", "Metal sorting", "Global export"];
+
 export function EnquiryForm() {
-  const [status, setStatus] = useState("idle");
-  const [error, setError] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
   const { t } = useLanguage();
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    setStatus("loading");
-    setError("");
-
-    try {
-      await submitEnquiry({
-        kind: "contact",
-        subject: formData.get("subject"),
-        name: formData.get("name"),
-        company: formData.get("company"),
-        email: formData.get("email"),
-        phone: formData.get("phone"),
-        service: formData.get("subject"),
-        message: formData.get("message"),
-        ...readQuoteDetails(formData),
-        consent: formData.get("consent") === "yes",
-        website: formData.get("website"),
-        turnstileToken,
-      });
-      form.reset();
-      setTurnstileToken("");
-      setStatus("success");
-    } catch (submissionError) {
-      setError(submissionError.message);
-      setStatus("error");
-    }
-  }
+  const enquiry = useEnquiryForm({
+    fields: FIELDS,
+    siteKey: turnstileSiteKey,
+    buildPayload: (formData) => ({
+      kind: "contact",
+      subject: formData.get("subject"),
+      name: formData.get("name"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      service: formData.get("subject"),
+      message: formData.get("message"),
+      ...readQuoteDetails(formData),
+      consent: formData.get("consent") === "yes",
+      website: formData.get("website"),
+    }),
+  });
+  const { status, errors, reference, reset } = enquiry;
 
   if (status === "success") {
     return (
@@ -50,44 +38,32 @@ export function EnquiryForm() {
         <LuCircleCheck />
         <h2>{t("Message received")}</h2>
         <p>{t("Your enquiry has been saved. Our team will respond using the contact details you provided.")}</p>
-        <button type="button" className="inline-action" onClick={() => setStatus("idle")}>{t("Send another message")} <LuArrowRight className="directional-icon" /></button>
+        <PhotoLink className="inline-action" reference={reference}><FaWhatsapp aria-hidden="true" /> {t({ en: "Send photos on WhatsApp", ar: "أرسل الصور عبر واتساب" })}</PhotoLink>
+        <button type="button" className="inline-action" onClick={reset}>{t("Send another message")} <LuArrowRight className="directional-icon" /></button>
       </div>
     );
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" {...enquiry.formProps}>
       <div className="form-row">
-        <label>{t("Full name")} <span className="field-status">{t("Required")}</span><input name="name" autoComplete="name" minLength="2" required /></label>
-        <label>{t("Company")} <span className="field-status">{t("Optional")}</span><input name="company" autoComplete="organization" /></label>
+        <FormField label="Full name" required error={errors.name}><input name="name" autoComplete="name" /></FormField>
+        <FormField label="Company"><input name="company" autoComplete="organization" /></FormField>
       </div>
       <div className="form-row">
-        <label>{t("Email")} <span className="field-status">{t("Required")}</span><input name="email" type="email" autoComplete="email" required /></label>
-        <label>{t("Phone")} <span className="field-status">{t("Required")}</span><input name="phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" required /></label>
+        <FormField label="Phone" required error={errors.phone}><input name="phone" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" /></FormField>
+        <FormField label="Email" error={errors.email}><input name="email" type="email" dir="ltr" autoComplete="email" /></FormField>
       </div>
       <label>{t("Subject")}
         <select name="subject" defaultValue="General enquiry">
-          {["General enquiry", "Scrap metal trading", "Construction materials", "Machinery and equipment", "Container service", "Industrial demolition", "Heavy logistics", "Metal sorting", "Global export"].map((option) => <option key={option} value={option}>{t(option)}</option>)}
+          {SUBJECTS.map((option) => <option key={option} value={option}>{t(option)}</option>)}
         </select>
       </label>
-      <QuoteDetailsFields />
-      <label>{t("How can we help?")} <span className="field-status">{t("Required")}</span><textarea name="message" rows="6" minLength="10" maxLength="1800" required placeholder={t("Describe the materials, estimated quantity, and site location.")} /></label>
-      <label className="consent-field">
-        <input type="checkbox" name="consent" value="yes" required />
-        <span>{t("I consent to AALKC storing and using these details to respond to my request, as described in the")} <Link to="/privacy">{t("Privacy Policy")}</Link>.</span>
-      </label>
-      <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex="-1" autoComplete="off" /></label>
-      {turnstileSiteKey ? (
-        <div className="turnstile-area">
-          <TurnstileWidget siteKey={turnstileSiteKey} onToken={setTurnstileToken} />
-        </div>
-      ) : (
-        <p className="form-notice">{t("Online submission is temporarily unavailable. Please email contact@aalkc.com.")}</p>
-      )}
-      {error && <div className="form-alert" role="alert">{error}</div>}
-      <button type="submit" className="primary-button submit-button" disabled={status === "loading" || !turnstileToken}>
-        {status === "loading" ? t("Sending…") : t("Send request")} <LuArrowRight className="directional-icon" />
-      </button>
+      <QuoteDetailsFields errors={errors} />
+      <FormField label="How can we help?" required error={errors.message}>
+        <textarea name="message" rows="6" maxLength="1800" placeholder={t("Describe the materials, estimated quantity, and site location.")} />
+      </FormField>
+      <EnquiryFormEnd form={enquiry} siteKey={turnstileSiteKey} />
     </form>
   );
 }

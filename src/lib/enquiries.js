@@ -1,3 +1,5 @@
+import { latinDigits } from "./enquiryValidation.js";
+
 const MESSAGE_LIMIT = 2000;
 
 // Location, timing and what the enquiry concerns travel inside the message,
@@ -39,8 +41,8 @@ export async function submitEnquiry(payload, { signal } = {}) {
     body: JSON.stringify({
       name: payload.name,
       company: payload.company || undefined,
-      email: payload.email,
-      phone: payload.phone,
+      email: String(payload.email ?? "").trim() || undefined,
+      phone: latinDigits(payload.phone).trim(),
       message: composeEnquiryMessage(payload),
       material: payload.material || payload.service || payload.subject || undefined,
       weightTons: payload.weightTons,
@@ -54,11 +56,12 @@ export async function submitEnquiry(payload, { signal } = {}) {
   try {
     result = await response.json();
   } catch {
-    result = { error: "The server returned an unexpected response." };
+    result = {};
   }
 
   if (!response.ok) {
-    throw new Error(result.error || "We could not send your enquiry. Please try again.");
+    // The form turns the code into words; `fields` names what was rejected.
+    throw Object.assign(new Error(result.error || "request_failed"), { code: result.error, fields: result.fields });
   }
 
   return result;

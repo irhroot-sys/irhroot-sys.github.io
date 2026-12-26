@@ -44,8 +44,8 @@
   /* ── Navy scale (hue of logo #0E335C) ──────────────────────────────────
      Dark surfaces are true navy, never near-black: the deepest step used
      for a surface is still unmistakably the brand colour. */
-  --navy-950: #081F3A;         /* utility strip, footer base */
-  --navy-900: #0A2848;         /* footer — 14.9:1 with white */
+  --navy-950: #0B2B4E;         /* page ground on navy, header, footer base — 14.2:1 with white */
+  --navy-900: #0C2F55;         /* footer — 13.5:1 with white */
   --navy-800: #0E335C;         /* BRAND NAVY — 12.8:1 on white */
   --navy-700: #123E6E;         /* raised navy, panels on navy */
   --navy-600: #1A4E86;         /* primary action hover — 8.5:1 with white */
@@ -152,10 +152,10 @@
        · Measured — Futura PT Book / Medium / Demi (Adobe Fonts) for reading,
          interface and labels.
        · Arabic — Mawzoon (Adobe Fonts), a heavy square Kufic, for the
-         footer signature and the About page name only; AALKC Kufi
-         (office typeface, Noto Kufi Arabic) for the homepage statement,
-         every other title and reading, where legibility matters more than
-         display character.
+         homepage statement, page and section titles and the company name;
+         AALKC Kufi (office typeface, Noto Kufi Arabic) for every smaller
+         title and reading, where legibility matters more than display
+         character.
      The AALKC capitals are reserved for brand moments (the homepage
      statement, the wordmark and the footer signature); page titles use
      Futura PT like every other sentence-case heading.
@@ -176,10 +176,12 @@
      Arabic letters fall through to the Arabic face, while digits, codes and
      Latin names inside Arabic text stay in the Latin face. */
   --family-arabic-display: "sweet-square-pro", "mawzoon", "AALKC Kufi", Tahoma, sans-serif;
-  /* The Arabic homepage statement: AALKC Kufi Bold, the face of every other
-     Arabic title, so the headline and the page speak with one voice. Futura
-     leads only for the Latin full stop and spaces. */
-  --family-arabic-statement: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
+  /* The large Arabic headings (the homepage statement, page and section
+     titles): Mawzoon, the angular Kufic of the company name on the About
+     page, wherever English uses the AALKC capitals. Smaller titles and text
+     stay in AALKC Kufi, which is easier to read at size. Futura leads only
+     for the Latin full stop and spaces. */
+  --family-arabic-statement: "futura-pt", "mawzoon", "AALKC Kufi", Tahoma, sans-serif;
   --family-arabic-heading: "futura-pt", "AALKC Kufi", Tahoma, sans-serif;
   --family-arabic: "futura-pt", "General Sans", "AALKC Kufi", Tahoma, sans-serif;
 
@@ -272,8 +274,8 @@
      Square corners throughout: steel is cut, not moulded. Depth comes from
      hairlines and the navy/white contrast, so shadows are rare and soft. */
   --radius: 0px;
-  --shadow-float: 0 24px 56px -24px rgba(8, 31, 58, .5);
-  --shadow-panel: 0 40px 90px -36px rgba(8, 31, 58, .55), 0 2px 6px rgba(8, 31, 58, .06);
+  --shadow-float: 0 24px 56px -24px rgba(11, 43, 78, .5);
+  --shadow-panel: 0 40px 90px -36px rgba(11, 43, 78, .55), 0 2px 6px rgba(11, 43, 78, .06);
   --shadow-header: 0 1px 0 var(--rule), 0 12px 32px -24px rgba(14, 51, 92, .35);
 
   /* ── Motion ────────────────────────────────────────────────────────────── */
@@ -302,8 +304,8 @@
 
 /* ── Arabic ────────────────────────────────────────────────────────────────
    The same roles, calibrated for Arabic rather than copied from the Latin:
-   AALKC Kufi for the statement, titles and reading (Mawzoon only for the
-   footer signature), taller leading for ascenders and dots, and no tracking, because
+   Mawzoon for the statement and large titles, AALKC Kufi for smaller titles
+   and reading, taller leading for ascenders and dots, and no tracking, because
    Arabic letters join. Set on any element with lang="ar", so a whole Arabic
    page and an Arabic phrase on an English page follow the same rules. */
 [lang="ar"] {

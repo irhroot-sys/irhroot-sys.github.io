@@ -220,6 +220,7 @@ html[lang="ar"] .facts-grid strong { letter-spacing: 0; }
 /* ── FAQ ───────────────────────────────────────────────────────────────── */
 .faq-section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 .faq-section > .section-heading { position: sticky; top: calc(var(--header-h) + var(--s-5)); grid-column: 1 / span 4; grid-template-columns: minmax(0, 1fr); }
+.faq-section > .faq-column { grid-column: 5 / -1; min-width: 0; }
 .faq-section > .section-heading h2 { font-size: var(--fs-44); }
 .faq-section > .section-heading p { grid-column: 1; margin-top: var(--s-4); font-size: var(--fs-16); }
 .faq-list { grid-column: 6 / span 7; border-top: 1px solid var(--rule-strong); }

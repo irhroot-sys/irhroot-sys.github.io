@@ -11,7 +11,7 @@ import { LoopVideo } from "./LoopVideo.jsx";
 // measure and the photograph runs from the header to the edge of the screen
 // beside it, so every page opens on the yard itself while the homepage's
 // navy statement stays the one dark opening on the site.
-export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, parent, video }) {
+export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, parent, video, children }) {
   const { route } = useLocation();
   const heroFilm = video || pageFilms[route];
   const { t } = useLanguage();
@@ -27,6 +27,7 @@ export function PageHero({ eyebrow, title, copy, image, alt, focus, trail, paren
           {eyebrow && <span className="page-kicker">{t(eyebrow)}</span>}
           <h1 id="page-title">{keepHyphenated(t(title))}</h1>
           <p>{t(copy)}</p>
+          {children && <div className="page-hero-actions on-ink">{children}</div>}
         </div>
         <figure className="page-hero-plate">
           <div className="page-hero-media">

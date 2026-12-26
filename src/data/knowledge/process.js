@@ -10,10 +10,18 @@ export const processGuide = {
     "تمر كل حمولة بالتسلسل الموثّق نفسه، والترتيب مهم: تُفحص المادة وتُصنَّف قبل وزنها، ليتبع السعر ما سُلِّم فعلًا.",
   ),
   brief: [
-    L("Seven stages: enquiry, planning and collection, receiving and inspection, sorting and grading, certified weighing, valuation and settlement, and onward supply.", "سبع مراحل: الاستفسار، والتخطيط والجمع، والاستلام والفحص، والفرز والتصنيف، والوزن المعتمد، والتقييم والتسوية، والتوريد اللاحق."),
+    L("Four steps: share the material and plan collection, inspection and grading, certified weighing, and commercial close-out.", "أربع خطوات: مشاركة تفاصيل المادة وتخطيط الجمع، ثم الفحص والتصنيف، ثم الوزن المعتمد، ثم إتمام المعاملة."),
     L("Loads are inspected for safety and graded before weighing; sealed, pressurised or hazardous containers are not accepted.", "تُفحص الحمولات للسلامة وتُصنَّف قبل الوزن، ولا تُقبل الحاويات المغلقة أو المضغوطة أو الخطرة."),
     L("Weights are taken on certified industrial scales; alloys are confirmed with laser and XRF-supported identification.", "تُؤخذ الأوزان على موازين صناعية معتمدة، وتُؤكَّد السبائك بالتعرّف المدعوم بالليزر وتقنية XRF."),
     L("Graded material is supplied to mills, foundries and international buyers as feedstock for new metal.", "تُورَّد المواد المصنّفة إلى مصانع الصلب والمسابك والمشترين الدوليين مادةً خامًا لمعادن جديدة."),
+  ],
+  // The four steps the homepage and the brand film show, each with the work
+  // it is made of (ids from `stages`, below).
+  steps: [
+    { title: L("Share the material", "شارك تفاصيل المادة"), stages: ["enquiry", "collection"] },
+    { title: L("Inspection and grading", "الفحص والتصنيف"), stages: ["inspection", "grading"] },
+    { title: L("Certified weighing", "الوزن المعتمد"), stages: ["weighing"] },
+    { title: L("Commercial close-out", "إتمام المعاملة"), stages: ["settlement", "supply"] },
   ],
   stages: [
     {

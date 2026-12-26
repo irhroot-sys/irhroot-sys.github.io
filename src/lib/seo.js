@@ -1,4 +1,5 @@
 import { contactDetails, frequentlyAskedQuestions, services } from "../data/siteContent.jsx";
+import { buyerQuestions } from "../data/pathways.js";
 import { LANGUAGES, DEFAULT_LANGUAGE, directionFor, localizePath, plainText, translate } from "./i18n.js";
 import { knowledgeFaq } from "./knowledge.jsx";
 
@@ -84,7 +85,7 @@ function articleNode(route, language, canonical) {
 
 function pageSpecificNodes(route, language, canonical) {
   const t = (value) => translate(value, language);
-  if (route.path === "/faq") return [faqNode(frequentlyAskedQuestions, language, canonical)];
+  if (route.path === "/faq") return [faqNode([...frequentlyAskedQuestions, ...buyerQuestions], language, canonical)];
   const nodes = [];
   if (route.article) nodes.push(articleNode(route, language, canonical));
   const faq = route.faq ?? knowledgeFaq(route.knowledge);

@@ -5,7 +5,7 @@ import { SectionHeading } from "../components/SectionHeading.jsx";
 import { CtaBand } from "../components/CtaBand.jsx";
 import { FaqBlock, RichText } from "../components/LongForm.jsx";
 import { IntentPaths, MaterialIndex } from "../components/Pathways.jsx";
-import { buyGuide, sellGuide } from "../data/pathways.js";
+import { buyGuide, ROUTE_QUOTES, sellGuide } from "../data/pathways.js";
 import { contactDetails } from "../data/siteContent.jsx";
 import { photos } from "../data/photos.js";
 import { useQuote } from "../context/QuoteContext.jsx";
@@ -24,7 +24,6 @@ const PATHWAYS = {
     handlesCopy: "Eight material families, each with a guide to how it is graded.",
     sendTitle: "What to send us",
     stepsTitle: "From your first message to payment",
-    quote: { service: "Scrap Purchasing", title: "Get a quote for your scrap", prompt: "Share the material, estimated quantity, condition and site location." },
     quoteLabel: "Get a quote",
     whatsappText: "Hello AALKC, I have scrap metal to sell.",
   },
@@ -36,7 +35,6 @@ const PATHWAYS = {
     handlesCopy: "Graded scrap from the same eight families AALKC buys. Availability depends on the material collected and is confirmed for each enquiry.",
     sendTitle: "What to include in your enquiry",
     stepsTitle: "How supply works",
-    quote: { kind: "buy", service: "Buy materials from AALKC", title: "Request supply", prompt: "Tell us the grade, quantity, destination and timing you need." },
     quoteLabel: "Request supply",
     whatsappText: "Hello AALKC, I would like to buy graded scrap.",
   },
@@ -81,7 +79,7 @@ export function PathwayPage({ id }) {
             </>
           )}
           <div className="pathway-actions">
-            <button type="button" className="primary-button" onClick={() => openQuote(config.quote)}>
+            <button type="button" className="primary-button" onClick={() => openQuote(ROUTE_QUOTES[id])}>
               {t(config.quoteLabel)} <LuArrowRight className="directional-icon" />
             </button>
             <a className="secondary-button" href={whatsappHref} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> {t("WhatsApp")}</a>

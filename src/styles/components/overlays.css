@@ -99,7 +99,7 @@ html[dir="rtl"] .concierge-option:hover .concierge-option-arrow { translate: -2p
   display: grid;
   place-items: center;
   padding: var(--s-4);
-  background: rgba(8, 31, 58, .72);
+  background: rgba(11, 43, 78, .72);
   animation: fade-in var(--t-fast) var(--ease-std) both;
 }
 @keyframes fade-in { from { opacity: 0; } }
@@ -136,6 +136,7 @@ html[dir="rtl"] .concierge-option:hover .concierge-option-arrow { translate: -2p
 .quote-modal h2 { margin: 0 0 var(--s-3); font-size: var(--fs-32); }
 .quote-modal form > p, .success-state p { margin-bottom: var(--s-6); color: var(--text-muted); }
 .success-state { padding: var(--s-6) 0 var(--s-3); text-align: center; }
+.success-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3); }
 .success-state > svg { margin: 0 auto var(--s-4); color: var(--success); font-size: 44px; }
 .success-state .primary-button { margin-inline: auto; }
 /* Phones and short screens: a full-height sheet gives the form every pixel;

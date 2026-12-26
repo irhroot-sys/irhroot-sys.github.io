@@ -1,3 +1,4 @@
+import { LuArrowRight } from "react-icons/lu";
 import { PageHero } from "../components/PageHero.jsx";
 import { GuideBody } from "../components/Guide.jsx";
 import { RelatedLinks } from "../components/LongForm.jsx";
@@ -6,6 +7,7 @@ import { findIndustry, guideLinks, industryImages, industryMeta } from "../data/
 import { industryGuides } from "../data/knowledge/industries.js";
 import { materials, services } from "../data/siteContent.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useQuote } from "../context/QuoteContext.jsx";
 import { L, translate } from "../lib/i18n.js";
 
 const linked = (label, to) => L(`[${label.en}](${to})`, `[${label.ar}](${to})`);
@@ -38,6 +40,7 @@ export function IndustryDetailPage({ slug }) {
   const guide = { ...industryMeta[slug], ...industryGuides[slug] };
   const { image, alt, focus } = industryImages[slug];
   const { t } = useLanguage();
+  const { openQuote } = useQuote();
 
   return (
     <>
@@ -56,6 +59,14 @@ export function IndustryDetailPage({ slug }) {
           brief={guide.brief}
           blocks={[...streamBlocks(guide.streams), ...guide.blocks]}
           faq={guide.faq}
+          action={(
+            <div className="guide-action">
+              <p>{t("Describe the material and the site, and our team will recommend the right approach.")}</p>
+              <button type="button" className="primary-button" onClick={() => openQuote()}>
+                {t("Request a quote")} <LuArrowRight className="directional-icon" />
+              </button>
+            </div>
+          )}
           register={[
             { term: "Typical materials", text: linkList(industry.materials.map((name) => ({ label: name, to: `/materials/${materialIdByName[name]}` }))) },
             { term: "Relevant services", text: linkList(industry.services.map((serviceSlug) => ({ label: serviceTitleBySlug[serviceSlug], to: `/services/${serviceSlug}` }))) },
@@ -67,7 +78,7 @@ export function IndustryDetailPage({ slug }) {
           <RelatedLinks title="Keep reading" items={guideLinks({ services: industry.services, insights: guide.insights })} />
         </div>
       </section>
-      <CtaBand title="Plan collection for your site" copy="Describe the material and the site, and our team will recommend the right approach." action="contact" />
+      <CtaBand title="Plan collection for your site" copy="Describe the material and the site, and our team will recommend the right approach." />
     </>
   );
 }
