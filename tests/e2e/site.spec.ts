@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('renders critical content in the new industrial design', async ({ page }) => {
@@ -1067,3 +1067,38 @@ test('tells the process in the same four steps on every page', async ({ page }) 
   }
   await expect(page.locator('.process-grid')).toContainText('Confirm availability');
 });
+
+// Nothing leaves the browser: the human check and the enquiry API are both
+// answered here.
+async function acceptEnquiries(page: Page) {
+  await page.route('https://challenges.cloudflare.com/turnstile/**', (route) => route.fulfill({
+    contentType: 'text/javascript',
+    body: 'window.turnstile = { render: (_box, options) => { options.callback("test-token"); return "1"; }, remove() {} };',
+  }));
+  await page.route('**/api/quotes', (route) => route.fulfill({ status: 202, json: { id: 'test-reference', status: 'received' } }));
+}
+
+// The form is far taller than its confirmation, so without a move the page
+// is left showing the footer.
+for (const { path, send, heading } of [
+  { path: '/contact', send: 'Send request', heading: 'Message received' },
+  { path: '/ar/contact', send: 'إرسال الطلب', heading: 'تم استلام الرسالة' },
+]) {
+  test(`brings the confirmation of a sent enquiry into view and gives it keyboard focus: ${path}`, async ({ page }) => {
+    await acceptEnquiries(page);
+    await page.goto(path);
+    const form = page.locator('.contact-form');
+    await form.locator('input[name="name"]').fill('Test Visitor');
+    await form.locator('input[name="phone"]').fill('0500000000');
+    await form.locator('textarea[name="message"]').fill('Ten tonnes of steel offcuts in Dammam.');
+    await form.locator('input[name="consent"]').check();
+    await form.getByRole('button', { name: send }).click();
+
+    const confirmation = page.locator('.contact-success');
+    await expect(confirmation.getByRole('heading', { name: heading })).toBeInViewport({ ratio: 1 });
+    await expect(confirmation).toBeFocused();
+    // Clear of the fixed header once the page has finished scrolling.
+    const header = (await page.locator('header').first().boundingBox())!;
+    await expect.poll(async () => (await confirmation.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
+  });
+}
