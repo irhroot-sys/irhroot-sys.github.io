@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { LuArrowRight, LuCircleCheck } from "react-icons/lu";
 import { readQuoteDetails } from "../lib/enquiries.js";
@@ -31,10 +32,19 @@ export function EnquiryForm() {
     }),
   });
   const { status, errors, reference, reset } = enquiry;
+  const confirmationRef = useRef(null);
+
+  // The confirmation is far shorter than the form it replaces, which would
+  // leave the visitor, scrolled down to Send, looking at the footer.
+  useEffect(() => {
+    if (status !== "success") return;
+    confirmationRef.current?.focus({ preventScroll: true });
+    confirmationRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   if (status === "success") {
     return (
-      <div className="contact-success" role="status">
+      <div className="contact-success" role="status" tabIndex={-1} ref={confirmationRef}>
         <LuCircleCheck />
         <h2>{t("Message received")}</h2>
         <p>{t("Your enquiry has been saved. Our team will respond using the contact details you provided.")}</p>
