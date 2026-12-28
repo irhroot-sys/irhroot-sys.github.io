@@ -88,6 +88,9 @@ export function monitoringConfig({ version, hostname, navigator }) {
     trackUserInteractions: true,
     trackResources: true,
     trackLongTasks: true,
+    // Send each page view whole. The SDK's partial updates (7.22.0) can count an
+    // update as sent while its batch is still filling, and drop LCP and FCP.
+    betaEnableViewUpdates: false,
     defaultPrivacyLevel: "mask-user-input",
     enablePrivacyForActionName: true,
     beforeSend,

@@ -81,6 +81,22 @@ test('reports page speed, errors, API calls and page changes without personal da
   expect(sent).not.toContain('0551234567');
 });
 
+// The usual visit: one page, read for a few seconds, then left. The SDK's
+// partial updates lost these timings when a batch filled up at the wrong moment.
+test('reports paint times for a visit to a single page', async ({ page, baseURL }) => {
+  const { events } = await openLive(page, baseURL!, '/services');
+  // The SDK holds a page update for up to three seconds.
+  await page.waitForTimeout(4500);
+  await page.evaluate(() => window.dispatchEvent(Object.assign(new Event('beforeunload'), { __ddIsTrusted: true })));
+  const views = () => events.filter((event) => /^view/.test(event.type));
+  await expect.poll(() => views().length).toBeGreaterThan(0);
+  await page.waitForTimeout(500);
+
+  const view = Object.assign({}, ...views().map((event) => event.view));
+  expect(view.first_contentful_paint).toBeGreaterThan(0);
+  expect(view.largest_contentful_paint).toBeGreaterThan(0);
+});
+
 test('keeps an error thrown before the SDK has loaded', async ({ page, baseURL }) => {
   await page.addInitScript(() => {
     window.addEventListener('DOMContentLoaded', () => window.setTimeout(() => { throw new Error('early failure'); }, 0));
