@@ -7,7 +7,10 @@ import { App } from "./App.jsx";
 import { findRoute, renderKeyFor } from "./routes.jsx";
 import { loadKnowledge } from "./lib/knowledge.jsx";
 import { splitLocalePath } from "./lib/i18n.js";
+import { startMonitoring } from "./lib/monitoring.js";
 import "./styles/index.css";
+
+startMonitoring();
 
 const container = document.getElementById("root");
 const app = (

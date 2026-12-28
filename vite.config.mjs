@@ -12,5 +12,8 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
+  // Source maps are for Datadog only: the deploy uploads them, then deletes
+  // them, and "hidden" leaves no reference to them in the public files.
+  build: { sourcemap: "hidden" },
   plugins: [react()],
 });

@@ -79,4 +79,10 @@ jobs:
       - run: npm run build
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          # Placeholders: the monitoring test intercepts every Datadog request.
+          VITE_DATADOG_APPLICATION_ID: 00000000-0000-4000-8000-000000000000
+          VITE_DATADOG_CLIENT_TOKEN: pub-ci-placeholder
       - run: npx playwright test tests/e2e/site.spec.ts --grep "renders critical|404 fallback"
+      - run: npx playwright test tests/e2e/monitoring.spec.ts
+        env:
+          VITE_DATADOG_CLIENT_TOKEN: pub-ci-placeholder
