@@ -51,15 +51,12 @@ jobs:
       - name: Build
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
-          VITE_DATADOG_APPLICATION_ID: ${{ vars.VITE_DATADOG_APPLICATION_ID }}
-          VITE_DATADOG_CLIENT_TOKEN: ${{ vars.VITE_DATADOG_CLIENT_TOKEN }}
           VITE_RELEASE: ${{ github.sha }}
         run: npm run build
 
       - name: Browser and accessibility tests
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
-          VITE_DATADOG_CLIENT_TOKEN: ${{ vars.VITE_DATADOG_CLIENT_TOKEN }}
         run: npm run test:e2e
 
       # Readable stack traces in Datadog. Skipped until the DATADOG_API_KEY

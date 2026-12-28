@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 const LIVE = 'https://aalkc.com';
 const INTAKE = 'browser-intake-us5-datadoghq.com';
 
-test.skip(!process.env.VITE_DATADOG_CLIENT_TOKEN || Boolean(process.env.SYNTHETIC_URL), 'needs a build with Datadog identifiers');
+test.skip(Boolean(process.env.SYNTHETIC_URL), 'tests a local build only');
 
 // A film or photo may still be on its way when a test ends.
 test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));

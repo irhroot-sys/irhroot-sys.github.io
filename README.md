@@ -37,10 +37,7 @@ The Pages workflow runs all four checks before deployment. Worker deployment is 
 
 [`src/lib/monitoring.js`](src/lib/monitoring.js) sends page speed (Core Web Vitals), errors, API timing and anonymous visit statistics to Datadog US5, from aalkc.com only. It uses the official `@datadog/browser-rum-slim` SDK, sets no cookies, never records form input, and strips email addresses, phone numbers and query strings before anything leaves the browser. The privacy page describes this; keep the two in step.
 
-| Setting (GitHub → Settings → Secrets and variables → Actions) | Kind | Needed for |
-| --- | --- | --- |
-| `VITE_DATADOG_APPLICATION_ID`, `VITE_DATADOG_CLIENT_TOKEN` | Variables (public by design: they ship in the page) | Sending anything at all; without them monitoring is off |
-| `DATADOG_API_KEY` | **Secret** | Optional: readable stack traces, by uploading source maps on deploy |
+The application ID and client token in that file are public by design. The optional repository secret `DATADOG_API_KEY` makes stack traces readable by uploading source maps on deploy; never put that key in the code.
 
 ## Structure
 

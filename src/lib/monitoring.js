@@ -1,8 +1,7 @@
 // Datadog Real User Monitoring (US5): page speed, errors, API timing and
 // anonymous visit statistics for the live site.
 //
-//  · Runs only on aalkc.com, and only when the build was given the two public
-//    identifiers. Local, preview and test builds send nothing.
+//  · Runs only on aalkc.com. Local and preview addresses send nothing.
 //  · Sets no cookies and stores nothing on the visitor's device. A session
 //    lives in memory, so each full page load counts as a new one.
 //  · Never records what is typed into a form. The "slim" SDK has no session
@@ -10,21 +9,29 @@
 //  · Loads after the page has finished, in its own chunk, so it cannot delay
 //    the first paint; a blocked or failed download changes nothing on the page.
 const PRODUCTION_HOST = "aalkc.com";
+
+// Public by design: a client token ships in every page and can only send
+// events in. It cannot read anything. Never put a Datadog API key here.
+const APPLICATION_ID = "e5a118cb-8c89-4d17-b093-c8f6ac482b4c";
+const CLIENT_TOKEN = "pub43d5aafe9e7c59a0aab197adfb71443b";
+
 const MAX_EARLY_ERRORS = 20;
 
 const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
 // Nine digits or more, in Latin or Arabic numerals, with the usual separators.
 const PHONE = /\+?[\d٠-٩۰-۹](?:[\s().-]*[\d٠-٩۰-۹]){8,}/g;
+// The query and fragment of an address quoted inside other text; a stack
+// trace keeps the :line:column that follows.
+const URL_QUERY = /(https?:\/\/[^\s?#)]+)[?#][^\s):]*/g;
 const EXTENSION_CODE = /\b(?:chrome|moz|safari-web)-extension:\/\//;
 
 export function scrubText(text) {
-  return typeof text === "string" ? text.replace(EMAIL, "[email]").replace(PHONE, "[phone]") : text;
+  return text.replace(URL_QUERY, "$1").replace(EMAIL, "[email]").replace(PHONE, "[phone]");
 }
 
 // Query strings can carry anything a visitor or another site put there. Only
 // campaign tags are kept, because they say which advert or link was used.
 export function scrubUrl(value) {
-  if (typeof value !== "string" || !/^https?:/.test(value)) return value;
   let url;
   try {
     url = new URL(value);
@@ -39,33 +46,36 @@ export function scrubUrl(value) {
   return url.toString();
 }
 
+// Cleans every string in place, wherever the SDK keeps it: page addresses, for
+// one, also turn up in the script list of a slow task.
+function scrubAll(node) {
+  for (const [key, value] of Object.entries(node)) {
+    if (typeof value === "string") node[key] = /^https?:\/\/\S+$/.test(value) ? scrubUrl(value) : scrubText(value);
+    else if (value && typeof value === "object") scrubAll(value);
+  }
+}
+
 // Last stop before an event leaves the browser. Returning false drops it.
+// The SDK copies back only the fields it allows to change, which covers every
+// one that can hold an address or free text.
 export function beforeSend(event) {
   if (event.type === "error" && EXTENSION_CODE.test(event.error.stack ?? "")) return false;
-
-  event.view.url = scrubUrl(event.view.url);
-  if (event.view.referrer) event.view.referrer = scrubUrl(event.view.referrer);
-  if (event.resource?.url) event.resource.url = scrubUrl(event.resource.url);
-  if (event.action?.target?.name) event.action.target.name = scrubText(event.action.target.name);
-  if (event.error) {
-    event.error.message = scrubText(event.error.message);
-    if (event.error.stack) event.error.stack = scrubText(event.error.stack);
-    if (event.error.resource?.url) event.error.resource.url = scrubUrl(event.error.resource.url);
+  for (const part of ["view", "resource", "error", "action", "long_task", "vital"]) {
+    if (event[part]) scrubAll(event[part]);
   }
   return true;
 }
 
 // The SDK configuration for this page, or null when nothing should be sent.
-export function monitoringConfig({ build, hostname, navigator }) {
-  const { applicationId, clientToken, version } = build;
-  if (!applicationId || !clientToken || hostname !== PRODUCTION_HOST) return null;
+export function monitoringConfig({ version, hostname, navigator }) {
+  if (hostname !== PRODUCTION_HOST) return null;
   // Automated browsers (the 15-minute synthetic check, most crawlers) are not
   // visitors, and a Global Privacy Control signal is an opt-out.
   if (navigator.webdriver || navigator.globalPrivacyControl) return null;
 
   return {
-    applicationId,
-    clientToken,
+    applicationId: APPLICATION_ID,
+    clientToken: CLIENT_TOKEN,
     site: "us5.datadoghq.com",
     service: "aalkc-website",
     env: "production",
@@ -105,11 +115,7 @@ function forgetTabId() {
 
 export function startMonitoring() {
   const config = monitoringConfig({
-    build: {
-      applicationId: import.meta.env.VITE_DATADOG_APPLICATION_ID,
-      clientToken: import.meta.env.VITE_DATADOG_CLIENT_TOKEN,
-      version: import.meta.env.VITE_RELEASE,
-    },
+    version: import.meta.env.VITE_RELEASE,
     hostname: window.location.hostname,
     navigator: window.navigator,
   });
