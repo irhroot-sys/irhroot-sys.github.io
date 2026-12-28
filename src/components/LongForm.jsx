@@ -6,7 +6,7 @@ import { LINK_PATTERN, plainText } from "../lib/i18n.js";
 import { QUOTE_LINK } from "../lib/quoteContexts.js";
 import { useQuote } from "../context/QuoteContext.jsx";
 import { ResponsiveImage } from "./ResponsiveImage.jsx";
-import { FIGURE_SIZES } from "../data/imageSizes.js";
+import { FIGURE_SIZES, WIDE_FIGURE_SIZES } from "../data/imageSizes.js";
 
 export { plainText };
 
@@ -92,7 +92,7 @@ export function Blocks({ blocks }) {
           <div key={index} className="longform-figures">
             {block.items.map(({ src, alt, focus, caption }) => (
               <figure key={src}>
-                <ResponsiveImage src={src} sizes={FIGURE_SIZES} alt={t(alt)} loading="lazy" decoding="async" style={focus ? { objectPosition: focus } : undefined} />
+                <ResponsiveImage src={src} sizes={block.items.length === 1 ? WIDE_FIGURE_SIZES : FIGURE_SIZES} alt={t(alt)} loading="lazy" decoding="async" style={focus ? { objectPosition: focus } : undefined} />
                 <figcaption>{t(caption)}</figcaption>
               </figure>
             ))}

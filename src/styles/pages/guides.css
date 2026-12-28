@@ -194,10 +194,13 @@ html[dir="rtl"] .longform-table :is(th, td) { padding: var(--s-4) 0 var(--s-4) v
   .longform-table:has(thead th:nth-child(3)) td::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 600; }
 }
 
-/* Photographs inside an article, two to a row. */
+/* Photographs inside an article, two to a row; one on its own takes the
+   full width in a wider frame. */
 .longform-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
 .longform-figures figure { margin: 0; }
 .longform-figures img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.longform-figures figure:only-child { grid-column: 1 / -1; }
+.longform-figures figure:only-child img { aspect-ratio: 16 / 9; }
 .longform-figures figcaption { margin-top: var(--s-2); color: var(--text-muted); font-size: var(--fs-14); line-height: 1.5; }
 
 .longform-note {

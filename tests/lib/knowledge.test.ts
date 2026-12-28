@@ -6,6 +6,7 @@ import { industryGuides } from '../../src/data/knowledge/industries.js';
 import { insightBodies } from '../../src/data/knowledge/insights.js';
 import { processGuide } from '../../src/data/knowledge/process.js';
 import { sources } from '../../src/data/knowledge/sources.js';
+import { responsiveImages } from '../../src/data/responsiveImages.js';
 import { buyGuide, intents, sellGuide } from '../../src/data/pathways.js';
 
 const STATIC_PAGES = ['/', '/about', '/sell', '/buy', '/services', '/industries', '/sustainability', '/materials', '/process', '/insights', '/faq', '/contact', '/privacy', '/terms'];
@@ -83,6 +84,21 @@ describe('knowledge base', () => {
     const cited = [...Object.values(materialGuides).flatMap((guide) => guide.sources), ...insightMeta.flatMap((article) => article.sources)];
     for (const key of cited) expect(sources, key).toHaveProperty(key);
     for (const { url } of Object.values(sources)) expect(url).toMatch(/^https:\/\//);
+  });
+
+  it('shows photographs in every article, each captioned in both languages', () => {
+    for (const [slug, article] of Object.entries(insightBodies)) {
+      const figures = article.blocks.filter((block: { type: string }) => block.type === 'figures').flatMap((block: { items: { src: string; alt: Record<string, string>; caption: Record<string, string> }[] }) => block.items);
+      expect(figures.length, slug).toBeGreaterThan(0);
+      expect(new Set(figures.map(({ src }) => src)).size, slug).toBe(figures.length);
+      for (const { src, alt, caption } of figures) {
+        expect(responsiveImages, slug).toHaveProperty([src]);
+        for (const text of [alt, caption]) {
+          expect(text.en, src).toBeTruthy();
+          expect(text.ar, src).toMatch(/[\u0600-\u06FF]/);
+        }
+      }
+    }
   });
 
   it('gives each heading a unique anchor on its page', () => {

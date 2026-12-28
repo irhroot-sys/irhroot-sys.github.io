@@ -1,4 +1,5 @@
 import { L } from "../../lib/i18n.js";
+import { photos } from "../photos.js";
 import { moreInsightBodies } from "./insights-more.js";
 
 // Industry insights. Each article answers one question a supplier,
@@ -31,6 +32,10 @@ export const insightBodies = {
         "Ferrous scrap is iron-based — carbon steel, wrought iron and cast iron — and is generally magnetic. It is traded in large tonnages and melted in steel mills and foundries. Non-ferrous scrap contains little or no iron: copper, aluminium, brass, bronze, lead, zinc and nickel alloys. It is lighter in volume and higher in value per tonne. Stainless steel sits between the two: it is iron-based, but valued for its chromium, nickel and molybdenum and traded separately from carbon steel.",
         "الخردة الحديدية قائمة على الحديد — الفولاذ الكربوني والحديد المطاوع وحديد الزهر — وهي مغناطيسية عمومًا، وتُتداول بأطنان كبيرة وتُصهر في مصانع الصلب والمسابك. أما الخردة غير الحديدية فتحتوي على قليل من الحديد أو لا تحتويه: النحاس والألمنيوم والنحاس الأصفر والبرونز والرصاص والزنك وسبائك النيكل، وهي أقل حجمًا وأعلى قيمة للطن. ويقع الفولاذ المقاوم للصدأ بين الاثنين: فهو قائم على الحديد، لكنه يُقيَّم بما فيه من كروم ونيكل وموليبدنوم ويُتداول منفصلًا عن الفولاذ الكربوني.",
       ) },
+      { type: "figures", items: [
+        { ...photos.steelSections, caption: L("Ferrous: steel channels, pipe and plate", "حديدي: مقاطع فولاذية وأنابيب وألواح") },
+        { ...photos.sortedCopper, caption: L("Non-ferrous: copper, sorted into a container", "غير حديدي: نحاس مفروز داخل حاوية") },
+      ] },
       { type: "h2", id: "ferrous-grades", text: L("Common ferrous grades", "الدرجات الحديدية الشائعة") },
       { type: "table", caption: L("Common ferrous scrap grades", "درجات الخردة الحديدية الشائعة"), head: [L("Grade", "الدرجة"), L("What defines it", "ما يميزها")], rows: [
         [L("[HMS 1](/materials/heavy-melt-steel)", "[HMS 1](/materials/heavy-melt-steel)"), L("Obsolete wrought iron or steel at least ¼ in (6.35 mm) thick, no galvanized or black steel, cut to maximum dimensions.", "حديد مطاوع أو فولاذ متقادم لا تقل سماكته عن ¼ بوصة (6.35 مم)، دون فولاذ مجلفن أو أسود، مقطّع إلى أبعاد قصوى.")],
@@ -100,6 +105,10 @@ export const insightBodies = {
         "Scrap is collected from sites in containers or by bulk transport and brought to a yard, where it is inspected and sorted: ferrous from non-ferrous, then by metal and grade. Sorting is where most value is created or lost — a load of mixed metals sells at the value of its lowest component. Magnets, visual inspection and handheld alloy analysers do most of this work. See [scrap grades explained](/insights/scrap-metal-grades-explained).",
         "تُجمع الخردة من المواقع في حاويات أو بالنقل الكبير وتُنقل إلى ساحة تُفحص فيها وتُفرز: الحديدي عن غير الحديدي، ثم بحسب المعدن والدرجة. والفرز هو حيث تُصنع معظم القيمة أو تضيع، فحمولة المعادن المختلطة تُباع بقيمة أدنى مكوّناتها. وتتولى المغانط والفحص البصري وأجهزة تحليل السبائك المحمولة معظم هذا العمل. اطّلع على [شرح درجات الخردة](/insights/scrap-metal-grades-explained).",
       ) },
+      { type: "figures", items: [
+        { ...photos.truckGrapple, caption: L("Collection: a truck is loaded by grapple", "الجمع: تحميل شاحنة بالكلّاب") },
+        { ...photos.grappleSteel, caption: L("At the yard: a handler works through piles of steel", "في الساحة: آلة مناولة تعمل في أكوام الفولاذ") },
+      ] },
       { type: "h2", id: "processing", text: L("Processing: shearing, baling and shredding", "المعالجة: القص والكبس والفرم") },
       { type: "definitions", items: [
         { term: L("Shearing", "القص"), text: L("Heavy steel — beams, plate, pipe — is cut by hydraulic shears or torches to the sizes a furnace can charge.", "يُقطَّع الفولاذ الثقيل — الجسور والصفائح والأنابيب — بمقصات هيدروليكية أو بالمشاعل إلى مقاسات يمكن تلقيمها في الفرن.") },
@@ -116,6 +125,9 @@ export const insightBodies = {
         "Steel scrap feeds both main steelmaking routes. An electric arc furnace uses electrical energy to melt charges of up to 100% scrap; a basic oxygen furnace typically takes 15–25% scrap, which also absorbs heat from the process. Worldwide, around 650 million tonnes of scrap are consumed each year, about 30% of the metal fed into steelmaking. Foundries melt cast iron and steel scrap into new castings. Aluminium goes to remelters, which turn clean segregated scrap back into billet and sheet ingot, and refiners, which blend mixed scrap into casting alloys. Copper goes to rod and wire mills when it is clean, and through fire and electrolytic refining when it is not.",
         "تغذّي خردة الفولاذ مساري صناعة الصلب الرئيسيين: يستخدم الفرن القوسي الكهربائي الطاقة الكهربائية لصهر شحنات تصل نسبة الخردة فيها إلى 100%، ويأخذ المحوّل الأكسجيني القاعدي عادةً 15–25% من الخردة التي تمتص أيضًا حرارة العملية. ويُستهلك عالميًا نحو 650 مليون طن من الخردة سنويًا، أي قرابة 30% من المعدن المغذّي لصناعة الصلب. وتصهر المسابك خردة حديد الزهر والفولاذ لصنع مسبوكات جديدة. ويذهب الألمنيوم إلى مصانع إعادة الصهر التي تعيد الخردة النظيفة المفصولة قضبانًا وسبائك صفائح، وإلى مصانع التكرير التي تمزج الخردة المختلطة لإنتاج سبائك السباكة. ويذهب النحاس إلى مصانع القضبان والأسلاك إذا كان نظيفًا، وإلى التكرير الحراري والكهربائي إذا لم يكن.",
       ) },
+      { type: "figures", items: [
+        { ...photos.foundry, caption: L("Molten metal is poured at a foundry (illustrative, not an AALKC site)", "صبّ المعدن المنصهر في مسبك (صورة توضيحية، ليست موقعًا لأمانة الكلمة)") },
+      ] },
       { type: "h2", id: "why-it-matters", text: L("What recycling saves", "ما الذي يوفّره التدوير") },
       { type: "table", caption: L("Savings from recycling, as published by industry bodies", "الوفورات من التدوير كما تنشرها الهيئات الصناعية"), head: [L("Metal", "المعدن"), L("Published figure", "الرقم المنشور"), L("Source", "المصدر")], rows: [
         [L("Steel", "الفولاذ"), L("Each tonne of scrap used avoids about 1.5 t of CO₂, 1.4 t of iron ore, 740 kg of coal and 120 kg of limestone", "كل طن خردة يُستخدم يجنّب نحو 1.5 طن من ثاني أكسيد الكربون و1.4 طن من خام الحديد و740 كغ من الفحم و120 كغ من الحجر الجيري"), L("worldsteel data", "بيانات الرابطة العالمية للصلب")],
@@ -170,6 +182,10 @@ export const insightBodies = {
         L("Steel and aluminium producers that consume scrap are located in the region.", "يقع في المنطقة منتجو الصلب والألمنيوم المستهلكون للخردة."),
         L("King Abdulaziz Port in Dammam — described as the largest port on the Gulf — connects the region to international markets.", "يربط ميناء الملك عبدالعزيز في الدمام — الموصوف بأنه أكبر موانئ الخليج — المنطقةَ بالأسواق الدولية."),
       ] },
+      { type: "figures", items: [
+        { ...photos.cableReelTrucks, caption: L("Trucks carry cable reels at an industrial plant", "شاحنات تنقل بكرات الكابلات في منشأة صناعية") },
+        { ...photos.scrapTrailer, caption: L("A loaded scrap trailer on an industrial road", "مقطورة خردة محمّلة على طريق صناعي") },
+      ] },
       { type: "h2", id: "trade-policy", text: L("Export rules: from ban to duty", "قواعد التصدير: من الحظر إلى الرسوم") },
       { type: "p", text: L(
         "For about sixteen years the export of scrap metal from the Kingdom was banned, keeping the material at home. In March 2006, outlets were instructed that scrap metal could be exported in any amount — a change reported as being in line with the Kingdom's commitments after it joined the World Trade Organization in December 2005. More recently, trade reports in February 2024 described a 5% export duty on certain non-ferrous scrap, including copper scrap and alloys and zinc scrap, from 15 February 2024; the official notification was not widely published, so exporters should confirm current rules with the customs authority before shipping.",
@@ -212,6 +228,10 @@ export const insightBodies = {
         "A circular economy keeps materials in use instead of extracting new ones and discarding the old. Metals fit that model better than almost any material: according to the International Aluminium Institute, about 75% of all aluminium ever produced is still in use; the International Copper Association estimates that two-thirds of the copper produced in the last century is still in productive use; and every tonne of steel scrap used in steelmaking avoids about 1.5 tonnes of CO₂ and 1.4 tonnes of iron ore. Scrap is the mechanism that makes this work.",
         "يُبقي الاقتصاد الدائري المواد قيد الاستخدام بدل استخراج مواد جديدة والتخلص من القديمة. والمعادن تناسب هذا النموذج أكثر من أي مادة تقريبًا: فبحسب المعهد الدولي للألمنيوم ما زال نحو 75% من كل الألمنيوم المُنتَج قيد الاستخدام، وتقدّر الرابطة الدولية للنحاس أن ثلثي النحاس المُنتَج خلال القرن الماضي ما زال قيد الاستخدام المنتج، وكل طن من خردة الفولاذ يُستخدم في صناعة الصلب يجنّب نحو 1.5 طن من ثاني أكسيد الكربون و1.4 طن من خام الحديد. والخردة هي الآلية التي تجعل ذلك ممكنًا.",
       ) },
+      { type: "figures", items: [
+        { ...photos.structuralScrap, caption: L("Structural steel scrap: raw material for new steel", "خردة فولاذ إنشائي: مادة خام لفولاذ جديد") },
+        { ...photos.cableDrums, caption: L("Used cable: the metal inside can be recovered", "كابلات مستعملة: يمكن استرداد المعدن بداخلها") },
+      ] },
       { type: "h2", id: "timeline", text: L("The policy timeline", "التسلسل الزمني للسياسات") },
       { type: "table", caption: L("Milestones in Saudi waste and circular-economy policy", "محطات في سياسات النفايات والاقتصاد الدائري في المملكة"), head: [L("Year", "السنة"), L("Milestone", "المحطة")], rows: [
         [L("2016", "2016"), L("Saudi Vision 2030 announced (April), setting a national agenda for economic diversification and sustainability.", "إعلان رؤية المملكة 2030 (أبريل)، واضعةً أجندة وطنية للتنويع الاقتصادي والاستدامة.")],
@@ -273,6 +293,10 @@ export const insightBodies = {
         L("Known alloys apart: 304 and 316 stainless; extrusions and castings; bare and insulated cable.", "السبائك المعروفة منفصلة: 304 و316، والمقاطع والمسبوكات، والكابلات العارية والمعزولة."),
         L("Heavy steel apart from light steel.", "الفولاذ الثقيل بعيدًا عن الخفيف."),
       ] },
+      { type: "figures", items: [
+        { ...photos.beamsContainers, caption: L("Heavy steel beams kept together", "عوارض فولاذية ثقيلة محفوظة معًا") },
+        { ...photos.cableTrays, caption: L("Galvanised cable trays stacked on their own", "حوامل كابلات مجلفنة مكدّسة على حدة") },
+      ] },
       { type: "h2", id: "clean", text: L("2. Keep it clean", "2. حافظ على نظافتها") },
       { type: "list", items: [
         L("Remove steel screws, brackets, armour and fittings from non-ferrous metals.", "أزل البراغي والكتائف والدروع والملحقات الفولاذية عن المعادن غير الحديدية."),
@@ -333,6 +357,9 @@ export const insightBodies = {
         "Weight sets the price, so the scale must be trusted by both sides. Trade weighing relies on certified, regularly calibrated industrial scales and a documented weighing process, with weights recorded against each load. In the Kingdom, metrology falls within the remit of the Saudi Standards, Metrology and Quality Organization (SASO). AALKC weighs accepted material on certified industrial scales through a documented process, after inspection and grading.",
         "الوزن يحدد السعر، فلا بد أن يثق الطرفان بالميزان. ويعتمد الوزن التجاري على موازين صناعية معتمدة تُعايَر بانتظام وإجراء وزن موثّق تُسجَّل فيه الأوزان لكل حمولة. وفي المملكة تقع المقاييس ضمن اختصاص الهيئة السعودية للمواصفات والمقاييس والجودة. وتزن أمانة الكلمة المواد المقبولة على موازين صناعية معتمدة ضمن إجراء موثّق، بعد الفحص والتصنيف.",
       ) },
+      { type: "figures", items: [
+        { ...photos.weighbridge, caption: L("The weighbridge at the recycling yard", "الميزان الأرضي في ساحة إعادة التدوير") },
+      ] },
       { type: "h2", id: "safety", text: L("Is it safe? Hazards hidden in scrap", "هل هي آمنة؟ المخاطر الكامنة في الخردة") },
       { type: "definitions", items: [
         { term: L("Sealed and pressurised containers", "الحاويات المغلقة والمضغوطة"), text: L("Cylinders, drums and closed vessels can explode when cut or melted. They must be emptied, opened and clean.", "قد تنفجر الأسطوانات والبراميل والأوعية المغلقة عند قطعها أو صهرها، فيجب تفريغها وفتحها وتنظيفها.") },

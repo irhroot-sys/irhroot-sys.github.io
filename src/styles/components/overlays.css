@@ -172,7 +172,9 @@ html[dir="rtl"] .concierge-option:hover .concierge-option-arrow { translate: -2p
     gap: 1px;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--rule-ink-strong);
-    background: var(--rule-ink);
+    /* The rule tint is see-through: without the solid colour under it, page
+       text shows between the buttons and in the home-indicator area. */
+    background: linear-gradient(var(--rule-ink), var(--rule-ink)) var(--surface-ink);
     box-shadow: var(--shadow-float);
   }
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }

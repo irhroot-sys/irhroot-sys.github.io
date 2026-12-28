@@ -12,7 +12,7 @@ Supplied by AALKC (October 2026) from the company's own photograph library ("WEB
 
 ## Licensed photographs
 
-- `yard/foundry-pour.webp` — Yasin Hemmati, Unsplash (file `yasin-hemmati-zHK__gTTTds-unsplash.jpg`, photo ID zHK__gTTTds), used under the Unsplash License. Supplied by AALKC with its photographs; shows a foundry, not an AALKC facility. Used on the "Buy from AALKC" page, which addresses mills and foundries.
+- `yard/foundry-pour.webp` — Yasin Hemmati, Unsplash (file `yasin-hemmati-zHK__gTTTds-unsplash.jpg`, photo ID zHK__gTTTds), used under the Unsplash License. Supplied by AALKC with its photographs; shows a foundry, not an AALKC facility. Used on the "Buy from AALKC" page, which addresses mills and foundries, and in the article on how scrap metal is recycled, where its caption says it is not an AALKC site.
 
 The photographs below are used as licensed, representative industrial imagery. They do not depict AALKC facilities unless explicitly stated.
 
