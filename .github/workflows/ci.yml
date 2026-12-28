@@ -80,3 +80,4 @@ jobs:
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
       - run: npx playwright test tests/e2e/site.spec.ts --grep "renders critical|404 fallback"
+      - run: npx playwright test tests/e2e/monitoring.spec.ts

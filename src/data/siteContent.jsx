@@ -389,6 +389,7 @@ export const legalContent = {
       { title: "Information Collection", copy: "With your explicit consent, we collect the name, email address, phone number, company, and message you provide in the Request a Spot Quote form. Anti-abuse services may process limited technical data to prevent abuse. We do not store raw IP addresses with quote requests." },
       { title: "Use of Information", copy: "We use quote details only to process and respond to your request and for necessary operational follow-up. Records are retained for no longer than 90 days, then removed through an automated retention process. We do not sell or share your personal data for third-party marketing." },
       { title: "Data Security", copy: "We use security measures intended to protect your personal information. Data is stored on access-controlled systems and is limited to authorized personnel required to keep it confidential." },
+      { title: "Site Performance and Errors", copy: "We use Datadog to find faults and measure how fast our pages load. It records the pages viewed, the website you came from, the buttons and links used, errors, your country and city, and your device and browser type, and stores this in the United States. It does not use cookies, and it does not record what you type into our forms." },
       { title: "Contact Us", copy: "If you have questions regarding this Privacy Policy, contact us at contact@aalkc.com." },
     ],
   },

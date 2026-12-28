@@ -51,12 +51,30 @@ jobs:
       - name: Build
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_RELEASE: ${{ github.sha }}
         run: npm run build
 
       - name: Browser and accessibility tests
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
         run: npm run test:e2e
+
+      # Readable stack traces in Datadog. Skipped until the DATADOG_API_KEY
+      # secret exists; a failed upload never holds back a deploy. The maps are
+      # always deleted, so they are never published.
+      - name: Send source maps to Datadog, then remove them
+        env:
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
+          DATADOG_SITE: us5.datadoghq.com
+        run: |
+          if [ -n "$DATADOG_API_KEY" ]; then
+            npx --yes @datadog/datadog-ci@6.0.0 sourcemaps upload dist/assets \
+              --service aalkc-website \
+              --release-version "$GITHUB_SHA" \
+              --minified-path-prefix https://aalkc.com/assets \
+              || echo "::warning::Source maps were not uploaded to Datadog"
+          fi
+          find dist -name '*.map' -delete
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
